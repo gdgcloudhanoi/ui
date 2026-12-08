@@ -51,11 +51,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      # base_path is "/ui" on gdgcloudhanoi.github.io/ui, "" with a custom domain
+      # base_path is "/ui" on gdgcloudhanoi.github.io/ui, "" with a custom domain.
+      # base_url is the site root; the docs version tabs use it to link between main and dev.
       - name: Build main
         working-directory: main
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_DOCS_CHANNEL: main
         run: |
           pnpm install --frozen-lockfile
           pnpm build
@@ -64,6 +67,8 @@ jobs:
         working-directory: dev
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}/dev
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_DOCS_CHANNEL: dev
         run: |
           pnpm install --frozen-lockfile
           pnpm build
