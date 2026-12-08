@@ -1,0 +1,64 @@
+name: Triage
+
+on:
+  issues:
+    types: [opened, reopened]
+  # pull_request_target runs in the base repo context so it can label PRs from forks.
+  # It never checks out PR code, so this is safe.
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  schedule:
+    - cron: "0 1 * * 1" # Mondays 01:00 UTC (08:00 Hanoi)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  label-issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Add needs-triage to unlabeled issues
+        if: join(github.event.issue.labels.*.name, '') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --add-label needs-triage
+
+  label-pr:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@v5
+        with:
+          sync-labels: true
+
+  stale:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: "pinned,security,good first issue,help wanted"
+          exempt-pr-labels: "pinned,security"
+          exempt-draft-pr: true
+          stale-issue-message: >
+            This issue has had no activity for 60 days and is now marked stale.
+            It will be closed in 14 days unless there is new activity.
+          stale-pr-message: >
+            This pull request has had no activity for 60 days and is now marked stale.
+            It will be closed in 14 days unless there is new activity.
+          close-issue-reason: not_planned

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "gdgcloudhanoi/ui",
-  "homepage": "https://ui.gdgcloudhanoi.com",
+  "homepage": "https://ui.gdgcloudhanoi.dev",
   "items": [
     {
       "name": "accordion",

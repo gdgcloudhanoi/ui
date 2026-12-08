@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in a component, the registry, or the docs site is broken.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please search [existing issues](https://github.com/gdgcloudhanoi/ui/issues) first to avoid duplicates.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Component
+        - Registry / shadcn CLI install
+        - Documentation site
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component name
+      description: Which component is affected, if any?
+      placeholder: accordion
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or a link to a reproduction (CodeSandbox, StackBlitz, repo).
+      placeholder: |
+        1. Run `npx shadcn@latest add ...`
+        2. Render `<Accordion />`
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Versions of React, Next.js, Tailwind CSS, browser and OS.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Console output or screenshots. Logs are formatted as code automatically.
+      render: shell
