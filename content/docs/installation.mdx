@@ -1,0 +1,112 @@
+---
+title: Installation
+description: Set up your project and add components from the GDG Cloud Hanoi registry.
+icon: Download
+---
+
+Components from this registry install with the [shadcn CLI](https://ui.shadcn.com/docs/cli). If your project already uses shadcn/ui, skip to [Add the Registry](#add-the-registry).
+
+## Requirements
+
+- A React project with [Tailwind CSS v4](https://tailwindcss.com/docs/installation).
+- A `components.json` file, created by `shadcn init`.
+- An import alias such as `@/*`, configured in `tsconfig.json`.
+
+## Set Up Your Project
+
+<Steps>
+<Step>
+
+### Create a project
+
+If you're starting fresh, create a Next.js app with the recommended defaults. This sets up Tailwind CSS, the App Router, and the `@/*` alias for you.
+
+```npm
+npx create-next-app@latest
+```
+
+Using another framework? Follow the [shadcn/ui installation guide](https://ui.shadcn.com/docs/installation) for Vite, React Router, TanStack Start, Astro, or Laravel, then continue below.
+
+</Step>
+<Step>
+
+### Initialize shadcn
+
+Run `init` in your project root. It creates `components.json` and sets up your CSS variables and the `cn()` helper.
+
+```npm
+npx shadcn@latest init
+```
+
+</Step>
+</Steps>
+
+## Add the Registry
+
+Register the `@gdgcloudhanoi` namespace in your `components.json` so you can install components by name:
+
+```json title="components.json"
+{
+  "registries": {
+    "@gdgcloudhanoi": "https://ui.gdgcloudhanoi.dev/r/{name}.json"
+  }
+}
+```
+
+Keep the other fields that `shadcn init` generated. Only add the `registries` key.
+
+## Add Components
+
+Install a component with its namespaced name:
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/animated-theme-toggler
+```
+
+The CLI writes the component to `components/ui/animated-theme-toggler.tsx`, installs its dependencies, and adds any CSS it needs. Import it like any other component:
+
+```tsx title="app/page.tsx"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+export default function Home() {
+  return (
+    <div className="flex min-h-svh items-center justify-center">
+      <AnimatedThemeToggler />
+    </div>
+  )
+}
+```
+
+### Without the namespace
+
+You can also install a component by its full URL, without editing `components.json`:
+
+```npm
+npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/animated-theme-toggler.json
+```
+
+### Browse the registry
+
+List every item in the registry:
+
+```npm
+npx shadcn@latest search @gdgcloudhanoi
+```
+
+Preview an item's files and dependencies before installing it:
+
+```npm
+npx shadcn@latest view @gdgcloudhanoi/animated-theme-toggler
+```
+
+The full index is also available at [`/r/registry.json`](https://ui.gdgcloudhanoi.dev/r/registry.json).
+
+## Manual Installation
+
+Every component page has a **Manual** tab with the source code and the dependencies it needs. Copy the file into your project and update the import paths to match your setup.
+
+All components use the [`cn`](https://www.npmjs.com/package/cn) package to merge class names. Install it once:
+
+```npm
+npm install cn
+```

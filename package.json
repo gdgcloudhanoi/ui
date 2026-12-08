@@ -6,6 +6,7 @@
     "build": "pnpm dlx shadcn@latest build && next build",
     "dev": "next dev",
     "start": "next start",
+    "start:static": "npx serve@latest out",
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
