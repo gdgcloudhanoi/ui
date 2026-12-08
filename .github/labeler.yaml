@@ -1,0 +1,22 @@
+# Path-based labels for pull requests, applied by .github/workflows/triage.yml
+# Syntax: https://github.com/actions/labeler#match-object
+
+component:
+  - changed-files:
+      - any-glob-to-any-file: ["components/ui/**", "registry.json"]
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["content/**", "**/*.md", "**/*.mdx"]
+
+site:
+  - changed-files:
+      - any-glob-to-any-file: ["app/**", "components/*.tsx", "lib/**"]
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**"]
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
