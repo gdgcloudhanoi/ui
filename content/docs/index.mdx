@@ -1,13 +1,39 @@
 ---
-title: Hello World
-description: Your first document
+title: Introduction
+description: A shadcn-compatible registry of components, built and curated by the GDG Cloud Hanoi community. Open source. Open code.
+icon: BookOpen
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+**GDG Cloud Hanoi UI is not a package you install. It is a set of components you copy into your project and own.**
 
-## What is Next?
+The components are published as a [shadcn registry](https://ui.shadcn.com/docs/registry). You add them with the same `shadcn` CLI you already use for shadcn/ui. The source goes straight into your codebase, next to your other components, so you can read it, change it, and keep it.
+
+We built this to share the components we use across GDG Cloud Hanoi projects (event pages, community sites, workshop demos) without making everyone depend on another npm package.
+
+## Principles
+
+- **Open Code:** You get the actual source, not a compiled bundle. Change anything you need.
+- **shadcn-compatible:** Every component installs with the `shadcn` CLI and follows the same conventions: Tailwind CSS, `cn()` for class merging, and files under `components/ui`.
+- **Small and Focused:** Each component does one thing and lists only the dependencies it needs.
+- **Credit Where It's Due:** Some components are adapted from other open-source projects. We keep their licenses and link back to the original authors.
+
+## How It Works
+
+1. You run `npx shadcn@latest add` with a component from this registry.
+2. The CLI downloads the component's JSON from `ui.gdgcloudhanoi.dev/r`, installs its npm dependencies, and adds any CSS it needs.
+3. The component's source file is written into your project. From then on, it's your code.
+
+To pull in a newer version later, run the same `add` command again. The CLI will ask before overwriting files you've changed.
+
+## Next Steps
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Installation" href="/docs/installation" description="Set up your project and add your first component." />
+  <Card title="Components" href="/docs/components" description="Browse the components in the registry." />
 </Cards>
+
+## Credits
+
+- [shadcn/ui](https://ui.shadcn.com) for the registry format, the CLI, and the idea of open code.
+- [Magic UI](https://magicui.design) for the [Animated Theme Toggler](/docs/components/animated-theme-toggler) (MIT).
+- [Fumadocs](https://fumadocs.dev) for this documentation site.

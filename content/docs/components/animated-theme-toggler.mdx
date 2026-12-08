@@ -1,0 +1,158 @@
+---
+title: Animated Theme Toggler
+description: A theme toggle that reveals the new theme with an animated View Transition.
+---
+
+<ComponentPreview name="animated-theme-toggler-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/animated-theme-toggler.json
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react cn
+```
+
+</Step>
+<Step>
+
+Add the following CSS to your global stylesheet:
+
+```css title="app/globals.css"
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource
+  src="components/ui/animated-theme-toggler.tsx"
+  title="components/ui/animated-theme-toggler.tsx"
+/>
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+```
+
+```tsx
+<AnimatedThemeToggler />
+```
+
+By default, the component is **uncontrolled**. It reads the theme from the `dark` class on `<html>`, toggles that class, and saves the choice to `localStorage` under the `theme` key.
+
+### With `next-themes`
+
+If your app already manages the theme (for example with [`next-themes`](https://github.com/pacocoursey/next-themes)), pass `theme` and `onThemeChange` so the toggler stays in sync with the rest of your UI and doesn't write to `localStorage` itself.
+
+```tsx
+"use client"
+
+import { useEffect, useState } from "react"
+import { useTheme } from "next-themes"
+
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
+  return (
+    <AnimatedThemeToggler
+      theme={mounted && resolvedTheme === "dark" ? "dark" : "light"}
+      onThemeChange={setTheme}
+    />
+  )
+}
+```
+
+The `mounted` check prevents a hydration mismatch, because `resolvedTheme` is only known on the client.
+
+## Examples
+
+### Variants
+
+Use the `variant` prop to change the shape of the reveal.
+
+<ComponentPreview name="animated-theme-toggler-variants" />
+
+### From Center
+
+Use `fromCenter` to expand the transition from the center of the viewport instead of from the button. Combine it with `duration` to slow it down.
+
+<ComponentPreview name="animated-theme-toggler-from-center" />
+
+## Browser Support
+
+The animation uses the [View Transitions API](https://developer.mozilla.org/docs/Web/API/View_Transition_API). In browsers without `document.startViewTransition`, the theme switches instantly without the animation.
+
+## API Reference
+
+### AnimatedThemeToggler
+
+Renders a `<button>` and accepts all of its props, in addition to:
+
+<TypeTable
+  type={{
+    variant: {
+      description: "Shape of the reveal animation.",
+      type: '"circle" | "square" | "triangle" | "diamond" | "hexagon" | "rectangle" | "star"',
+      default: '"circle"',
+    },
+    duration: {
+      description: "Duration of the transition, in milliseconds.",
+      type: "number",
+      default: "400",
+    },
+    fromCenter: {
+      description: "Expand the transition from the viewport center instead of the button center.",
+      type: "boolean",
+      default: "false",
+    },
+    theme: {
+      description: "Controlled theme value. When set, the parent owns persistence and the component won't write to localStorage.",
+      type: '"light" | "dark"',
+    },
+    onThemeChange: {
+      description: "Called with the new theme on toggle. Pair with `theme` for controlled usage.",
+      type: '(theme: "light" | "dark") => void',
+    },
+  }}
+/>
+
+## Credits
+
+This component is adapted from [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) by [Magic UI](https://magicui.design) ([source](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-theme-toggler.tsx)), licensed under the [MIT License](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md).
