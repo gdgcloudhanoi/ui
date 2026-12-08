@@ -4,15 +4,24 @@
   "homepage": "https://ui.gdgcloudhanoi.dev",
   "items": [
     {
-      "name": "accordion",
+      "name": "animated-theme-toggler",
       "type": "registry:ui",
-      "dependencies": ["@radix-ui/react-accordion"],
+      "title": "Animated Theme Toggler",
+      "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star). Adapted from Magic UI (MIT): https://magicui.design/docs/components/animated-theme-toggler",
+      "author": "Magic UI (https://magicui.design)",
+      "dependencies": ["lucide-react", "cn"],
       "files": [
         {
-          "path": "components/ui/accordion.tsx",
+          "path": "components/ui/animated-theme-toggler.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        }
+      }
     }
   ]
 }

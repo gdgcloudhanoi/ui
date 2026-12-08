@@ -23,7 +23,7 @@ body:
     attributes:
       label: Component name
       description: Which component is affected, if any?
-      placeholder: accordion
+      placeholder: animated-theme-toggler
   - type: textarea
     id: description
     attributes:
@@ -38,7 +38,7 @@ body:
       description: Minimal steps or a link to a reproduction (CodeSandbox, StackBlitz, repo).
       placeholder: |
         1. Run `npx shadcn@latest add ...`
-        2. Render `<Accordion />`
+        2. Render `<AnimatedThemeToggler />`
         3. See error
     validations:
       required: true
