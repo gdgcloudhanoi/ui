@@ -22,6 +22,25 @@
           "mix-blend-mode": "normal"
         }
       }
+    },
+    {
+      "name": "lamp",
+      "type": "registry:ui",
+      "title": "Lamp",
+      "description": "A pull-cord lamp that toggles dark mode, with spring physics and a circular View Transition reveal from the bulb. Ported from flutterverse: https://github.com/YeLwinOo-Steve/flutterverse",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "components/ui/lamp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        }
+      }
     }
   ]
 }

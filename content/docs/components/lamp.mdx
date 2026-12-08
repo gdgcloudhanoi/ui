@@ -1,0 +1,158 @@
+---
+title: Lamp
+description: A pull-cord lamp that toggles dark mode. Click it, tug the bead, or drag the cord.
+---
+
+<ComponentPreview name="lamp-demo" />
+
+Click the lamp, tap the bead, or grab the bead and pull it down. The cord swings and settles with a damped spring, and the new theme spreads out from the bulb as a growing circle.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/lamp.json
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install cn
+```
+
+</Step>
+<Step>
+
+Add the following CSS to your global stylesheet:
+
+```css title="app/globals.css"
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/lamp.tsx" title="components/ui/lamp.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Lamp } from "@/components/ui/lamp"
+```
+
+```tsx
+<header className="flex items-center gap-4">
+  {/* … */}
+  <Lamp />
+</header>
+```
+
+By default, the component is **uncontrolled**. It reads the theme from the `dark` class on `<html>`, toggles that class, and saves the choice to `localStorage` under the `theme` key.
+
+The lamp hangs from the top of its box, so it fits best at the top edge of a header. The cord and the light cone overflow the 56 × 64 px box. Make sure no parent clips them with `overflow: hidden`.
+
+### With `next-themes`
+
+If your app already manages the theme (for example with [`next-themes`](https://github.com/pacocoursey/next-themes)), pass `theme` and `onThemeChange` so the lamp stays in sync with the rest of your UI and doesn't write to `localStorage` itself.
+
+```tsx
+"use client"
+
+import { useEffect, useState } from "react"
+import { useTheme } from "next-themes"
+
+import { Lamp } from "@/components/ui/lamp"
+
+export function ThemeLamp() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
+  return (
+    <Lamp
+      theme={mounted && resolvedTheme === "dark" ? "dark" : "light"}
+      onThemeChange={setTheme}
+    />
+  )
+}
+```
+
+The `mounted` check prevents a hydration mismatch, because `resolvedTheme` is only known on the client.
+
+### Styling
+
+The shade, cord and bead are drawn with `currentColor`, so set the lamp's color with a text utility:
+
+```tsx
+<Lamp className="text-foreground" />
+```
+
+The lit bulb and the light cone are shown while `<html>` has the `dark` class. The root element also gets `data-state="on"` or `data-state="off"`, which you can use for your own styles.
+
+## Interaction
+
+| Input | Result |
+| --- | --- |
+| Click the lamp or tap the bead | Tugs the cord and toggles the theme. |
+| Drag the bead or the cord more than 12 px, then release | Toggles the theme on release, like a real pull cord. |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> on the focused bead | Tugs the cord and toggles the theme. |
+
+The bead has `role="switch"` and reports the current theme with `aria-checked`.
+
+## Browser Support
+
+The reveal uses the [View Transitions API](https://developer.mozilla.org/docs/Web/API/View_Transition_API). The theme switches instantly, without the reveal, in browsers without `document.startViewTransition` and when the user has turned on `prefers-reduced-motion`. The cord still swings in both cases.
+
+## API Reference
+
+### Lamp
+
+Renders a `<div>` and accepts all of its props except `children`, in addition to:
+
+<TypeTable
+  type={{
+    duration: {
+      description: "Duration of the circular reveal, in milliseconds.",
+      type: "number",
+      default: "500",
+    },
+    theme: {
+      description: "Controlled theme value. When set, the parent owns persistence and the component won't write to localStorage.",
+      type: '"light" | "dark"',
+    },
+    onThemeChange: {
+      description: "Called with the new theme on toggle. Pair with `theme` for controlled usage.",
+      type: '(theme: "light" | "dark") => void',
+    },
+  }}
+/>
+
+## Credits
+
+This component is ported from the lamp in [flutterverse](https://github.com/YeLwinOo-Steve/flutterverse) (`lamp.dart` and `lamp_rope.dart`) by [Ye Lwin Oo](https://github.com/YeLwinOo-Steve).
