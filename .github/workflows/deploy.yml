@@ -1,0 +1,90 @@
+name: Deploy to GitHub Pages
+
+# One Pages site serves both branches:
+#   main -> <site>/
+#   dev  -> <site>/dev/
+# Every run rebuilds both branches so neither deploy wipes out the other.
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - name: Checkout dev
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: dev
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            main/pnpm-lock.yaml
+            dev/pnpm-lock.yaml
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # base_path is "/ui" on gdgcloudhanoi.github.io/ui, "" with a custom domain
+      - name: Build main
+        working-directory: main
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Build dev
+        working-directory: dev
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}/dev
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Combine sites
+        run: |
+          mkdir site
+          cp -r main/out/. site/
+          rm -rf site/dev
+          cp -r dev/out site/dev
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
