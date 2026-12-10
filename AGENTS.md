@@ -1,4 +1,4 @@
-# Fumadocs
+## Fumadocs
 
 This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs and conventions of Fumadocs may differ from your training data, so check its docs for the task at hand:
 

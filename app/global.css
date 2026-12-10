@@ -1,6 +1,129 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+/* shadcn.css maps Fumadocs' --color-fd-* onto the shadcn variables below, so the
+   docs chrome and the home page share one set of DESIGN.md tokens. */
+@import 'fumadocs-ui/css/shadcn.css';
 @import 'fumadocs-ui/css/preset.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* DESIGN.md tokens — keep in step with homepage/app/globals.css */
+@theme static {
+  --color-ink: #202124;
+  --color-ink-deep: #000000;
+  --color-charcoal: #303134;
+  --color-body: #3c4043;
+  --color-mute: #5f6368;
+  --color-stone: #80868b;
+  --color-ash: #9aa0a6;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f8f9fa;
+  --color-surface-card: #f1f3f4;
+  --color-surface-dark: #202124;
+  --color-surface-dark-elevated: #303134;
+  --color-hairline: #dadce0;
+  --color-hairline-strong: #5f6368;
+  --color-on-dark: #e8eaed;
+  --color-on-dark-mute: #9aa0a6;
+
+  --color-brand: #1a73e8;
+  --color-brand-hover: #1967d2;
+  --color-brand-active: #185abc;
+  --color-danger: #d93025;
+  --color-warning: #f9ab00;
+  --color-success: #188038;
+
+  --text-display: 38px;
+  --text-display--line-height: 1.5;
+  --text-caption: 14px;
+  --text-caption--line-height: 2;
+  --text-code: 15px;
+  --text-code--line-height: 1.5;
+
+  --spacing-section: 96px;
+  --container-frame: 1080px;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  /* 4px on controls; containers stay square. rounded-full is untouched. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  /* Flat system: no drop shadows. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+}
+
+:root {
+  --radius: 4px;
+  --background: #ffffff;
+  --foreground: #202124;
+  --card: #ffffff;
+  --card-foreground: #202124;
+  --popover: #ffffff;
+  --popover-foreground: #202124;
+  --primary: #1a73e8;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f4;
+  --secondary-foreground: #202124;
+  --muted: #f8f9fa;
+  --muted-foreground: #5f6368;
+  --accent: #f1f3f4;
+  --accent-foreground: #202124;
+  --destructive: #d93025;
+  --border: #dadce0;
+  --ring: #1a73e8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #3c4043;
+  --sidebar-accent: #f1f3f4;
+  --sidebar-accent-foreground: #202124;
+  --sidebar-border: #dadce0;
+  --sidebar-ring: #1a73e8;
+  --sidebar-primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #202124;
+  --foreground: #e8eaed;
+  --card: #292a2d;
+  --card-foreground: #e8eaed;
+  --popover: #292a2d;
+  --popover-foreground: #e8eaed;
+  --primary: #8ab4f8;
+  --primary-foreground: #202124;
+  --secondary: #303134;
+  --secondary-foreground: #e8eaed;
+  --muted: #303134;
+  --muted-foreground: #9aa0a6;
+  --accent: #3c4043;
+  --accent-foreground: #e8eaed;
+  --destructive: #f28b82;
+  --border: #3c4043;
+  --ring: #8ab4f8;
+  --sidebar: #202124;
+  --sidebar-foreground: #bdc1c6;
+  --sidebar-accent: #3c4043;
+  --sidebar-accent-foreground: #e8eaed;
+  --sidebar-border: #3c4043;
+  --sidebar-ring: #8ab4f8;
+  --sidebar-primary-foreground: #202124;
+}
+
+@layer base {
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-fd-background text-fd-foreground;
+  }
+}
 
 html {
   scrollbar-gutter: stable;
