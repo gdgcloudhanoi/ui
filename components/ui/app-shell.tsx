@@ -83,6 +83,8 @@ type AppShellProps = Omit<
   userActions?: AppShellUserAction[]
   onSignOut: () => void | Promise<void>
   signOutLabel?: string
+  /** Accessible name of the menu. */
+  navLabel?: string
   logo?: React.ReactNode
   homeHref?: string
   /** Header title. Defaults to the title of the current menu entry. */
@@ -99,6 +101,7 @@ function AppShell({
   userActions,
   onSignOut,
   signOutLabel = "Đăng xuất",
+  navLabel = "Menu chính",
   logo = "GDG Cloud Hanoi",
   homeHref = "/",
   title,
@@ -121,6 +124,7 @@ function AppShell({
         userActions={userActions}
         onSignOut={onSignOut}
         signOutLabel={signOutLabel}
+        navLabel={navLabel}
       />
       <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4 lg:px-6">
@@ -149,6 +153,7 @@ function AppShellSidebar({
   userActions = [],
   onSignOut,
   signOutLabel,
+  navLabel,
 }: {
   menu: AppShellItem[]
   currentHref: string | undefined
@@ -159,6 +164,7 @@ function AppShellSidebar({
   userActions?: AppShellUserAction[]
   onSignOut: () => void | Promise<void>
   signOutLabel: string
+  navLabel: string
 }) {
   const { isMobile, setOpenMobile } = useSidebar()
   const [pending, startTransition] = React.useTransition()
@@ -186,7 +192,7 @@ function AppShellSidebar({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <nav aria-label="Menu chính">
+        <nav aria-label={navLabel}>
           <SidebarGroup>
             <SidebarMenu>
               {menu.map((item) =>

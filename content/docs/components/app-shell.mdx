@@ -91,6 +91,7 @@ The component has no router and no permission logic. Filter `menu` in your app b
     userActions: { description: "Entries above sign-out, each with `href` or `onSelect`.", type: "AppShellUserAction[]" },
     onSignOut: { description: "Signs out. Handle failures inside it.", type: "() => void | Promise<void>", required: true },
     signOutLabel: { description: "Text of the sign-out entry.", type: "string", default: '"Đăng xuất"' },
+    navLabel: { description: "Accessible name of the menu.", type: "string", default: '"Menu chính"' },
     logo: { description: "Content of the home link at the top.", type: "ReactNode", default: '"GDG Cloud Hanoi"' },
     homeHref: { description: "Target of that link.", type: "string", default: '"/"' },
     title: { description: "Header title, instead of the current entry.", type: "ReactNode" },
