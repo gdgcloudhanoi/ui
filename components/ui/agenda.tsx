@@ -77,7 +77,7 @@ function Agenda({
             <td
               role="cell"
               colSpan={speaker ? undefined : 2}
-              className="py-4 pr-6 wrap-break-word max-md:block max-md:p-0"
+              className="py-4 pr-6 wrap-anywhere max-md:block max-md:p-0"
             >
               {kind && (
                 <span className="block text-caption text-muted-foreground">
@@ -97,7 +97,7 @@ function Agenda({
             {speaker && (
               <td
                 role="cell"
-                className="py-4 wrap-break-word max-md:block max-md:p-0 max-md:pt-2"
+                className="py-4 wrap-anywhere max-md:block max-md:p-0 max-md:pt-2"
               >
                 <span className="block text-foreground">{speaker.name}</span>
                 {speaker.role && (
