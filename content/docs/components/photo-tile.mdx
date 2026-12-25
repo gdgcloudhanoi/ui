@@ -1,0 +1,158 @@
+---
+title: Photo Tile
+description: A square-cornered photo that is a link or a button, with a count badge for groups.
+---
+
+<ComponentPreview name="photo-tile-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/photo-tile
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependency:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/photo-tile.tsx" title="components/ui/photo-tile.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PhotoTile } from "@/components/ui/photo-tile"
+```
+
+```tsx
+<PhotoTile
+  src="/photos/1.webp"
+  alt="Khán giả ghi chép"
+  href="/photos/1"
+  linkComponent={Link}
+  className="aspect-square"
+/>
+```
+
+The tile fills its grid cell or the size you set in `className`. It is a link when it has an `href`, and a button otherwise. Its name for screen readers is `alt`, followed by the number of photos in a group.
+
+For a portrait photo, set `position` to keep the faces in frame: `"50% 20%"` shows more of the top.
+
+### With next/image
+
+`renderImage` receives everything the image needs. Spread it on `next/image` and add `fill`:
+
+```tsx
+<PhotoTile {...photo} renderImage={(props) => <Image {...props} fill />} />
+```
+
+## API Reference
+
+### PhotoTile
+
+Accepts the global HTML attributes, in addition to:
+
+<TypeTable
+  type={{
+    src: {
+      description: "Address of the image.",
+      type: "string",
+      required: true,
+    },
+    alt: {
+      description: "Describes the photo and names the link or button.",
+      type: "string",
+      required: true,
+    },
+    href: {
+      description: "Renders a link instead of a button.",
+      type: "string",
+    },
+    onClick: {
+      description: "Called on click, for links and buttons.",
+      type: "(event: MouseEvent) => void",
+    },
+    linkComponent: {
+      description: "The app's link component, such as `next/link`.",
+      type: "React.ElementType",
+      default: "\"a\"",
+    },
+    count: {
+      description: "Photos in the group. The badge shows from 2.",
+      type: "number",
+      default: "1",
+    },
+    position: {
+      description: "CSS `object-position` of the image.",
+      type: "string",
+      default: "\"50% 50%\"",
+    },
+    sizes: {
+      description: "`sizes` of the image.",
+      type: "string",
+    },
+    loading: {
+      description: "`loading` of the image.",
+      type: "\"eager\" | \"lazy\"",
+      default: "\"lazy\"",
+    },
+    fetchPriority: {
+      description: "`fetchPriority` of the image.",
+      type: "\"high\"",
+    },
+    renderImage: {
+      description: "Renders the image. The default is an `<img>`.",
+      type: "(props: PhotoImageProps) => ReactNode",
+    },
+  }}
+/>
+
+### PhotoCountBadge
+
+The badge on its own, for a photo that isn't a `PhotoTile`. Its parent needs `relative`. Renders a `<span>` and accepts all of its props except `children`, in addition to:
+
+<TypeTable
+  type={{
+    count: {
+      description: "Photos in the group.",
+      type: "number",
+      required: true,
+    },
+    label: {
+      description: "Read by screen readers after the number.",
+      type: "string",
+      default: "\"ảnh trong nhóm\"",
+    },
+  }}
+/>

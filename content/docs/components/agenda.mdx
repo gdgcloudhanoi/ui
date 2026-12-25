@@ -1,0 +1,84 @@
+---
+title: Agenda
+description: An event schedule, as a table on wide screens and stacked rows on phones.
+---
+
+<ComponentPreview name="agenda-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/agenda
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/agenda.tsx" title="components/ui/agenda.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Agenda } from "@/components/ui/agenda"
+```
+
+```tsx
+<Agenda
+  aria-label="Agenda"
+  items={[
+    { start: "12:30", end: "13:20", title: "Check-in & Networking" },
+    {
+      start: "13:30",
+      end: "14:10",
+      kind: "Techtalk",
+      title: "MCP? I Hardly Know Her!",
+      speaker: { name: "Mr. Weiyuan Liu", role: "Director of Engineering @ Ascenda" },
+    },
+  ]}
+/>
+```
+
+Sessions without a `kind` and a `speaker`, such as breaks, are muted. The table turns into stacked rows below 768px.
+
+## API Reference
+
+Renders a `<table>` and accepts all of its props except `children`, in addition to:
+
+<TypeTable
+  type={{
+    items: {
+      description: "Sessions in order.",
+      type: "{ start: string; end: string; title: string; kind?: string; speaker?: { name: string; role?: string } }[]",
+      required: true,
+    },
+    columns: {
+      description: "Column headings.",
+      type: "{ time: string; session: string; speaker: string }",
+      default: "{ time: \"Thời gian\", session: \"Phiên\", speaker: \"Diễn giả\" }",
+    },
+  }}
+/>

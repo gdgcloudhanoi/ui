@@ -37,6 +37,16 @@ import SubmitButtonDemo from "./submit-button-demo"
 import RowActionsDemo from "./row-actions-demo"
 import IdentityDemo from "./identity-demo"
 import AppShellDemo from "./app-shell-demo"
+import AccordionDemo from "./accordion-demo"
+import CarouselDemo from "./carousel-demo"
+import NoticeBarDemo from "./notice-bar-demo"
+import StatTileDemo from "./stat-tile-demo"
+import CheckRowDemo from "./check-row-demo"
+import CheckRowFacts from "./check-row-facts"
+import AgendaDemo from "./agenda-demo"
+import EventRowDemo from "./event-row-demo"
+import PhotoTileDemo from "./photo-tile-demo"
+import PhotoMosaicDemo from "./photo-mosaic-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -188,5 +198,45 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "app-shell-demo": {
       component: AppShellDemo,
       path: "components/demos/app-shell-demo.tsx",
+    },
+    "accordion-demo": {
+      component: AccordionDemo,
+      path: "components/demos/accordion-demo.tsx",
+    },
+    "carousel-demo": {
+      component: CarouselDemo,
+      path: "components/demos/carousel-demo.tsx",
+    },
+    "notice-bar-demo": {
+      component: NoticeBarDemo,
+      path: "components/demos/notice-bar-demo.tsx",
+    },
+    "stat-tile-demo": {
+      component: StatTileDemo,
+      path: "components/demos/stat-tile-demo.tsx",
+    },
+    "check-row-demo": {
+      component: CheckRowDemo,
+      path: "components/demos/check-row-demo.tsx",
+    },
+    "check-row-facts": {
+      component: CheckRowFacts,
+      path: "components/demos/check-row-facts.tsx",
+    },
+    "agenda-demo": {
+      component: AgendaDemo,
+      path: "components/demos/agenda-demo.tsx",
+    },
+    "event-row-demo": {
+      component: EventRowDemo,
+      path: "components/demos/event-row-demo.tsx",
+    },
+    "photo-tile-demo": {
+      component: PhotoTileDemo,
+      path: "components/demos/photo-tile-demo.tsx",
+    },
+    "photo-mosaic-demo": {
+      component: PhotoMosaicDemo,
+      path: "components/demos/photo-mosaic-demo.tsx",
     },
   }

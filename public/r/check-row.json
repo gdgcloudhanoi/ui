@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "check-row",
+  "title": "Check Row",
+  "description": "A list row with a check icon, a label and a description.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/check-row.tsx",
+      "content": "import { CircleCheckBigIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction CheckRow({\n  label,\n  description,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"li\">, \"children\"> & {\n  label?: React.ReactNode\n  description?: React.ReactNode\n}) {\n  return (\n    <li\n      data-slot=\"check-row\"\n      className={cn(\n        \"flex gap-2 py-2 text-body dark:text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      {/* mt-1 centres the icon on the 24px first line. */}\n      <CircleCheckBigIcon\n        aria-hidden\n        className=\"mt-1 size-4 shrink-0 text-foreground\"\n      />\n      <div className=\"flex min-w-0 flex-col wrap-break-word md:flex-row md:gap-2\">\n        {label && (\n          <span className=\"font-medium text-foreground md:not-last:max-w-1/2 md:not-last:shrink-0\">\n            {label}\n          </span>\n        )}\n        {description && <span className=\"min-w-0\">{description}</span>}\n      </div>\n    </li>\n  )\n}\n\nexport { CheckRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

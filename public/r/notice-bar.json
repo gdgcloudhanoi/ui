@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-bar",
+  "title": "Notice Bar",
+  "description": "A one-line link at the top of the page frame.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/notice-bar.tsx",
+      "content": "import { ArrowRightIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction NoticeBar({\n  label,\n  href,\n  linkComponent: LinkComponent = \"a\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"a\">, \"children\" | \"href\"> & {\n  label: React.ReactNode\n  href: string\n  /** The app's link, such as `next/link`. */\n  linkComponent?: React.ElementType\n}) {\n  return (\n    <LinkComponent\n      data-slot=\"notice-bar\"\n      href={href}\n      {...(/^https?:/.test(href) && {\n        target: \"_blank\",\n        rel: \"noopener noreferrer\",\n      })}\n      className={cn(\n        \"group/notice-bar flex items-center justify-center gap-2 border-b border-border bg-muted px-6 py-2.5 text-center text-caption text-body outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset lg:px-20 dark:text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <span className=\"min-w-0\">{label}</span>\n      <ArrowRightIcon\n        aria-hidden\n        className=\"size-4 shrink-0 text-primary transition-transform motion-safe:group-hover/notice-bar:translate-x-0.5\"\n      />\n    </LinkComponent>\n  )\n}\n\nexport { NoticeBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
