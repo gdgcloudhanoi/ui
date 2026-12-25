@@ -1,0 +1,89 @@
+---
+title: Check Row
+description: A list row with a check icon, a label and a description.
+---
+
+<ComponentPreview name="check-row-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/check-row
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependency:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/check-row.tsx" title="components/ui/check-row.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CheckRow } from "@/components/ui/check-row"
+```
+
+```tsx
+<ul>
+  <CheckRow label="Kết nối" description="Gặp gỡ những người yêu công nghệ tại Hà Nội." />
+</ul>
+```
+
+The description follows the label on the same line from 768px, and sits below it on phones.
+
+## Examples
+
+### Facts
+
+Leave out `label` for short facts, such as the date and place in a hero.
+
+<ComponentPreview name="check-row-facts" />
+
+## API Reference
+
+Renders an `<li>`, so it must be inside a list. Accepts all props of `<li>` except `children`, in addition to:
+
+<TypeTable
+  type={{
+    label: {
+      description: "Emphasised text at the start.",
+      type: "ReactNode",
+    },
+    description: {
+      description: "Text after the label.",
+      type: "ReactNode",
+    },
+  }}
+/>

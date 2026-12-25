@@ -451,6 +451,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "check-row",
+      "type": "registry:ui",
+      "title": "Check Row",
+      "description": "A list row with a check icon, a label and a description.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/check-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

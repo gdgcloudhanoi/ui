@@ -21,6 +21,8 @@ import AccordionDemo from "./accordion-demo"
 import CarouselDemo from "./carousel-demo"
 import NoticeBarDemo from "./notice-bar-demo"
 import StatTileDemo from "./stat-tile-demo"
+import CheckRowDemo from "./check-row-demo"
+import CheckRowFacts from "./check-row-facts"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -108,5 +110,13 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "stat-tile-demo": {
       component: StatTileDemo,
       path: "components/demos/stat-tile-demo.tsx",
+    },
+    "check-row-demo": {
+      component: CheckRowDemo,
+      path: "components/demos/check-row-demo.tsx",
+    },
+    "check-row-facts": {
+      component: CheckRowFacts,
+      path: "components/demos/check-row-facts.tsx",
     },
   }
