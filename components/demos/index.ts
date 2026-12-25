@@ -32,6 +32,7 @@ import TableDemo from "./table-demo"
 import AvatarDemo from "./avatar-demo"
 import CollapsibleDemo from "./collapsible-demo"
 import SidebarDemo from "./sidebar-demo"
+import InputOTPDemo from "./input-otp-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -163,5 +164,9 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "sidebar-demo": {
       component: SidebarDemo,
       path: "components/demos/sidebar-demo.tsx",
+    },
+    "input-otp-demo": {
+      component: InputOTPDemo,
+      path: "components/demos/input-otp-demo.tsx",
     },
   }
