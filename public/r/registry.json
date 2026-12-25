@@ -506,6 +506,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "photo-mosaic",
+      "type": "registry:ui",
+      "title": "Photo Mosaic",
+      "description": "A photo grid of mixed tile sizes that has no gaps for any number of photos.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/photo-tile"],
+      "files": [
+        {
+          "path": "components/ui/photo-mosaic.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/photo-mosaic-layout.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
