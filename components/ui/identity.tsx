@@ -28,11 +28,13 @@ function Identity({
       <Avatar>
         {image && <AvatarImage src={image} alt="" />}
         <AvatarFallback aria-hidden className="uppercase">
-          {name.slice(0, 2)}
+          {/* By code point: half an emoji breaks hydration. */}
+          {Array.from(name).slice(0, 2).join("")}
         </AvatarFallback>
       </Avatar>
-      <div className="grid min-w-0 leading-tight">
-        <span className="truncate font-medium">
+      {/* A table column would otherwise shrink to the avatar on narrow screens. */}
+      <div className="grid min-w-0 leading-tight in-data-[slot=table-cell]:min-w-40">
+        <span className="truncate font-medium" title={name}>
           {name}
           {self && (
             <span className="font-normal text-muted-foreground"> {selfLabel}</span>
