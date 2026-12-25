@@ -5,8 +5,10 @@
   "scripts": {
     "build": "pnpm dlx shadcn@latest build && next build",
     "dev": "next dev",
+    "registry:check": "node scripts/check-registry.mjs",
     "start": "next start",
     "start:static": "npx serve@latest out",
+    "test": "node --test 'scripts/*.test.mjs'",
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
