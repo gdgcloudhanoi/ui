@@ -25,6 +25,7 @@ import CheckRowDemo from "./check-row-demo"
 import CheckRowFacts from "./check-row-facts"
 import AgendaDemo from "./agenda-demo"
 import EventRowDemo from "./event-row-demo"
+import PhotoTileDemo from "./photo-tile-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -128,5 +129,9 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "event-row-demo": {
       component: EventRowDemo,
       path: "components/demos/event-row-demo.tsx",
+    },
+    "photo-tile-demo": {
+      component: PhotoTileDemo,
+      path: "components/demos/photo-tile-demo.tsx",
     },
   }

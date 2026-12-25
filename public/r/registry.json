@@ -492,6 +492,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "photo-tile",
+      "type": "registry:ui",
+      "title": "Photo Tile",
+      "description": "A square-cornered photo that is a link or a button, with a count badge for groups.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/photo-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
