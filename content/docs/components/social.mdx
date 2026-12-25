@@ -1,0 +1,61 @@
+---
+title: Social
+description: GitHub, Facebook, Instagram, LinkedIn, X and Discord icons drawn in the current colour.
+---
+
+<ComponentPreview name="social-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/social
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/social.tsx" title="components/ui/social.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { GitHubIcon } from "@/components/ui/social"
+```
+
+```tsx
+<a href="https://github.com/gdgcloudhanoi" className="text-muted-foreground hover:text-foreground">
+  <GitHubIcon />
+</a>
+```
+
+Each icon is labelled with the name of its network, so a link that contains only an icon already has an accessible name. When the link also has text, pass `aria-hidden` to the icon.
+
+## API Reference
+
+### Icons
+
+`GitHubIcon`, `FacebookIcon`, `InstagramIcon`, `LinkedInIcon`, `XIcon` and `DiscordIcon` render a 16px `<svg>` and accept all of its props.

@@ -357,6 +357,45 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "social",
+      "type": "registry:ui",
+      "title": "Social",
+      "description": "GitHub, Facebook, Instagram, LinkedIn, X and Discord icons drawn in the current colour.",
+      "registryDependencies": ["@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/social.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "type": "registry:ui",
+      "title": "Section",
+      "description": "A hairline-ruled content block of the page frame, with a section label.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/section.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site Footer",
+      "description": "Equal-width footer link cells and the legal row below the page frame.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/site-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

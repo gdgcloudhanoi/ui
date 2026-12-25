@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section",
+  "title": "Section",
+  "description": "A hairline-ruled content block of the page frame, with a section label.",
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/section.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nfunction Section({\n  className,\n  ...props\n}: React.ComponentProps<\"section\">) {\n  return (\n    <section\n      data-slot=\"section\"\n      className={cn(\n        \"border-t border-border px-6 py-12 first:border-t-0 lg:px-20 lg:py-16\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SectionLabel({\n  className,\n  ...props\n}: React.ComponentProps<\"h2\">) {\n  return (\n    <h2\n      data-slot=\"section-label\"\n      className={cn(\"mb-4 text-base font-bold text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Section, SectionLabel }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

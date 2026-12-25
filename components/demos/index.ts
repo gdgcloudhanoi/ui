@@ -13,6 +13,10 @@ import InputDemo from "./input-demo"
 import InputStates from "./input-states"
 import LabelDemo from "./label-demo"
 import CardDemo from "./card-demo"
+import SocialDemo from "./social-demo"
+import SectionDemo from "./section-demo"
+import SiteFooterDemo from "./site-footer-demo"
+import LegalRowDemo from "./legal-row-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -68,5 +72,21 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "card-demo": {
       component: CardDemo,
       path: "components/demos/card-demo.tsx",
+    },
+    "social-demo": {
+      component: SocialDemo,
+      path: "components/demos/social-demo.tsx",
+    },
+    "section-demo": {
+      component: SectionDemo,
+      path: "components/demos/section-demo.tsx",
+    },
+    "site-footer-demo": {
+      component: SiteFooterDemo,
+      path: "components/demos/site-footer-demo.tsx",
+    },
+    "legal-row-demo": {
+      component: LegalRowDemo,
+      path: "components/demos/legal-row-demo.tsx",
     },
   }

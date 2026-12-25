@@ -1,0 +1,68 @@
+---
+title: Section
+description: A hairline-ruled content block of the page frame, with a section label.
+---
+
+<ComponentPreview name="section-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/section
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/section.tsx" title="components/ui/section.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Section, SectionLabel } from "@/components/ui/section"
+```
+
+```tsx
+<main className="mx-auto max-w-frame border-border lg:border-x">
+  <Section>
+    <SectionLabel>Về sự kiện</SectionLabel>
+    <p>Nội dung</p>
+  </Section>
+</main>
+```
+
+Sections draw their own top hairline, except the first one in its parent. The padding is 24px by 48px on mobile and 80px by 64px from `lg`.
+
+## API Reference
+
+### Section
+
+Renders a `<section>` and accepts all of its props.
+
+### SectionLabel
+
+Renders an `<h2>` and accepts all of its props.
