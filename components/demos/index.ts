@@ -28,6 +28,10 @@ import DialogDestructive from "./dialog-destructive"
 import SheetDemo from "./sheet-demo"
 import DropdownMenuDemo from "./dropdown-menu-demo"
 import TooltipDemo from "./tooltip-demo"
+import TableDemo from "./table-demo"
+import AvatarDemo from "./avatar-demo"
+import CollapsibleDemo from "./collapsible-demo"
+import SidebarDemo from "./sidebar-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -143,5 +147,21 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "tooltip-demo": {
       component: TooltipDemo,
       path: "components/demos/tooltip-demo.tsx",
+    },
+    "table-demo": {
+      component: TableDemo,
+      path: "components/demos/table-demo.tsx",
+    },
+    "avatar-demo": {
+      component: AvatarDemo,
+      path: "components/demos/avatar-demo.tsx",
+    },
+    "collapsible-demo": {
+      component: CollapsibleDemo,
+      path: "components/demos/collapsible-demo.tsx",
+    },
+    "sidebar-demo": {
+      component: SidebarDemo,
+      path: "components/demos/sidebar-demo.tsx",
     },
   }

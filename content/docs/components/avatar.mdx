@@ -1,0 +1,71 @@
+---
+title: Avatar
+description: A round image with a text fallback.
+---
+
+<ComponentPreview name="avatar-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/avatar
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/avatar.tsx" title="components/ui/avatar.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src={user.image} alt={user.name} />
+  <AvatarFallback>AN</AvatarFallback>
+</Avatar>
+```
+
+## API Reference
+
+Wraps the [Base UI Avatar](https://base-ui.com/react/components/avatar) and accepts its props. `Avatar` takes `size` of `"sm"`, `"default"` or `"lg"`. `AvatarBadge`, `AvatarGroup` and `AvatarGroupCount` compose with it.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).
