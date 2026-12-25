@@ -18,6 +18,7 @@ import SectionDemo from "./section-demo"
 import SiteFooterDemo from "./site-footer-demo"
 import LegalRowDemo from "./legal-row-demo"
 import AccordionDemo from "./accordion-demo"
+import CarouselDemo from "./carousel-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -93,5 +94,9 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "accordion-demo": {
       component: AccordionDemo,
       path: "components/demos/accordion-demo.tsx",
+    },
+    "carousel-demo": {
+      component: CarouselDemo,
+      path: "components/demos/carousel-demo.tsx",
     },
   }
