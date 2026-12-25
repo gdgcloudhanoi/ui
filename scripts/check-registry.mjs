@@ -12,9 +12,9 @@ const EXTENSIONS = ["", ".ts", ".tsx", ".css", "/index.ts", "/index.tsx"]
 
 /** Module specifiers imported by a source file, including `import()` and re-exports. */
 export function importsOf(source) {
-  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s,;{}()])\/\/.*$/gm, "$1")
   const pattern =
-    /^\s*(?:import|export)\b[^"';]*?\bfrom\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']/gm
+    /(?:^|;)\s*(?:import|export)\b[^"';]*?\bfrom\s*["']([^"']+)["']|(?:^|;)\s*import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']/gm
   return [...code.matchAll(pattern)].map((m) => m[1] ?? m[2] ?? m[3])
 }
 
@@ -45,11 +45,14 @@ export function checkRegistry(registry, root) {
         const name = dependency.slice(NAMESPACE.length)
         if (names.has(name)) declared.add(name)
         else fail(`registryDependency "${dependency}" is not in registry.json`)
-      } else if (dependency.includes(REGISTRY_HOST)) {
+      } else if (dependency.includes(REGISTRY_HOST) || /^https?:\/\/(localhost|127\.0\.0\.1)\b/.test(dependency)) {
         fail(`write registryDependency "${dependency}" as ${NAMESPACE}<name>`)
-      } else if (!dependency.startsWith("@") && !dependency.includes("://")) {
-        // The shadcn CLI resolves a bare name to stock shadcn/ui, not to this registry.
-        fail(`registryDependency "${dependency}" would install stock shadcn/ui, use ${NAMESPACE}${dependency}`)
+      } else if (
+        dependency.startsWith("@shadcn/") ||
+        (!dependency.startsWith("@") && !dependency.includes("://"))
+      ) {
+        // The shadcn CLI resolves these to stock shadcn/ui, not to this registry.
+        fail(`registryDependency "${dependency}" would install stock shadcn/ui, use ${NAMESPACE}<name>`)
       }
     }
 

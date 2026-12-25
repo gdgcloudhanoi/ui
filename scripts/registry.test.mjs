@@ -45,6 +45,20 @@ const c = () => import("c")
   )
 })
 
+test("importsOf is not confused by comments or by several statements on one line", () => {
+  assert.deepEqual(
+    importsOf(`"use client"; import a from "a"; import b from "b"
+import {
+  c, // it's the "main" one
+} from "c"
+export function f() {
+  return a // from "nowhere"
+}
+`),
+    ["a", "b", "c"]
+  )
+})
+
 test("accepts a declared internal import", () => {
   const button = item("button", `export const Button = null`)
   const dialog = item("dialog", `import { Button } from "@/components/ui/button"`, {
@@ -70,8 +84,11 @@ test("rejects registryDependencies outside the namespace", () => {
 
   assert.match(withDependency("button"), /stock shadcn/)
   assert.match(withDependency("https://ui.gdgcloudhanoi.dev/r/button.json"), /write registryDependency/)
+  assert.match(withDependency("http://localhost:3002/r/button.json"), /write registryDependency/)
+  assert.match(withDependency("@shadcn/button"), /stock shadcn/)
   assert.match(withDependency("@gdgcloudhanoi/nope"), /not in registry\.json/)
   assert.equal(withDependency("@gdgcloudhanoi/button"), "")
+  assert.equal(withDependency("@magicui/marquee"), "")
 })
 
 test("reports theme tokens that differ from the docs stylesheet", () => {
