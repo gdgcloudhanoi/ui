@@ -337,7 +337,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "A label for a form control.",
-      "registryDependencies": ["@gdgcloudhanoi/utils"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
       "files": [
         {
           "path": "components/ui/label.tsx",
