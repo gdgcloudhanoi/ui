@@ -1,0 +1,59 @@
+---
+title: Skeleton
+description: A pulsing placeholder for content that is loading.
+---
+
+<ComponentPreview name="skeleton-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/skeleton
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/skeleton.tsx" title="components/ui/skeleton.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+```
+
+```tsx
+<Skeleton className="h-4 w-40" />
+```
+
+## API Reference
+
+Renders a `<div>` hidden from screen readers, so announce the loading state on the region around it. The pulse stops when the user prefers reduced motion.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

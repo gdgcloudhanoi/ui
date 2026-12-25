@@ -17,6 +17,12 @@ import SocialDemo from "./social-demo"
 import SectionDemo from "./section-demo"
 import SiteFooterDemo from "./site-footer-demo"
 import LegalRowDemo from "./legal-row-demo"
+import TextareaDemo from "./textarea-demo"
+import BadgeDemo from "./badge-demo"
+import SkeletonDemo from "./skeleton-demo"
+import FieldDemo from "./field-demo"
+import FieldErrors from "./field-errors"
+import SelectDemo from "./select-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -88,5 +94,29 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "legal-row-demo": {
       component: LegalRowDemo,
       path: "components/demos/legal-row-demo.tsx",
+    },
+    "textarea-demo": {
+      component: TextareaDemo,
+      path: "components/demos/textarea-demo.tsx",
+    },
+    "badge-demo": {
+      component: BadgeDemo,
+      path: "components/demos/badge-demo.tsx",
+    },
+    "skeleton-demo": {
+      component: SkeletonDemo,
+      path: "components/demos/skeleton-demo.tsx",
+    },
+    "field-demo": {
+      component: FieldDemo,
+      path: "components/demos/field-demo.tsx",
+    },
+    "field-errors": {
+      component: FieldErrors,
+      path: "components/demos/field-errors.tsx",
+    },
+    "select-demo": {
+      component: SelectDemo,
+      path: "components/demos/select-demo.tsx",
     },
   }

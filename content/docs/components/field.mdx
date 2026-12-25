@@ -1,0 +1,98 @@
+---
+title: Field
+description: A form control with its label, description and errors, connected with ARIA.
+---
+
+<ComponentPreview name="field-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/field
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`label`](/docs/components/label), [`separator`](/docs/components/separator) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/field.tsx" title="components/ui/field.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
+```
+
+```tsx
+<Field invalid={Boolean(errors?.length)}>
+  <FieldLabel>Email</FieldLabel>
+  <Input name="email" type="email" />
+  <FieldDescription>Dùng để gửi lời mời.</FieldDescription>
+  <FieldError errors={errors} />
+</Field>
+```
+
+## Examples
+
+### Errors
+
+Submit the form to see several errors at once.
+
+<ComponentPreview name="field-errors" />
+
+## API Reference
+
+`Field` wraps the [Base UI Field](https://base-ui.com/react/components/field). `Input`, `Textarea`, `SelectTrigger` and `InputOTP` placed inside it get their name, description and errors through `aria-labelledby` and `aria-describedby`. Set `invalid` to put `aria-invalid` on the control.
+
+<TypeTable
+  type={{
+    "Field invalid": { description: "Marks the control as invalid.", type: "boolean" },
+    "Field orientation": { description: "Layout of label and control.", type: '"vertical" | "horizontal" | "responsive"', default: '"vertical"' },
+    "FieldError errors": { description: "Messages to show. Duplicates show once, several show as a list, none renders nothing.", type: "(string | { message?: string } | undefined)[]" },
+  }}
+/>
+
+`FieldSet`, `FieldLegend`, `FieldGroup`, `FieldContent` and `FieldSeparator` lay out groups of fields.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).
