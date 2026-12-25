@@ -1,0 +1,123 @@
+---
+title: Theme
+description: Design tokens, the cn helper and the useIsMobile hook that the components build on.
+icon: Palette
+---
+
+The `theme` item carries the tokens of the GDG Cloud Hanoi design system: colours for light and dark mode, text sizes, radius and page width. It maps them to Tailwind CSS v4 and to the variable names shadcn/ui components expect.
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/theme @gdgcloudhanoi/utils --overwrite
+```
+
+## After Installing
+
+### Load Google Sans
+
+The theme reads the font from `--font-sans`. Set it on `<html>`:
+
+```tsx title="app/layout.tsx"
+import { Google_Sans } from "next/font/google"
+
+const googleSans = Google_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  adjustFontFallback: false,
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+})
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="vi" className={googleSans.variable}>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+### Remove starter styles
+
+`create-next-app` adds two rules to `app/globals.css` that override the theme. Delete both:
+
+- the `@media (prefers-color-scheme: dark)` block, which changes the background with the system setting;
+- the `body` rule, which sets the font to Arial.
+
+### Dark mode
+
+Dark colours apply while `<html>` has the `dark` class. Leave the class out for a light-only site.
+
+## Tokens
+
+| Group | Utilities |
+| --- | --- |
+| Surfaces | `bg-background`, `bg-card`, `bg-popover`, `bg-muted`, `bg-secondary`, `bg-accent` |
+| Text | `text-foreground`, `text-muted-foreground` |
+| Actions and focus | `bg-primary`, `bg-destructive`, `ring-ring` |
+| Lines | `border-border`, `border-input` |
+| Charts | `fill-chart-1` to `fill-chart-5` |
+| Fixed palette | `text-ink`, `text-body`, `text-mute`, `text-ash`, `bg-canvas`, `bg-surface-soft`, `bg-surface-card`, `bg-surface-dark`, `border-hairline`, `bg-brand`, `text-danger`, `text-warning`, `text-success` |
+| Text sizes | `text-display` (38px), `text-caption` (14px), `text-code` (15px) |
+| Page width | `max-w-frame` (1080px) |
+
+The fixed palette keeps its colour in dark mode. Use the other groups for anything that must follow the theme.
+
+`rounded-md`, `rounded-lg` and `rounded-xl` are all 4px. `rounded-sm` is 2.4px, and `rounded-2xl` is 7.2px for the ticket card.
+
+### Changing a token
+
+Edit the variable in the `:root` or `.dark` block of your stylesheet. For example, `--sidebar` in `.dark` sets the dark sidebar colour, and `--radius-2xl` in `@theme inline` sets the ticket radius.
+
+Adding a component only fills in tokens that are missing. Adding `@gdgcloudhanoi/theme` again resets every token to the values below.
+
+## The cn Helper
+
+`cn` merges class names and lets later Tailwind classes win. The plain helper from `shadcn init` treats `text-caption`, `text-display` and `text-code` as colours, so it drops them next to a real text colour. The `utils` item declares them as sizes:
+
+```tsx
+cn("text-caption", "text-muted-foreground")
+// "text-caption text-muted-foreground"
+```
+
+## useIsMobile
+
+A hook that returns `true` while the viewport is narrower than 768px. It returns `false` during server rendering.
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/use-mobile
+```
+
+```tsx
+import { useIsMobile } from "@/hooks/use-mobile"
+
+const isMobile = useIsMobile()
+```
+
+Prefer Tailwind breakpoints when only the styling changes.
+
+## Manual Setup
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install cn shadcn tw-animate-css
+```
+
+</Step>
+<Step>
+
+Add the `cn` helper to your project.
+
+<ComponentSource src="lib/utils.ts" title="lib/utils.ts" lang="ts" />
+
+</Step>
+<Step>
+
+Copy the stylesheet below, without the two `fumadocs-ui` imports and the rules after `@layer base`.
+
+<ComponentSource src="app/global.css" title="app/globals.css" lang="css" />
+
+</Step>
+</Steps>

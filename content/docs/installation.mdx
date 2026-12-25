@@ -38,12 +38,14 @@ Run `init` in your project root. It creates `components.json` and sets up your C
 npx shadcn@latest init
 ```
 
+For a project that uses only this registry, you can skip `init` and write `components.json` yourself. The [complete file](#complete-componentsjson) is below.
+
 </Step>
 </Steps>
 
 ## Add the Registry
 
-Register the `@gdgcloudhanoi` namespace in your `components.json` so you can install components by name:
+Register the `@gdgcloudhanoi` namespace in your `components.json`. Components depend on each other through this name, so nothing installs without it:
 
 ```json title="components.json"
 {
@@ -55,35 +57,89 @@ Register the `@gdgcloudhanoi` namespace in your `components.json` so you can ins
 
 Keep the other fields that `shadcn init` generated. Only add the `registries` key.
 
+### Registry URLs
+
+| Channel | URL | Contents |
+| --- | --- | --- |
+| Production | `https://ui.gdgcloudhanoi.dev/r/{name}.json` | Released components, from `main` |
+| Preview | `https://ui.gdgcloudhanoi.dev/dev/r/{name}.json` | Upcoming changes, from `dev` |
+| Local | `http://localhost:3002/r/{name}.json` | Your own checkout of this repository |
+
+For the local URL, build the registry and start the docs site in your checkout:
+
+```bash
+pnpm dlx shadcn@latest build
+pnpm dev --port 3002
+```
+
+Run the first command again after each change to a component. Commit the production URL, not the local one.
+
+### Complete components.json
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@gdgcloudhanoi": "https://ui.gdgcloudhanoi.dev/r/{name}.json"
+  }
+}
+```
+
+## Add the Theme
+
+Install the design tokens and the `cn` helper before your first component:
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/theme @gdgcloudhanoi/utils --overwrite
+```
+
+This replaces the colours and radius in your stylesheet and the `cn` helper in `lib/utils.ts`. Then load the font and remove leftover starter styles, as described in [Theme](/docs/theme#after-installing).
+
+You can skip this step if you only want [Animated Theme Toggler](/docs/components/animated-theme-toggler) or [Lamp](/docs/components/lamp), which use no theme tokens.
+
 ## Add Components
 
 Install a component with its namespaced name:
 
 ```npm
-npx shadcn@latest add @gdgcloudhanoi/animated-theme-toggler
+npx shadcn@latest add @gdgcloudhanoi/button
 ```
 
-The CLI writes the component to `components/ui/animated-theme-toggler.tsx`, installs its dependencies, and adds any CSS it needs. Import it like any other component:
+The CLI writes the component to `components/ui/button.tsx`, installs its dependencies, and adds any CSS it needs. Import it like any other component:
 
 ```tsx title="app/page.tsx"
-import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+import { Button } from "@/components/ui/button"
 
 export default function Home() {
   return (
     <div className="flex min-h-svh items-center justify-center">
-      <AnimatedThemeToggler />
+      <Button>Đăng ký</Button>
     </div>
   )
 }
 ```
 
-### Without the namespace
+Always write the namespace. `shadcn add button` installs the original shadcn/ui button instead.
 
-You can also install a component by its full URL, without editing `components.json`:
-
-```npm
-npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/animated-theme-toggler.json
-```
+The CLI asks before it replaces a file you already have, even with `--yes`. In a script or CI, pass `--overwrite` as well.
 
 ### Browse the registry
 
@@ -96,7 +152,7 @@ npx shadcn@latest search @gdgcloudhanoi
 Preview an item's files and dependencies before installing it:
 
 ```npm
-npx shadcn@latest view @gdgcloudhanoi/animated-theme-toggler
+npx shadcn@latest view @gdgcloudhanoi/button
 ```
 
 The full index is also available at [`/r/registry.json`](https://ui.gdgcloudhanoi.dev/r/registry.json).
@@ -105,8 +161,4 @@ The full index is also available at [`/r/registry.json`](https://ui.gdgcloudhano
 
 Every component page has a **Manual** tab with the source code and the dependencies it needs. Copy the file into your project and update the import paths to match your setup.
 
-All components use the [`cn`](https://www.npmjs.com/package/cn) package to merge class names. Install it once:
-
-```npm
-npm install cn
-```
+All components use a `cn` helper to merge class names. [Theme](/docs/theme#manual-setup) shows how to add it, together with the design tokens.

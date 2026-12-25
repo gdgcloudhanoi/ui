@@ -9,6 +9,10 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs an
 - Upgrading Fumadocs: https://fumadocs.dev/docs/next/upgrade.md
 - Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
 
+## Components
+
+Read `CONTRIBUTING.md` before adding or changing a component, and `DESIGN.md` before any styling.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
