@@ -1,0 +1,84 @@
+---
+title: Accordion
+description: Questions that open and close, marked with a plain-text + or −.
+---
+
+<ComponentPreview name="accordion-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/accordion
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependency:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/accordion.tsx" title="components/ui/accordion.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+```
+
+```tsx
+<Accordion>
+  {faqs.map(({ question, answer }) => (
+    <AccordionItem key={question} value={question}>
+      <AccordionTrigger>{question}</AccordionTrigger>
+      <AccordionContent>{answer}</AccordionContent>
+    </AccordionItem>
+  ))}
+</Accordion>
+```
+
+One item is open at a time. Set `multiple` on `Accordion` to allow more. Links inside an answer are underlined.
+
+Closed answers are not in the HTML. Set `hiddenUntilFound` on `Accordion` to keep them there, so that search engines and the browser's page search can find them.
+
+## API Reference
+
+The parts wrap the [Base UI Accordion](https://base-ui.com/react/components/accordion) and accept all of its props: `Accordion` wraps `Root`, `AccordionItem` wraps `Item`, `AccordionTrigger` wraps `Trigger` inside a `Header` (an `<h3>`), and `AccordionContent` wraps `Panel`.
+
+## Credits
+
+Adapted from the [shadcn/ui Accordion](https://ui.shadcn.com/docs/components/accordion), licensed under the [MIT License](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
