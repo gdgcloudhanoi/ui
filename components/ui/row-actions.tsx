@@ -45,7 +45,7 @@ function RowActions({
   label?: string
   actions: RowAction[]
   cancelLabel?: string
-  /** Shown when the thrown error has no message. */
+  /** Shown when the error has no message or was thrown on the server. */
   errorMessage?: string
   pendingLabel?: string
 }) {
@@ -76,37 +76,42 @@ function RowActions({
         if (typeof digest === "string" && digest.startsWith("NEXT_")) {
           throw thrown
         }
-        setError((thrown instanceof Error && thrown.message) || errorMessage)
+        // Any other digest marks a server error, whose message is not for users.
+        setError(
+          (!digest && thrown instanceof Error && thrown.message) || errorMessage
+        )
       }
     })
   }
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          ref={triggerRef}
-          render={
-            <Button variant="ghost" size="icon-sm" aria-label={label} />
-          }
-        >
-          <EllipsisVerticalIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-auto min-w-40">
-          <DropdownMenuGroup>
-            {actions.map((item) => (
-              <DropdownMenuItem
-                key={item.label}
-                variant={item.destructive ? "destructive" : "default"}
-                disabled={item.disabled}
-                onClick={() => ask(item)}
-              >
-                {item.label}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {actions.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            ref={triggerRef}
+            render={
+              <Button variant="ghost" size="icon-sm" aria-label={label} />
+            }
+          >
+            <EllipsisVerticalIcon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-auto min-w-40">
+            <DropdownMenuGroup>
+              {actions.map((item) => (
+                <DropdownMenuItem
+                  key={item.label}
+                  variant={item.destructive ? "destructive" : "default"}
+                  disabled={item.disabled}
+                  onClick={() => ask(item)}
+                >
+                  {item.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
       <Dialog
         open={open}
         disablePointerDismissal={pending || action?.destructive}

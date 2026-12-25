@@ -75,14 +75,14 @@ import { RowActions } from "@/components/ui/row-actions"
 
 Each action asks for confirmation in a dialog. While `run` is pending the dialog stays open and cannot be dismissed. A failure shows in the dialog, where the user can retry. In a destructive dialog the focus starts on the cancel button.
 
-`run` fails by throwing or by returning `{ error: string }`. Prefer the latter for server actions, because Next.js replaces thrown messages in production.
+`run` fails by throwing or by returning `{ error: string }`. Use the latter for server actions: Next.js hides messages thrown on the server, so those show `errorMessage` instead. Without any `actions` the menu button is not rendered.
 
 <TypeTable
   type={{
     actions: { description: "Menu entries.", type: "{ label; confirm; run; destructive?; disabled? }[]", required: true },
     label: { description: "Accessible name of the menu button.", type: "string", default: '"Thao tác"' },
     cancelLabel: { description: "Text of the safe button.", type: "string", default: '"Huỷ"' },
-    errorMessage: { description: "Shown when the error has no message.", type: "string", default: '"Thao tác thất bại."' },
+    errorMessage: { description: "Shown when the error has no message or was thrown on the server.", type: "string", default: '"Thao tác thất bại."' },
     pendingLabel: { description: "Accessible name of the spinner.", type: "string", default: '"Đang xử lý"' },
   }}
 />
