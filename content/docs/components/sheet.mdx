@@ -1,0 +1,91 @@
+---
+title: Sheet
+description: A panel that slides in from an edge of the screen.
+---
+
+<ComponentPreview name="sheet-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/sheet
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/sheet.tsx" title="components/ui/sheet.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger render={<Button />}>Mở</SheetTrigger>
+  <SheetContent side="left">
+    <SheetHeader>
+      <SheetTitle>Tiêu đề</SheetTitle>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## API Reference
+
+Wraps the [Base UI Dialog](https://base-ui.com/react/components/dialog) and accepts its props.
+
+<TypeTable
+  type={{
+    "SheetContent side": { description: "Edge the panel comes from.", type: '"top" | "right" | "bottom" | "left"', default: '"right"' },
+    "SheetContent showCloseButton": { description: "Close button in the corner.", type: "boolean", default: "true" },
+    "SheetContent closeLabel": { description: "Accessible name of that button.", type: "string", default: '"Đóng"' },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

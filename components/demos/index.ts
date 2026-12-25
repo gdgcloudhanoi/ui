@@ -23,6 +23,11 @@ import SkeletonDemo from "./skeleton-demo"
 import FieldDemo from "./field-demo"
 import FieldErrors from "./field-errors"
 import SelectDemo from "./select-demo"
+import DialogDemo from "./dialog-demo"
+import DialogDestructive from "./dialog-destructive"
+import SheetDemo from "./sheet-demo"
+import DropdownMenuDemo from "./dropdown-menu-demo"
+import TooltipDemo from "./tooltip-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -118,5 +123,25 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "select-demo": {
       component: SelectDemo,
       path: "components/demos/select-demo.tsx",
+    },
+    "dialog-demo": {
+      component: DialogDemo,
+      path: "components/demos/dialog-demo.tsx",
+    },
+    "dialog-destructive": {
+      component: DialogDestructive,
+      path: "components/demos/dialog-destructive.tsx",
+    },
+    "sheet-demo": {
+      component: SheetDemo,
+      path: "components/demos/sheet-demo.tsx",
+    },
+    "dropdown-menu-demo": {
+      component: DropdownMenuDemo,
+      path: "components/demos/dropdown-menu-demo.tsx",
+    },
+    "tooltip-demo": {
+      component: TooltipDemo,
+      path: "components/demos/tooltip-demo.tsx",
     },
   }

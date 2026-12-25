@@ -1,0 +1,103 @@
+---
+title: Dialog
+description: A modal window that traps focus and returns it on close.
+---
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/dialog
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/dialog.tsx" title="components/ui/dialog.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button />}>Mở</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Tiêu đề</DialogTitle>
+      <DialogDescription>Mô tả ngắn.</DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## Examples
+
+### Destructive
+
+Focus starts on the safe button, and a click outside does not close the dialog.
+
+<ComponentPreview name="dialog-destructive" />
+
+## API Reference
+
+Wraps the [Base UI Dialog](https://base-ui.com/react/components/dialog) and accepts its props.
+
+<TypeTable
+  type={{
+    "DialogContent showCloseButton": { description: "Close button in the corner.", type: "boolean", default: "true" },
+    "DialogContent closeLabel": { description: "Accessible name of that button.", type: "string", default: '"Đóng"' },
+    "DialogContent initialFocus": { description: "Element focused on open. Point it at the safe button in a destructive dialog.", type: "RefObject<HTMLElement>" },
+    "DialogFooter showCloseButton": { description: "Adds an outline button that closes the dialog, labelled by closeLabel.", type: "boolean", default: "false" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).
