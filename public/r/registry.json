@@ -465,6 +465,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "agenda",
+      "type": "registry:ui",
+      "title": "Agenda",
+      "description": "An event schedule, as a table on wide screens and stacked rows on phones.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/agenda.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
