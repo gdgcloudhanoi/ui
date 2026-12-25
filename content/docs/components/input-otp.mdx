@@ -69,7 +69,7 @@ Built on [input-otp](https://github.com/guilhermerodz/input-otp). There is one r
     pattern: { description: "Regular expression the value must match.", type: "string", default: "digits only" },
     pasteTransformer: { description: "Cleans pasted and autofilled text.", type: "(text: string) => string", default: "removes spaces and hyphens" },
     "value / onChange": { description: "Controlled value.", type: "string / (value: string) => void" },
-    onComplete: { description: "Called when every slot is filled.", type: "(value: string) => void" },
+    onComplete: { description: "Called when the user fills every slot, also when a new code replaces a full one.", type: "(value: string) => void" },
     children: { description: "Custom InputOTPGroup, InputOTPSlot and InputOTPSeparator layout.", type: "ReactNode" },
   }}
 />

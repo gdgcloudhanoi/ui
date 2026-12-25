@@ -18,6 +18,7 @@ type InputOTPProps = Omit<
   value?: string
   defaultValue?: string
   onChange?: (value: string) => void
+  /** Called when the user fills every slot, also when a new code replaces a full one. */
   onComplete?: (value: string) => void
   /** Cleans pasted and autofilled text before it is checked against `pattern`. */
   pasteTransformer?: (text: string) => string
@@ -32,6 +33,8 @@ function InputOTP({
   maxLength,
   pattern = REGEXP_ONLY_DIGITS,
   pasteTransformer = stripSeparators,
+  onChange,
+  onComplete,
   onPasteCapture,
   onInputCapture,
   onFocus,
@@ -42,6 +45,13 @@ function InputOTP({
   children,
   ...props
 }: InputOTPProps) {
+  // OTPInput's own onComplete skips a full code that replaces another full code.
+  const [completed, setCompleted] = React.useState<{ value: string }>()
+  const complete = React.useEffectEvent((value: string) => onComplete?.(value))
+  React.useEffect(() => {
+    if (completed) complete(completed.value)
+  }, [completed])
+
   return (
     <FieldPrimitive.Control
       id={id}
@@ -62,6 +72,10 @@ function InputOTP({
             maxLength={maxLength}
             pattern={pattern}
             pasteTransformer={pasteTransformer}
+            onChange={(value) => {
+              onChange?.(value)
+              if (value.length === maxLength) setCompleted({ value })
+            }}
             spellCheck={false}
             onFocus={(event) => {
               control.onFocus?.(event)
