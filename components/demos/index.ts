@@ -33,6 +33,10 @@ import AvatarDemo from "./avatar-demo"
 import CollapsibleDemo from "./collapsible-demo"
 import SidebarDemo from "./sidebar-demo"
 import InputOTPDemo from "./input-otp-demo"
+import SubmitButtonDemo from "./submit-button-demo"
+import RowActionsDemo from "./row-actions-demo"
+import IdentityDemo from "./identity-demo"
+import AppShellDemo from "./app-shell-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -168,5 +172,21 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "input-otp-demo": {
       component: InputOTPDemo,
       path: "components/demos/input-otp-demo.tsx",
+    },
+    "submit-button-demo": {
+      component: SubmitButtonDemo,
+      path: "components/demos/submit-button-demo.tsx",
+    },
+    "row-actions-demo": {
+      component: RowActionsDemo,
+      path: "components/demos/row-actions-demo.tsx",
+    },
+    "identity-demo": {
+      component: IdentityDemo,
+      path: "components/demos/identity-demo.tsx",
+    },
+    "app-shell-demo": {
+      component: AppShellDemo,
+      path: "components/demos/app-shell-demo.tsx",
     },
   }

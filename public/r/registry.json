@@ -639,6 +639,84 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "submit-button",
+      "type": "registry:ui",
+      "title": "Submit Button",
+      "description": "A submit button that shows a spinner while its form action runs.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/submit-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "row-actions",
+      "type": "registry:ui",
+      "title": "Row Actions",
+      "description": "The menu of a table row, with a confirmation dialog.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/dialog",
+        "@gdgcloudhanoi/dropdown-menu",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/row-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "type": "registry:ui",
+      "title": "Identity",
+      "description": "A person as an avatar, a name and a secondary line.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/ui/identity.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "The frame of a dashboard: menu, header, current page and user menu.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/collapsible",
+        "@gdgcloudhanoi/dropdown-menu",
+        "@gdgcloudhanoi/identity",
+        "@gdgcloudhanoi/separator",
+        "@gdgcloudhanoi/sidebar"
+      ],
+      "files": [
+        {
+          "path": "components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
