@@ -1,0 +1,88 @@
+---
+title: Row Actions
+description: The menu of a table row, with a confirmation dialog.
+---
+
+<ComponentPreview name="row-actions-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/row-actions
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button), [`dialog`](/docs/components/dialog), [`dropdown-menu`](/docs/components/dropdown-menu), [`spinner`](/docs/components/spinner) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/row-actions.tsx" title="components/ui/row-actions.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { RowActions } from "@/components/ui/row-actions"
+```
+
+```tsx
+<RowActions
+  label={`Thao tác với ${user.email}`}
+  actions={[
+    {
+      label: "Xoá",
+      confirm: `Xoá ${user.email}?`,
+      destructive: true,
+      run: () => removeUser(user.id),
+    },
+  ]}
+/>
+```
+
+## API Reference
+
+Each action asks for confirmation in a dialog. While `run` is pending the dialog stays open and cannot be dismissed. A failure shows in the dialog, where the user can retry. In a destructive dialog the focus starts on the cancel button.
+
+`run` fails by throwing or by returning `{ error: string }`. Use the latter for server actions: Next.js hides messages thrown on the server, so those show `errorMessage` instead. Without any `actions` the menu button is not rendered.
+
+<TypeTable
+  type={{
+    actions: { description: "Menu entries.", type: "{ label; confirm; run; destructive?; disabled? }[]", required: true },
+    label: { description: "Accessible name of the menu button.", type: "string", default: '"Thao tác"' },
+    cancelLabel: { description: "Text of the safe button.", type: "string", default: '"Huỷ"' },
+    errorMessage: { description: "Shown when the error has no message or was thrown on the server.", type: "string", default: '"Thao tác thất bại."' },
+    pendingLabel: { description: "Accessible name of the spinner.", type: "string", default: '"Đang xử lý"' },
+  }}
+/>

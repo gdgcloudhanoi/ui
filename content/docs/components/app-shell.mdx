@@ -1,0 +1,105 @@
+---
+title: App Shell
+description: "The frame of a dashboard: menu, header, current page and user menu."
+---
+
+<ComponentPreview name="app-shell-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/app-shell
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`collapsible`](/docs/components/collapsible), [`dropdown-menu`](/docs/components/dropdown-menu), [`identity`](/docs/components/identity), [`separator`](/docs/components/separator), [`sidebar`](/docs/components/sidebar) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/app-shell.tsx" title="components/ui/app-shell.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { AppShell, type AppShellItem } from "@/components/ui/app-shell"
+```
+
+```tsx
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
+export function Shell({ menu, user, children }) {
+  return (
+    <AppShell
+      menu={menu}
+      pathname={usePathname()}
+      renderLink={(props) => <Link {...props} />}
+      user={user}
+      onSignOut={signOut}
+    >
+      {children}
+    </AppShell>
+  )
+}
+```
+
+## API Reference
+
+The component has no router and no permission logic. Filter `menu` in your app before passing it. The current page is the entry whose `href` equals `pathname`, or else the closest parent of it; it gets `aria-current="page"` and titles the header. On mobile the menu opens in a sheet and closes after a link is chosen.
+
+<TypeTable
+  type={{
+    menu: { description: "Links, or groups with `items`. Each may have an `icon` element.", type: "AppShellItem[]", required: true },
+    pathname: { description: "Current path.", type: "string", required: true },
+    renderLink: { description: "Renders every link.", type: "(props) => ReactElement", default: "<a>" },
+    user: { description: "Signed-in user.", type: "{ name; secondary?; image? }", required: true },
+    userActions: { description: "Entries above sign-out, each with `href` or `onSelect`.", type: "AppShellUserAction[]" },
+    onSignOut: { description: "Signs out. Handle failures inside it.", type: "() => void | Promise<void>", required: true },
+    signOutLabel: { description: "Text of the sign-out entry.", type: "string", default: '"Đăng xuất"' },
+    navLabel: { description: "Accessible name of the menu.", type: "string", default: '"Menu chính"' },
+    logo: { description: "Content of the home link at the top.", type: "ReactNode", default: '"GDG Cloud Hanoi"' },
+    homeHref: { description: "Target of that link.", type: "string", default: '"/"' },
+    title: { description: "Header title, instead of the current entry.", type: "ReactNode" },
+    actions: { description: "Controls at the end of the header.", type: "ReactNode" },
+    defaultOpen: { description: "Initial sidebar state on desktop.", type: "boolean", default: "true" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT). The sidebar layout follows its dashboard block.

@@ -1,0 +1,85 @@
+---
+title: Badge
+description: A short status label, with the dark badge-new marker.
+---
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/badge
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/badge.tsx" title="components/ui/badge.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Badge, BadgeNew } from "@/components/ui/badge"
+```
+
+```tsx
+<BadgeNew />
+<Badge variant="secondary">Bản nháp</Badge>
+```
+
+## API Reference
+
+### Badge
+
+Renders a `<span>`. Use `render` to make it a link.
+
+<TypeTable
+  type={{
+    variant: {
+      description: "Visual style. The default is the dark badge-new style.",
+      type: '"default" | "secondary" | "destructive" | "outline" | "ghost" | "link"',
+      default: '"default"',
+    },
+  }}
+/>
+
+### BadgeNew
+
+A default `Badge` whose text is `Mới`. Pass `children` to replace it.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

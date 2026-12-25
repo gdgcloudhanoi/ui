@@ -1,0 +1,85 @@
+---
+title: Select
+description: A list of options opened from a button.
+---
+
+<ComponentPreview name="select-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/select
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/select.tsx" title="components/ui/select.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+```
+
+```tsx
+<Select name="role" items={roles} defaultValue="editor">
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    {roles.map((role) => (
+      <SelectItem key={role.value} value={role.value}>
+        {role.label}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
+## API Reference
+
+Wraps the [Base UI Select](https://base-ui.com/react/components/select) and accepts its props. Pass `items` to `Select`, otherwise `SelectValue` shows the raw value. With `name`, the value is submitted with the form.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

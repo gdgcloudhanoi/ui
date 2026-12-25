@@ -1,0 +1,105 @@
+---
+title: Sidebar
+description: A collapsible side column that becomes a sheet on mobile.
+---
+
+<ComponentPreview name="sidebar-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/sidebar
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add the `use-mobile` hook from `hooks/use-mobile.ts`, [`button`](/docs/components/button), [`input`](/docs/components/input), [`separator`](/docs/components/separator), [`sheet`](/docs/components/sheet), [`skeleton`](/docs/components/skeleton), [`tooltip`](/docs/components/tooltip) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react class-variance-authority lucide-react
+```
+
+</Step>
+<Step>
+
+<ComponentSource src="hooks/use-mobile.ts" title="hooks/use-mobile.ts" />
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/sidebar.tsx" title="components/ui/sidebar.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+```
+
+```tsx
+<SidebarProvider>
+  <Sidebar>
+    <SidebarContent>{menu}</SidebarContent>
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+    {children}
+  </SidebarInset>
+</SidebarProvider>
+```
+
+## API Reference
+
+On mobile a close button sits in the top right corner of the sheet, so start the sidebar with a `SidebarHeader`.
+
+For a dashboard with a menu, a user and a sign-out entry, use [App Shell](/docs/components/app-shell).
+
+Ctrl+B (Cmd+B on macOS) toggles the sidebar, except while typing in a field. The open state is saved in the `sidebar_state` cookie; read it on the server and pass it as `defaultOpen`.
+
+<TypeTable
+  type={{
+    "SidebarProvider defaultOpen": { description: "Initial state on desktop.", type: "boolean", default: "true" },
+    "SidebarProvider open / onOpenChange": { description: "Controls the desktop state.", type: "boolean / (open: boolean) => void" },
+    "Sidebar collapsible": { description: "How it collapses on desktop.", type: '"offcanvas" | "icon" | "none"', default: '"offcanvas"' },
+    "Sidebar side": { description: "Side of the screen.", type: '"left" | "right"', default: '"left"' },
+    "Sidebar variant": { description: "Visual style.", type: '"sidebar" | "floating" | "inset"', default: '"sidebar"' },
+    "Sidebar mobileTitle / mobileDescription": { description: "Accessible name of the mobile sheet.", type: "string", default: '"Thanh bên" / "Menu điều hướng"' },
+    "SidebarTrigger label": { description: "Accessible name of the button.", type: "string", default: '"Ẩn hoặc hiện thanh bên"' },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

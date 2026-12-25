@@ -1,0 +1,70 @@
+---
+title: Collapsible
+description: A region that a button shows and hides.
+---
+
+<ComponentPreview name="collapsible-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/collapsible
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/collapsible.tsx" title="components/ui/collapsible.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger>Chi tiết</CollapsibleTrigger>
+  <CollapsibleContent>Nội dung</CollapsibleContent>
+</Collapsible>
+```
+
+## API Reference
+
+Wraps the [Base UI Collapsible](https://base-ui.com/react/components/collapsible) and accepts its props. It has no styles of its own.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).
