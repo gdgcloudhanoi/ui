@@ -63,15 +63,17 @@ import { Button } from "@/components/ui/button"
 
 ### As a link
 
-Pass the link element to `render` and set `nativeButton={false}`, because the result is no longer a `<button>`:
+`Button` always has the `button` role, so don't render a link through it. Style the link itself with `buttonVariants({ variant, size })`:
 
 ```tsx
-<Button render={<Link href="/events" />} nativeButton={false}>
-  Xem sự kiện
-</Button>
+import { buttonVariants } from "@/components/ui/button"
 ```
 
-To style an element without the component, use `buttonVariants({ variant, size })`.
+```tsx
+<Link href="/events" className={buttonVariants({ variant: "outline" })}>
+  Xem sự kiện
+</Link>
+```
 
 ## Examples
 
