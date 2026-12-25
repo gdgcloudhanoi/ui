@@ -1,0 +1,82 @@
+---
+title: Stat Tile
+description: A big number above its label, in a hairline-divided group.
+---
+
+<ComponentPreview name="stat-tile-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/stat-tile
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/stat-tile.tsx" title="components/ui/stat-tile.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { StatGroup, StatTile } from "@/components/ui/stat-tile"
+```
+
+```tsx
+<StatGroup>
+  {stats.map((stat) => (
+    <StatTile key={stat.label} value={stat.value} label={stat.label} />
+  ))}
+</StatGroup>
+```
+
+The tiles share one row from 768px and stack below that. Put the group between two sections, outside their gutter: it has its own top line.
+
+## API Reference
+
+### StatGroup
+
+Renders a `<dl>` and accepts all of its props.
+
+### StatTile
+
+Renders a `<div>` with a `<dt>` and a `<dd>`, so it must be inside a `StatGroup`. Accepts all props of `<div>` except `children`, in addition to:
+
+<TypeTable
+  type={{
+    value: {
+      description: "The number, already formatted.",
+      type: "ReactNode",
+      required: true,
+    },
+    label: {
+      description: "What the number counts.",
+      type: "ReactNode",
+      required: true,
+    },
+  }}
+/>
