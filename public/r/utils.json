@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "Utils",
+  "description": "The cn() helper, configured for the text-display, text-caption and text-code sizes of the theme.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "lib/utils.ts",
+      "content": "import { createCn } from \"cn/config\"\n\n/**\n * Merges class names; later Tailwind classes win over conflicting earlier ones.\n *\n * The theme's own text sizes must be declared here. Otherwise `text-caption`\n * is taken for a text colour and dropped when a real one follows it.\n */\nexport const cn = createCn({\n  extend: { theme: { text: [\"display\", \"caption\", \"code\"] } },\n})\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

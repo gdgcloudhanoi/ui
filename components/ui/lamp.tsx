@@ -20,7 +20,7 @@ import {
 } from "react"
 import { flushSync } from "react-dom"
 
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 type Theme = "light" | "dark"
 
