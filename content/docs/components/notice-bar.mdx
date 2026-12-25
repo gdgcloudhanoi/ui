@@ -1,0 +1,88 @@
+---
+title: Notice Bar
+description: A one-line link at the top of the page frame.
+---
+
+<ComponentPreview name="notice-bar-demo" />
+
+Use one per page, as the first row inside the page frame.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/notice-bar
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependency:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/notice-bar.tsx" title="components/ui/notice-bar.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { NoticeBar } from "@/components/ui/notice-bar"
+```
+
+```tsx
+<NoticeBar label="Xem lại DevFest Cloud Hanoi 2026" href="/photos" linkComponent={Link} />
+```
+
+Links that start with `http` open in a new tab. Other links stay in the same tab.
+
+## API Reference
+
+Renders a link and accepts all props of `<a>` except `children`, in addition to:
+
+<TypeTable
+  type={{
+    label: {
+      description: "Text of the link.",
+      type: "ReactNode",
+      required: true,
+    },
+    href: {
+      description: "Where the link goes.",
+      type: "string",
+      required: true,
+    },
+    linkComponent: {
+      description: "The app's link component, such as `next/link`.",
+      type: "React.ElementType",
+      default: "\"a\"",
+    },
+  }}
+/>

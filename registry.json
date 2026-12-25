@@ -424,6 +424,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "notice-bar",
+      "type": "registry:ui",
+      "title": "Notice Bar",
+      "description": "A one-line link at the top of the page frame.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/notice-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
