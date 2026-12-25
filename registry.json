@@ -396,6 +396,133 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open and close, marked with a plain-text + or −.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Edge-to-edge slides with previous and next buttons, swipe and arrow keys.",
+      "dependencies": ["embla-carousel-react", "lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/button"],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notice-bar",
+      "type": "registry:ui",
+      "title": "Notice Bar",
+      "description": "A one-line link at the top of the page frame.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/notice-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-tile",
+      "type": "registry:ui",
+      "title": "Stat Tile",
+      "description": "A big number above its label, in a hairline-divided group.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/stat-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "check-row",
+      "type": "registry:ui",
+      "title": "Check Row",
+      "description": "A list row with a check icon, a label and a description.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/check-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agenda",
+      "type": "registry:ui",
+      "title": "Agenda",
+      "description": "An event schedule, as a table on wide screens and stacked rows on phones.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/agenda.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-row",
+      "type": "registry:ui",
+      "title": "Event Row",
+      "description": "A ruled row that links to an event, with its year, name and an arrow.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/event-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-tile",
+      "type": "registry:ui",
+      "title": "Photo Tile",
+      "description": "A square-cornered photo that is a link or a button, with a count badge for groups.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/photo-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-mosaic",
+      "type": "registry:ui",
+      "title": "Photo Mosaic",
+      "description": "A photo grid of mixed tile sizes that has no gaps for any number of photos.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/photo-tile"],
+      "files": [
+        {
+          "path": "components/ui/photo-mosaic.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/photo-mosaic-layout.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

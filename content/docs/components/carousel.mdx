@@ -1,0 +1,122 @@
+---
+title: Carousel
+description: Edge-to-edge slides with previous and next buttons, swipe and arrow keys.
+---
+
+<ComponentPreview name="carousel-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/carousel
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Add the [Button](/docs/components/button#installation) component.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install embla-carousel-react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/carousel.tsx" title="components/ui/carousel.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+```
+
+```tsx
+<Carousel aria-label="Ảnh sự kiện" opts={{ loop: true }}>
+  <CarouselContent>
+    {photos.map((photo, i) => (
+      <CarouselItem key={photo.src} aria-label={`${i + 1} / ${photos.length}`}>
+        <img src={photo.src} alt={photo.alt} className="aspect-2048/1365 w-full object-cover" />
+      </CarouselItem>
+    ))}
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+Give the carousel and each slide an `aria-label`. While the focus is inside the carousel, the left and right arrow keys change the slide. With reduced motion turned on, the buttons and arrow keys change slides without sliding.
+
+## API Reference
+
+### Carousel
+
+Renders a `<div>` and accepts all of its props, in addition to:
+
+<TypeTable
+  type={{
+    opts: {
+      description: "[Embla options](https://www.embla-carousel.com/api/options/), such as `loop` and `align`. The axis is always horizontal.",
+      type: "EmblaOptionsType",
+    },
+    plugins: {
+      description: "[Embla plugins](https://www.embla-carousel.com/plugins/).",
+      type: "EmblaPluginType[]",
+    },
+    setApi: {
+      description: "Receives the Embla API, to follow or change the slide from outside.",
+      type: "(api: CarouselApi) => void",
+    },
+  }}
+/>
+
+### CarouselContent, CarouselItem
+
+Render a `<div>` and accept all of its props. An item is as wide as the carousel; change it with a class such as `basis-1/2`.
+
+### CarouselPrevious, CarouselNext
+
+Accept the props of [Button](/docs/components/button) except `children`. The `aria-label` is "Ảnh trước" and "Ảnh sau" unless you set another.
+
+### useCarousel
+
+Returns `api`, `scrollPrev`, `scrollNext`, `canScrollPrev` and `canScrollNext` to a component inside `Carousel`.
+
+## Credits
+
+Adapted from the [shadcn/ui Carousel](https://ui.shadcn.com/docs/components/carousel), licensed under the [MIT License](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md). Built on [Embla Carousel](https://www.embla-carousel.com).

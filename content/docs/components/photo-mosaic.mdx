@@ -1,0 +1,161 @@
+---
+title: Photo Mosaic
+description: A photo grid of mixed tile sizes that has no gaps for any number of photos.
+---
+
+<ComponentPreview name="photo-mosaic-demo" />
+
+The first photo takes 3x2 cells and the second 2x2. The rest are 1x1 or 2x2. Tiles always fill the grid, whatever the number of photos.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/photo-mosaic
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Add the [Photo Tile](/docs/components/photo-tile#installation) component.
+
+</Step>
+<Step>
+
+Copy and paste the following files into your project.
+
+<ComponentSource src="components/ui/photo-mosaic-layout.ts" title="components/ui/photo-mosaic-layout.ts" />
+
+<ComponentSource src="components/ui/photo-mosaic.tsx" title="components/ui/photo-mosaic.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PhotoMosaic } from "@/components/ui/photo-mosaic"
+```
+
+```tsx
+<PhotoMosaic
+  photos={[
+    { src: "/photos/1.webp", alt: "Ảnh tập thể", href: "/photos/1" },
+    { src: "/photos/2.webp", alt: "Diễn giả ở bục", href: "/photos/2", position: "50% 25%" },
+  ]}
+  eager={2}
+  linkComponent={Link}
+  renderImage={(props) => <Image {...props} fill />}
+/>
+```
+
+Photos keep their order in the HTML. The grid is about 4 cells wide on phones and 8 cells from 576px of its own width. Some counts, mostly small ones, get a slightly narrower or wider grid.
+
+A photo with an `href` is a link and any other is a button. To open a viewer, pass `onOpen` from a client component. It replaces following the link, and opening the link in a new tab still works.
+
+## Layout function
+
+`photoMosaicLayout(count)` returns the grid on its own, for example to prepare it on a server:
+
+```tsx
+import { photoMosaicLayout } from "@/components/ui/photo-mosaic-layout"
+
+const { compact, regular } = photoMosaicLayout(20)
+// regular.columns, regular.rows, regular.tiles[0] → { x: 0, y: 0, w: 3, h: 2 }
+```
+
+## API Reference
+
+Renders a `<div>` and accepts all of its props except `children`, in addition to:
+
+<TypeTable
+  type={{
+    photos: {
+      description: "Photos in order. See the table below.",
+      type: "MosaicPhoto[]",
+      required: true,
+    },
+    eager: {
+      description: "How many photos load right away: those on the first screen.",
+      type: "number",
+      default: "0",
+    },
+    onOpen: {
+      description: "Called with the photo instead of following its link.",
+      type: "(photo) => void",
+    },
+    linkComponent: {
+      description: "The app's link component, such as `next/link`.",
+      type: "React.ElementType",
+      default: "\"a\"",
+    },
+    renderImage: {
+      description: "Renders an image. The default is an `<img>`.",
+      type: "(props: PhotoImageProps, photo) => ReactNode",
+    },
+  }}
+/>
+
+### MosaicPhoto
+
+Other fields are allowed, and `onOpen` and `renderImage` receive them.
+
+<TypeTable
+  type={{
+    src: {
+      description: "Address of the image.",
+      type: "string",
+      required: true,
+    },
+    alt: {
+      description: "Describes the photo and names the link or button.",
+      type: "string",
+      required: true,
+    },
+    id: {
+      description: "React key, and `data-photo` on the tile.",
+      type: "string",
+      default: "src",
+    },
+    href: {
+      description: "Renders the tile as a link instead of a button.",
+      type: "string",
+    },
+    width: {
+      description: "Width of the file, for a sharper `sizes`.",
+      type: "number",
+    },
+    height: {
+      description: "Height of the file.",
+      type: "number",
+    },
+    count: {
+      description: "Photos in the group. The badge shows from 2.",
+      type: "number",
+      default: "1",
+    },
+    position: {
+      description: "CSS `object-position`: the part of the photo to keep in frame.",
+      type: "string",
+      default: "\"50% 50%\"",
+    },
+  }}
+/>
