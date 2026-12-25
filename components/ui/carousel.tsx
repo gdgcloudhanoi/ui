@@ -62,8 +62,9 @@ function Carousel({
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     onKeyDownCapture?.(event)
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-    // Arrow keys move the caret or the value inside a form control.
-    if ((event.target as HTMLElement).closest("input, textarea, select")) return
+    // Arrow keys move the caret or the value inside a form control or editable text.
+    const target = event.target as HTMLElement
+    if (target.isContentEditable || target.closest("input, textarea, select")) return
 
     if (event.key === "ArrowLeft") {
       event.preventDefault()
