@@ -1,0 +1,76 @@
+---
+title: Input
+description: A 40px text field with focus, disabled and invalid states.
+---
+
+<ComponentPreview name="input-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/input
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/input.tsx" title="components/ui/input.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+## Examples
+
+### Invalid and disabled
+
+Set `aria-invalid` to show the error border, and link the message with `aria-describedby`.
+
+<ComponentPreview name="input-states" />
+
+## API Reference
+
+### Input
+
+Wraps the [Base UI Input](https://base-ui.com/react/components/input) and accepts all `<input>` props.

@@ -1,0 +1,107 @@
+---
+title: Button
+description: The primary call to action, with outline, secondary, ghost, destructive and link variants.
+---
+
+<ComponentPreview name="button-demo" />
+
+The default variant is the only filled call to action in the design system. Use it once per view and pick a quieter variant for everything else.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/button
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/button.tsx" title="components/ui/button.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+```tsx
+<Button onClick={save}>Lưu</Button>
+```
+
+### As a link
+
+Pass the link element to `render` and set `nativeButton={false}`, because the result is no longer a `<button>`:
+
+```tsx
+<Button render={<Link href="/events" />} nativeButton={false}>
+  Xem sự kiện
+</Button>
+```
+
+To style an element without the component, use `buttonVariants({ variant, size })`.
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="button-variants" />
+
+### Sizes
+
+Set `data-icon="inline-start"` or `data-icon="inline-end"` on an icon next to text to even out the padding. An icon-only button needs an `aria-label`.
+
+<ComponentPreview name="button-sizes" />
+
+## API Reference
+
+### Button
+
+Wraps the [Base UI Button](https://base-ui.com/react/components/button) and accepts all of its props, in addition to:
+
+<TypeTable
+  type={{
+    variant: {
+      description: "Visual style.",
+      type: '"default" | "outline" | "secondary" | "ghost" | "destructive" | "link"',
+      default: '"default"',
+    },
+    size: {
+      description: "Height and padding. The default is 36px high.",
+      type: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"',
+      default: '"default"',
+    },
+  }}
+/>

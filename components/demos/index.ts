@@ -4,6 +4,15 @@ import AnimatedThemeTogglerDemo from "./animated-theme-toggler-demo"
 import AnimatedThemeTogglerFromCenter from "./animated-theme-toggler-from-center"
 import AnimatedThemeTogglerVariants from "./animated-theme-toggler-variants"
 import LampDemo from "./lamp-demo"
+import ButtonDemo from "./button-demo"
+import ButtonVariants from "./button-variants"
+import ButtonSizes from "./button-sizes"
+import SpinnerDemo from "./spinner-demo"
+import SeparatorDemo from "./separator-demo"
+import InputDemo from "./input-demo"
+import InputStates from "./input-states"
+import LabelDemo from "./label-demo"
+import CardDemo from "./card-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -23,5 +32,41 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "lamp-demo": {
       component: LampDemo,
       path: "components/demos/lamp-demo.tsx",
+    },
+    "button-demo": {
+      component: ButtonDemo,
+      path: "components/demos/button-demo.tsx",
+    },
+    "button-variants": {
+      component: ButtonVariants,
+      path: "components/demos/button-variants.tsx",
+    },
+    "button-sizes": {
+      component: ButtonSizes,
+      path: "components/demos/button-sizes.tsx",
+    },
+    "spinner-demo": {
+      component: SpinnerDemo,
+      path: "components/demos/spinner-demo.tsx",
+    },
+    "separator-demo": {
+      component: SeparatorDemo,
+      path: "components/demos/separator-demo.tsx",
+    },
+    "input-demo": {
+      component: InputDemo,
+      path: "components/demos/input-demo.tsx",
+    },
+    "input-states": {
+      component: InputStates,
+      path: "components/demos/input-states.tsx",
+    },
+    "label-demo": {
+      component: LabelDemo,
+      path: "components/demos/label-demo.tsx",
+    },
+    "card-demo": {
+      component: CardDemo,
+      path: "components/demos/card-demo.tsx",
     },
   }

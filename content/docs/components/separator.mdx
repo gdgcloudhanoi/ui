@@ -1,0 +1,86 @@
+---
+title: Separator
+description: A 1px hairline between content, horizontal or vertical.
+---
+
+<ComponentPreview name="separator-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/separator
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/separator.tsx" title="components/ui/separator.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator"
+```
+
+```tsx
+<Separator />
+```
+
+A vertical separator stretches to the height of its flex row:
+
+```tsx
+<div className="flex h-6 items-center gap-4">
+  <span>Sự kiện</span>
+  <Separator orientation="vertical" />
+  <span>Ảnh</span>
+</div>
+```
+
+## API Reference
+
+### Separator
+
+Wraps the [Base UI Separator](https://base-ui.com/react/components/separator) and accepts all of its props. The most useful one:
+
+<TypeTable
+  type={{
+    orientation: {
+      description: "Direction of the line.",
+      type: '"horizontal" | "vertical"',
+      default: '"horizontal"',
+    },
+  }}
+/>
