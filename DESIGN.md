@@ -362,7 +362,7 @@ There are no box shadows. The only glow is the animated blue scan line in the fa
 | `rounded.ticket` | 7.2px | Tailwind `rounded-2xl`: the ticket card only |
 | `rounded.full` | 9999px | Carousel prev/next, camera controls, ticket notches |
 
-Note the shadcn scale: `--radius: 4px` and `--radius-sm/md/lg/…` are multiples of it, so `rounded-lg` = 4px and `rounded-sm` = 2.4px. Prefer `rounded-lg` for anything interactive.
+Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` are 4px, except `rounded-sm` (2.4px) and `rounded-2xl` (7.2px). Prefer `rounded-lg` for anything interactive.
 
 ## Imagery
 
@@ -465,7 +465,7 @@ Note the shadcn scale: `--radius: 4px` and `--radius-sm/md/lg/…` are multiples
 
 ## Iteration guide
 
-1. In the site repos (`homepage`, `admin`), tokens live in `app/globals.css` (`@theme static` colours, `--text-*`, `--spacing-section`, `--container-frame`, `--radius: 4px`). Change the token there and here together.
+1. Tokens live in the `theme` item of `registry.json` and are mirrored in `app/global.css`; the site repos install that item. Change the token there and here together.
 2. Use semantic Tailwind classes (`bg-canvas`, `text-mute`, `border-hairline`, `bg-brand`), never raw hex in components.
 3. Restyle shared primitives in `components/ui/*`; don't restyle per page.
 4. Before adding a component, ask whether a hairline row, a text marker, a 4px control or a photo already expresses it.

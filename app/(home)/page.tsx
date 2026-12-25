@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CircleCheckBig } from 'lucide-react';
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { cn } from '@/lib/cn';
+import { cn } from '@/lib/utils';
 import { appName, registryNamespace } from '@/lib/shared';
 import AnimatedThemeTogglerVariants from '@/components/demos/animated-theme-toggler-variants';
 

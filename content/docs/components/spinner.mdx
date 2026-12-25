@@ -1,0 +1,78 @@
+---
+title: Spinner
+description: A loading indicator that announces itself to screen readers.
+---
+
+<ComponentPreview name="spinner-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/spinner
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/spinner.tsx" title="components/ui/spinner.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+```
+
+```tsx
+<Spinner />
+```
+
+The spinner is 16px and takes the current text colour. Change both with classes such as `size-6 text-primary`.
+
+## API Reference
+
+### Spinner
+
+Renders a Lucide icon with `role="status"` and accepts all `<svg>` props. The most useful one:
+
+<TypeTable
+  type={{
+    "aria-label": {
+      description: "What screen readers announce.",
+      type: "string",
+      default: '"Đang tải"',
+    },
+  }}
+/>
