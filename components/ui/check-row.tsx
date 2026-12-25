@@ -25,9 +25,9 @@ function CheckRow({
         aria-hidden
         className="mt-1 size-4 shrink-0 text-foreground"
       />
-      <div className="flex min-w-0 flex-col md:flex-row md:gap-2">
+      <div className="flex min-w-0 flex-col wrap-break-word md:flex-row md:gap-2">
         {label && (
-          <span className="font-medium text-foreground md:shrink-0">
+          <span className="font-medium text-foreground md:not-last:max-w-1/2 md:not-last:shrink-0">
             {label}
           </span>
         )}
