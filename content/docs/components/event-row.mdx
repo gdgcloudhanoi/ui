@@ -1,0 +1,101 @@
+---
+title: Event Row
+description: A ruled row that links to an event, with its year, name and an arrow.
+---
+
+<ComponentPreview name="event-row-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/event-row
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependency:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/event-row.tsx" title="components/ui/event-row.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { EventRow } from "@/components/ui/event-row"
+```
+
+```tsx
+<ul>
+  {events.map((event) => (
+    <EventRow
+      key={event.href}
+      year={event.year}
+      name={event.name}
+      href={event.href}
+      linkComponent={Link}
+    />
+  ))}
+</ul>
+```
+
+Links that start with `http` open in a new tab. Other links stay in the same tab.
+
+## API Reference
+
+Renders an `<li>` around a link, so it must be inside a list. Accepts all props of `<li>` except `children`, in addition to:
+
+<TypeTable
+  type={{
+    year: {
+      description: "Year of the event.",
+      type: "ReactNode",
+      required: true,
+    },
+    name: {
+      description: "Name of the event.",
+      type: "ReactNode",
+      required: true,
+    },
+    href: {
+      description: "Where the row goes.",
+      type: "string",
+      required: true,
+    },
+    linkComponent: {
+      description: "The app's link component, such as `next/link`.",
+      type: "React.ElementType",
+      default: "\"a\"",
+    },
+  }}
+/>

@@ -478,6 +478,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "event-row",
+      "type": "registry:ui",
+      "title": "Event Row",
+      "description": "A ruled row that links to an event, with its year, name and an arrow.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/event-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
