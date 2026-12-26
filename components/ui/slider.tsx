@@ -51,11 +51,11 @@ function Slider<Value extends SliderValue = number>({
       <SliderPrimitive.Control className="flex h-10 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative h-1 w-full rounded-full bg-stone select-none"
+          className="relative h-1 w-full rounded-full bg-stone select-none forced-colors:bg-[GrayText]"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
-            className="h-full rounded-full bg-primary select-none"
+            className="h-full rounded-full bg-primary select-none forced-colors:bg-[Highlight]"
           />
           {Array.from({ length: thumbs }, (_, index) => (
             <SliderPrimitive.Thumb

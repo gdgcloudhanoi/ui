@@ -30,11 +30,11 @@ function Progress({
       {children}
       <ProgressPrimitive.Track
         data-slot="progress-track"
-        className="h-1 w-full overflow-hidden rounded-full bg-secondary"
+        className="h-1 w-full overflow-hidden rounded-full bg-secondary forced-colors:bg-[GrayText]"
       >
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
-          className="h-full bg-primary transition-[width] data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:animate-none! motion-reduce:transition-none"
+          className="h-full bg-primary forced-colors:bg-[Highlight] transition-[width] data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:animate-none! motion-reduce:transition-none"
         />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>

@@ -298,7 +298,7 @@ function TagPicker<T extends Tag = Tag>({
                     key={slug}
                     value={slug}
                     disabled={slug === CREATE && pending}
-                    className="flex min-h-10 cursor-default items-center gap-2 rounded-md px-2 py-1.5 outline-none select-none data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                    className="flex min-h-10 cursor-default items-center gap-2 rounded-md px-2 py-1.5 outline-none select-none data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2"
                   >
                     {slug === CREATE ? (
                       <>
