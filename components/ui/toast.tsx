@@ -27,6 +27,9 @@ function show(
     ...options,
     type,
     title,
+    // Set even when missing, so that replacing a toast by id drops the old ones.
+    description: options?.description,
+    onClose: options?.onClose,
     // An error stays until it is dismissed, so nobody misses it.
     timeout: options?.timeout ?? (type === "error" ? 0 : undefined),
   })
@@ -86,8 +89,9 @@ function ToastList({
         data-slot="toast-viewport"
         aria-label={label}
         className={cn(
-          // Above dialogs (z-50). Newest at the bottom, next to the edge.
-          "pointer-events-none fixed right-0 bottom-0 z-60 flex max-h-svh w-full flex-col-reverse gap-2 pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] outline-none sm:w-104",
+          // Above dialogs (z-50). Newest at the bottom, next to the edge. Scrolls when
+          // several long messages are taller than the screen.
+          "pointer-events-none fixed right-0 bottom-0 z-60 flex max-h-svh w-full flex-col-reverse gap-2 overflow-y-auto pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] outline-none sm:w-104",
           className
         )}
         {...props}
@@ -123,7 +127,13 @@ function ToastList({
                 />
                 <ToastPrimitive.Description
                   data-slot="toast-description"
-                  className="text-caption leading-normal text-muted-foreground"
+                  // A long message scrolls here, so the title and the close button stay on
+                  // screen. The swipe to dismiss would block that scroll on touch screens.
+                  className="max-h-[30svh] overflow-y-auto overscroll-contain text-caption leading-normal text-muted-foreground"
+                  onPointerDown={(event) => {
+                    const { scrollHeight, clientHeight } = event.currentTarget
+                    if (scrollHeight > clientHeight) event.stopPropagation()
+                  }}
                 />
               </div>
               <ToastPrimitive.Close
