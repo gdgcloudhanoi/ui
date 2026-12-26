@@ -73,6 +73,11 @@ type ViewerImageProps = {
   onError?: React.ReactEventHandler<HTMLImageElement>
 }
 
+type ViewerImageState = {
+  /** Whether the photo is zoomed in, so that a sharper file is worth loading. */
+  zoomed: boolean
+}
+
 const number = new Intl.NumberFormat("vi-VN")
 
 const defaultLabels = {
@@ -133,8 +138,15 @@ type PhotoViewerProps<Photo extends ViewerPhoto> = {
   onShare?: (photo: Photo, method: ShareMethod) => void
   /** Extra controls before the close button. */
   actions?: (photo: Photo) => React.ReactNode
-  renderImage?: (props: ViewerImageProps, photo: Photo) => React.ReactNode
-  /** Where the focus goes after closing. The default is the tile with `data-photo`. */
+  renderImage?: (
+    props: ViewerImageProps,
+    photo: Photo,
+    state: ViewerImageState
+  ) => React.ReactNode
+  /**
+   * Where the focus goes after closing. The default is the tile with `data-photo`.
+   * An element that is not visible is skipped.
+   */
   returnFocus?: (photo: Photo) => HTMLElement | null | undefined
   labels?: Partial<PhotoViewerLabels>
   className?: string
@@ -820,7 +832,8 @@ function Viewer<Photo extends ViewerPhoto>({
                         draggable: false,
                         className: "absolute inset-0 size-full object-cover",
                       },
-                      item
+                      item,
+                      { zoomed: false }
                     )}
                   </button>
                 )
@@ -883,7 +896,7 @@ function Slide<Photo extends ViewerPhoto>({
   slot: number
   view: View
   animate: boolean
-  renderImage: (props: ViewerImageProps, photo: Photo) => React.ReactNode
+  renderImage: NonNullable<PhotoViewerProps<Photo>["renderImage"]>
   labels: PhotoViewerLabels
   onSize: (size: Size) => void
   onRetry: () => void
@@ -974,7 +987,8 @@ function Slide<Photo extends ViewerPhoto>({
                   "opacity-0"
               ),
             },
-            photo
+            photo,
+            { zoomed: view.scale > 1 }
           )}
         </React.Fragment>
       </div>
@@ -1006,5 +1020,6 @@ export {
   type PhotoViewerLabels,
   type PhotoViewerProps,
   type ViewerImageProps,
+  type ViewerImageState,
   type ViewerPhoto,
 }
