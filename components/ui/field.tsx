@@ -139,7 +139,7 @@ const lastTexts = new WeakMap<Element, string | null>()
 
 /**
  * Whether an error interrupts a screen reader, as `role="alert"` does. Of several that
- * appear or change together, only the first one of the form.
+ * appear or change together, only the first visible one of the form.
  */
 function useAlert(content: React.ReactNode) {
   const ref = React.useRef<HTMLDivElement>(null)
@@ -154,13 +154,16 @@ function useAlert(content: React.ReactNode) {
     checked.current = text
     if (!ref.current) return
     const form = ref.current.closest("form")
-    const first = Array.from(
+    const changed = Array.from(
       (form ?? document).querySelectorAll('[data-slot="field-error-text"]')
-    ).find(
+    ).filter(
       (other) =>
         other.closest("form") === form &&
         lastTexts.get(other) !== other.textContent
     )
+    // One in a closed part of the form can't be announced, so it doesn't silence the others.
+    const first =
+      changed.find((other) => other.getClientRects().length > 0) ?? changed[0]
     setAlert(first === ref.current)
   }, [content])
   React.useEffect(() => {
