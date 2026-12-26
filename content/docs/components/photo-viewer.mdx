@@ -142,7 +142,7 @@ Without JavaScript nothing could close the viewer, so it becomes a block at its 
 <PhotoViewer photos={photos} total={4671} hasMore={next !== null} onLoadMore={loadMore} />
 ```
 
-Pages of an album that grows can overlap. Paging passes a photo that is already in the list, so nothing gets stuck, but the position counts every tile. Photos may be added before the current one or replaced while it is open, as long as its `id` stays in the list.
+Pages of an album that grows can overlap. Paging passes a photo that is already in the list, and asks for another page when only such photos are left, so nothing gets stuck. The position still counts every tile. Photos may be added before the current one or replaced while it is open, as long as its `id` stays in the list.
 
 ### Groups
 

@@ -6,6 +6,7 @@ import {
   groupOf,
   isDoubleTap,
   MAX_ZOOM,
+  nearEnd,
   pageLoader,
   placeOf,
   REST,
@@ -166,6 +167,16 @@ test("the last loaded photo has a next one as soon as a page arrives", () => {
 test("photos added before the current one only move it", () => {
   const place = placeOf([photo("new"), ...photos], "b2")
   assert.deepEqual([place.index, ...ids(place)], [2, "b", "b2", "b3"])
+})
+
+test("the next page loads near the end, also when the rest are repeats", () => {
+  const list = Array.from({ length: 8 }, (_, i) => photo(`p${i}`))
+  const wants = (photos, key) => nearEnd(placeOf(photos, key), photos.length)
+  assert.equal(wants(list, "p3"), false)
+  assert.equal(wants(list, "p4"), true)
+  // A page that brought nothing new: p7 is the last photo to reach, far from the end.
+  assert.equal(wants([...list, ...list], "p6"), false)
+  assert.equal(wants([...list, ...list], "p7"), true)
 })
 
 /** A loader, with what it reported and a request that settles on command. */

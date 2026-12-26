@@ -18,8 +18,8 @@ import {
   fitView,
   GAP,
   isDoubleTap,
-  LOAD_AHEAD,
   middle,
+  nearEnd,
   pageLoader,
   photoKey,
   placeOf,
@@ -360,11 +360,13 @@ function Viewer<Photo extends ViewerPhoto>({
   const loadMore = React.useEffectEvent(() => {
     if (moreToLoad) void loadPage(onLoadMore)
   })
+  const wantsMore = nearEnd({ index, next }, photos.length)
+  const atEnd = !next
   React.useEffect(() => {
-    if (index < photos.length - LOAD_AHEAD) return
+    if (!wantsMore) return
     const timer = setTimeout(() => loadMore())
     return () => clearTimeout(timer)
-  }, [index, photos.length, hasMore, retries])
+  }, [index, photos.length, hasMore, retries, wantsMore, atEnd])
 
   function goNext() {
     if (next) onNavigate(next)

@@ -166,6 +166,12 @@ export function placeOf<Photo extends Grouped>(
   return place
 }
 
+/** Whether to load the next page: few tiles are left, or only repeats of earlier ones. */
+export const nearEnd = (
+  { index, next }: { index: number; next: unknown },
+  count: number
+) => !next || index >= count - LOAD_AHEAD
+
 /**
  * Loads one page at a time. When asked again during a load, it calls `onAgain`
  * once that load has settled, also after a failure.
