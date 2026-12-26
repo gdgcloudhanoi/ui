@@ -924,6 +924,263 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "A hook that tells a component when its form resets.",
+      "files": [
+        {
+          "path": "hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A tick box for CMS forms, with indeterminate, invalid and disabled states.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider for a number or a range, usable in a form.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider-field",
+      "type": "registry:ui",
+      "title": "Slider Field",
+      "description": "A labelled slider that shows its value and unit.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/field",
+        "@gdgcloudhanoi/slider",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-row",
+      "type": "registry:ui",
+      "title": "Checkbox Row",
+      "description": "A checkbox whose whole row is its label, with an optional count.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar for work in progress, of known or unknown length.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What a list shows when there is nothing in it.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message set apart from the page, with an optional action.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-alert",
+      "type": "registry:ui",
+      "title": "Status Alert",
+      "description": "The outcome of an action: success, warning, error or information.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/alert"
+      ],
+      "files": [
+        {
+          "path": "components/ui/status-alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggles that share one value, for one or several choices.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/toggle"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "An icon-only button with a required name, a tooltip and an optional count.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/badge",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/popover",
+        "@gdgcloudhanoi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-time-input",
+      "type": "registry:ui",
+      "title": "Date Time Input",
+      "description": "A date and time field in a chosen time zone, Vietnam by default.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/input",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-time-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/date-time-input-value.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-picker",
+      "type": "registry:ui",
+      "title": "Tag Picker",
+      "description": "Chooses tags from a searchable list, and creates new ones.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/spinner",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tag-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tag-picker-search.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

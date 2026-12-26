@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A button that stays pressed.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle.tsx",
+      "content": "\"use client\"\n\nimport { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst toggleVariants = cva(\n  // Pressed shows as a dark frame on a filled background, not by hue.\n  \"inline-flex min-w-0 items-center justify-center gap-2 rounded-lg border border-transparent text-base font-medium text-foreground transition-colors outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:text-ash data-disabled:pointer-events-none data-disabled:text-ash aria-invalid:border-destructive aria-pressed:border-foreground aria-pressed:bg-secondary data-disabled:aria-pressed:border-ash data-disabled:aria-pressed:text-ash motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-transparent\",\n        outline: \"border-border bg-background\",\n      },\n      size: {\n        default: \"min-h-9 min-w-9 px-3\",\n        sm: \"min-h-8 min-w-8 px-2\",\n        lg: \"min-h-10 min-w-10 px-4\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nfunction Toggle<Value extends string = string>({\n  className,\n  variant,\n  size,\n  ...props\n}: Omit<TogglePrimitive.Props<Value>, \"className\"> &\n  VariantProps<typeof toggleVariants> & { className?: string }) {\n  return (\n    <TogglePrimitive<Value>\n      data-slot=\"toggle\"\n      className={cn(toggleVariants({ variant, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Toggle, toggleVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

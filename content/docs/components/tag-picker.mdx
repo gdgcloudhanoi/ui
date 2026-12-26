@@ -1,0 +1,105 @@
+---
+title: Tag Picker
+description: Chooses tags from a searchable list, and creates new ones.
+---
+
+<ComponentPreview name="tag-picker-demo" />
+
+Search ignores Vietnamese marks: `ha noi` finds `Hà Nội`.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/tag-picker
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button), [`icon-button`](/docs/components/icon-button), [`spinner`](/docs/components/spinner) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/tag-picker.tsx" title="components/ui/tag-picker.tsx" />
+
+<ComponentSource src="components/ui/tag-picker-search.ts" title="components/ui/tag-picker-search.ts" />
+
+<ComponentSource src="hooks/use-form-reset.ts" title="hooks/use-form-reset.ts" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { TagPicker } from "@/components/ui/tag-picker"
+```
+
+```tsx
+<TagPicker
+  name="tags"
+  tags={tags}
+  value={selected}
+  onValueChange={setSelected}
+  onCreate={createTag}
+/>
+```
+
+## Examples
+
+### In a toolbar
+
+
+
+<ComponentPreview name="tag-picker-icon" />
+
+## API Reference
+
+A tag is any object with a `slug` and a `title`, and the value is the list of chosen slugs. The list opens with the button; arrow keys move, `Enter` chooses, `Escape` closes. With `name`, every chosen slug is submitted under that name (`formData.getAll(name)`), and a form reset brings back `defaultValue`. Give `name` to this component, not to the `Field`.
+
+Built on the [Base UI Combobox](https://base-ui.com/react/components/combobox).
+
+<TypeTable
+  type={{
+    tags: { description: "Tags to choose from.", type: "{ slug: string; title: string }[]", required: true },
+    value: { description: "Chosen slugs.", type: "string[]" },
+    defaultValue: { description: "Chosen at the start and after a form reset.", type: "string[]", default: "[]" },
+    onValueChange: { description: "Called with the chosen slugs.", type: "(value: string[]) => void" },
+    onCreate: { description: "Offers to create a tag from the search text. Resolve with the tag, or with an error to show. A thrown error shows createErrorText.", type: "(title: string) => Promise<Tag | { error: string }>" },
+    name: { description: "Form field name.", type: "string" },
+    disabled: { description: "Turns the picker off.", type: "boolean" },
+    iconOnly: { description: "Only an icon with a count, for toolbars.", type: "boolean", default: "false" },
+    showSelected: { description: "Chosen tags as removable chips.", type: "boolean", default: "!iconOnly" },
+    label: { description: "Name of the button and of the list.", type: "string", default: "\"Gắn thẻ\"" },
+  }}
+/>
+
+The other texts can be replaced too: `searchPlaceholder`, `emptyText`, `selectedLabel`, `createText`, `creatingText`, `createErrorText`, `removeText`, `addedText`, `removedText`.

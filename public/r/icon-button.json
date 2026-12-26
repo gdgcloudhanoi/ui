@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "title": "Icon Button",
+  "description": "An icon-only button with a required name, a tooltip and an optional count.",
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils",
+    "@gdgcloudhanoi/badge",
+    "@gdgcloudhanoi/button",
+    "@gdgcloudhanoi/popover",
+    "@gdgcloudhanoi/tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/ui/icon-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { PopoverTrigger } from \"@/components/ui/popover\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\n/** A button with only an icon. `label` is its accessible name and its tooltip. */\nfunction IconButton({\n  label,\n  count,\n  popoverTrigger,\n  side,\n  size = \"icon-lg\",\n  variant = \"ghost\",\n  className,\n  children,\n  ...props\n}: Omit<\n  React.ComponentProps<typeof Button>,\n  \"size\" | \"title\" | \"aria-label\" | \"children\"\n> & {\n  label: string\n  /** The icon. */\n  children: React.ReactNode\n  /** Shown on the corner and added to the name when above 0. */\n  count?: number\n  /** Opens the surrounding `Popover`. */\n  popoverTrigger?: boolean\n  /** Side of the tooltip. */\n  side?: React.ComponentProps<typeof TooltipContent>[\"side\"]\n  size?: \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"\n}) {\n  const shown = count !== undefined && count > 0 ? count : undefined\n  const button = (\n    <Button\n      data-slot=\"icon-button\"\n      aria-label={shown ? `${label} (${shown})` : label}\n      variant={variant}\n      size={size}\n      className={cn(\"relative\", className)}\n      {...props}\n    />\n  )\n\n  return (\n    <Tooltip>\n      <TooltipTrigger\n        render={popoverTrigger ? <PopoverTrigger render={button} /> : button}\n      >\n        {children}\n        {shown && (\n          <Badge\n            aria-hidden\n            className=\"pointer-events-none absolute -top-1.5 -right-1.5 h-4 min-w-4 rounded-full px-1 text-xs leading-4 tabular-nums\"\n          >\n            {shown}\n          </Badge>\n        )}\n      </TooltipTrigger>\n      <TooltipContent side={side}>{label}</TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport { IconButton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

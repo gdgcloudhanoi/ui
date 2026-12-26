@@ -51,6 +51,22 @@ import PopoverDemo from "./popover-demo"
 import ToastDemo from "./toast-demo"
 import ShareButtonDemo from "./share-button-demo"
 import PhotoViewerDemo from "./photo-viewer-demo"
+import CheckboxDemo from "./checkbox-demo"
+import SliderDemo from "./slider-demo"
+import SliderFieldDemo from "./slider-field-demo"
+import CheckboxRowDemo from "./checkbox-row-demo"
+import CheckboxForm from "./checkbox-form"
+import ProgressDemo from "./progress-demo"
+import EmptyDemo from "./empty-demo"
+import AlertDemo from "./alert-demo"
+import StatusAlertDemo from "./status-alert-demo"
+import StatusAlertLive from "./status-alert-live"
+import ToggleDemo from "./toggle-demo"
+import ToggleGroupDemo from "./toggle-group-demo"
+import IconButtonDemo from "./icon-button-demo"
+import DateTimeInputDemo from "./date-time-input-demo"
+import TagPickerDemo from "./tag-picker-demo"
+import TagPickerIcon from "./tag-picker-icon"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -258,5 +274,69 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "photo-viewer-demo": {
       component: PhotoViewerDemo,
       path: "components/demos/photo-viewer-demo.tsx",
+    },
+    "checkbox-demo": {
+      component: CheckboxDemo,
+      path: "components/demos/checkbox-demo.tsx",
+    },
+    "slider-demo": {
+      component: SliderDemo,
+      path: "components/demos/slider-demo.tsx",
+    },
+    "slider-field-demo": {
+      component: SliderFieldDemo,
+      path: "components/demos/slider-field-demo.tsx",
+    },
+    "checkbox-row-demo": {
+      component: CheckboxRowDemo,
+      path: "components/demos/checkbox-row-demo.tsx",
+    },
+    "checkbox-form": {
+      component: CheckboxForm,
+      path: "components/demos/checkbox-form.tsx",
+    },
+    "progress-demo": {
+      component: ProgressDemo,
+      path: "components/demos/progress-demo.tsx",
+    },
+    "empty-demo": {
+      component: EmptyDemo,
+      path: "components/demos/empty-demo.tsx",
+    },
+    "alert-demo": {
+      component: AlertDemo,
+      path: "components/demos/alert-demo.tsx",
+    },
+    "status-alert-demo": {
+      component: StatusAlertDemo,
+      path: "components/demos/status-alert-demo.tsx",
+    },
+    "status-alert-live": {
+      component: StatusAlertLive,
+      path: "components/demos/status-alert-live.tsx",
+    },
+    "toggle-demo": {
+      component: ToggleDemo,
+      path: "components/demos/toggle-demo.tsx",
+    },
+    "toggle-group-demo": {
+      component: ToggleGroupDemo,
+      path: "components/demos/toggle-group-demo.tsx",
+    },
+    "icon-button-demo": {
+      component: IconButtonDemo,
+      path: "components/demos/icon-button-demo.tsx",
+    },
+    "date-time-input-demo": {
+      component: DateTimeInputDemo,
+      path: "components/demos/date-time-input-demo.tsx",
+    },
+    "tag-picker-demo": {
+      component: TagPickerDemo,
+      path: "components/demos/tag-picker-demo.tsx",
+    },
+    "tag-picker-icon": {
+      component: TagPickerIcon,
+      path: "components/demos/tag-picker-icon.tsx",
     },
   }

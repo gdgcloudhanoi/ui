@@ -1,0 +1,90 @@
+---
+title: Date Time Input
+description: A date and time field in a chosen time zone, Vietnam by default.
+---
+
+<ComponentPreview name="date-time-input-demo" />
+
+The value is an instant in milliseconds. The input shows and reads it as the wall clock of `timeZone`, Vietnam by default, never of the browser's zone. Say which zone it is near the field.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/date-time-input
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`icon-button`](/docs/components/icon-button), [`input`](/docs/components/input) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/date-time-input.tsx" title="components/ui/date-time-input.tsx" />
+
+<ComponentSource src="components/ui/date-time-input-value.ts" title="components/ui/date-time-input-value.ts" />
+
+<ComponentSource src="hooks/use-form-reset.ts" title="hooks/use-form-reset.ts" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { DateTimeInput } from "@/components/ui/date-time-input"
+```
+
+```tsx
+<Field>
+  <FieldLabel>Ngày chụp</FieldLabel>
+  <DateTimeInput name="capturedAt" value={capturedAt} onValueChange={setCapturedAt} />
+  <FieldDescription>Giờ Việt Nam.</FieldDescription>
+</Field>
+```
+
+## API Reference
+
+With `name`, the form gets an ISO 8601 UTC string such as `2026-12-05T02:30:15.000Z`, or an empty string for no date. A value that is not a date shows an invalid, empty input and is left out of the form, so that it is not saved as empty. A half typed date keeps the old value and, as with any date input, stops the form from being submitted. A form reset brings back `defaultValue`. Give `name` to this component, not to the `Field`.
+
+<TypeTable
+  type={{
+    value: { description: "Milliseconds since 1970, or null.", type: "number | null" },
+    defaultValue: { description: "Value at the start and after a form reset.", type: "number | null", default: "null" },
+    onValueChange: { description: "Called with the new value, null when emptied.", type: "(value: number | null) => void" },
+    timeZone: { description: "IANA zone name.", type: "string", default: "\"Asia/Ho_Chi_Minh\"" },
+    clearable: { description: "A button that empties the input; native pickers have no reliable one.", type: "boolean", default: "true" },
+    clearLabel: { description: "Name of that button.", type: "string", default: "\"Xoá ngày giờ\"" },
+    name: { description: "Form field name.", type: "string" },
+  }}
+/>
+
+`toDateTimeInput(value, timeZone)` and `fromDateTimeInput(text, timeZone)` from `@/components/ui/date-time-input-value` convert between the two, on the server as well. In a zone with summer time, a time that happens twice reads as the first one, and a skipped time moves forward.

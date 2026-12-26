@@ -1,0 +1,78 @@
+---
+title: Progress
+description: A bar for work in progress, of known or unknown length.
+---
+
+<ComponentPreview name="progress-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/progress
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/progress.tsx" title="components/ui/progress.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
+```
+
+```tsx
+<Progress value={(done / total) * 100}>
+  <ProgressLabel>Đang tải ảnh lên</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
+## API Reference
+
+Wraps the [Base UI Progress](https://base-ui.com/react/components/progress) and accepts its props. Name the bar with `ProgressLabel` or `aria-label`.
+
+<TypeTable
+  type={{
+    value: { description: "From min to max. null when the length of the work is unknown; the bar then pulses, unless the user asked for less motion.", type: "number | null", required: true },
+    indeterminateText: { description: "What screen readers hear while the value is null.", type: "string", default: "\"Đang xử lý\"" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

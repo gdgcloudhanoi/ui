@@ -1,0 +1,79 @@
+---
+title: Toggle
+description: A button that stays pressed.
+---
+
+<ComponentPreview name="toggle-demo" />
+
+A pressed toggle has a dark frame and a filled background, so the state does not rest on colour.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/toggle
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/toggle.tsx" title="components/ui/toggle.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Toggle } from "@/components/ui/toggle"
+```
+
+```tsx
+<Toggle variant="outline" pressed={showFaces} onPressedChange={setShowFaces}>
+  Khung mặt
+</Toggle>
+```
+
+## API Reference
+
+Wraps the [Base UI Toggle](https://base-ui.com/react/components/toggle) and accepts its props. An icon-only toggle needs an `aria-label`. It holds no form value.
+
+<TypeTable
+  type={{
+    variant: { description: "Visual style.", type: "\"default\" | \"outline\"", default: "\"default\"" },
+    size: { description: "36px, 32px or 40px high.", type: "\"default\" | \"sm\" | \"lg\"", default: "\"default\"" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

@@ -1,0 +1,77 @@
+---
+title: Slider Field
+description: A labelled slider that shows its value and unit.
+---
+
+<ComponentPreview name="slider-field-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/slider-field
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`field`](/docs/components/field), [`slider`](/docs/components/slider) as well.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/slider-field.tsx" title="components/ui/slider-field.tsx" />
+
+<ComponentSource src="hooks/use-form-reset.ts" title="hooks/use-form-reset.ts" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { SliderField } from "@/components/ui/slider-field"
+```
+
+```tsx
+<SliderField name="opacity" label="Độ mờ" unit="%" min={10} value={opacity} onValueChange={setOpacity} />
+```
+
+## API Reference
+
+A [`Slider`](/docs/components/slider) for one number inside a [`Field`](/docs/components/field). The label names it, and screen readers hear the value with its unit.
+
+<TypeTable
+  type={{
+    label: { description: "Label of the slider.", type: "ReactNode", required: true },
+    unit: { description: "Written after the value, such as \"%\" or \" px\".", type: "string", default: "\"\"" },
+    formatValue: { description: "Replaces the number and unit.", type: "(value: number) => string" },
+    value: { description: "Controlled value.", type: "number" },
+    defaultValue: { description: "Start value, restored by a form reset.", type: "number", default: "min" },
+    onValueChange: { description: "Called while the thumb moves.", type: "(value: number) => void" },
+    min: { description: "Lowest value.", type: "number", default: "0" },
+    max: { description: "Highest value.", type: "number", default: "100" },
+    step: { description: "Step between values.", type: "number", default: "1" },
+    description: { description: "Help below the slider.", type: "ReactNode" },
+    error: { description: "Error message; marks the field invalid.", type: "string" },
+    name: { description: "Submits the number with the form.", type: "string" },
+    disabled: { description: "Turns the slider off.", type: "boolean" },
+  }}
+/>
