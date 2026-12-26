@@ -240,6 +240,8 @@ function TagPicker<T extends Tag = Tag>({
           foldText(slug).includes(foldText(search))
         }
         disabled={disabled}
+        // Its hidden input is also how a reset of that form is noticed.
+        form={form}
       >
         <Combobox.Trigger
           ref={triggerRef}
@@ -252,7 +254,12 @@ function TagPicker<T extends Tag = Tag>({
                 <TagsIcon />
               </IconButton>
             ) : (
-              <Button variant="outline" className="aria-invalid:ring-0">
+              // The combobox role takes no name from the content.
+              <Button
+                variant="outline"
+                aria-label={label}
+                className="aria-invalid:ring-0"
+              >
                 <TagsIcon data-icon="inline-start" />
                 {label}
               </Button>
@@ -274,13 +281,18 @@ function TagPicker<T extends Tag = Tag>({
                 aria-label={searchPlaceholder}
                 // A surrounding Field would give the search box the name of the field.
                 aria-labelledby={undefined}
+                // Enter in it must not submit the form.
+                form={undefined}
                 placeholder={searchPlaceholder}
                 className="h-10 w-full shrink-0 rounded-lg border border-input bg-muted px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background"
               />
               <Combobox.Empty className="px-2 text-muted-foreground not-empty:py-2">
                 {emptyText}
               </Combobox.Empty>
-              <Combobox.List className="max-h-72 min-h-0 scroll-py-1 overflow-y-auto overscroll-contain empty:hidden">
+              <Combobox.List
+                aria-label={label}
+                className="max-h-72 min-h-0 scroll-py-1 overflow-y-auto overscroll-contain empty:hidden"
+              >
                 {(slug: string) => (
                   <Combobox.Item
                     key={slug}
