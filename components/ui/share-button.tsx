@@ -218,7 +218,7 @@ function ShareMenu({
             value={href}
             autoFocus
             onFocus={(event) => event.currentTarget.select()}
-            className="mt-1 h-9 w-full rounded-lg border border-input bg-muted px-2 text-base outline-none focus-visible:border-ring"
+            className="mt-1 h-9 w-full rounded-lg border border-input bg-muted px-2 text-base outline-none focus-visible:outline-hidden focus-visible:border-ring"
           />
         </div>
       )}

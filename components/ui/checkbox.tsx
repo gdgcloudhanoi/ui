@@ -46,7 +46,7 @@ function Checkbox({
       inputRef={setRefs}
       className={cn(
         // The pseudo element makes the 20px box a 40px target.
-        "relative inline-flex size-5 shrink-0 items-center justify-center rounded-sm border border-muted-foreground bg-background text-primary-foreground transition-colors outline-none after:absolute after:-inset-2.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:border-ash data-disabled:bg-secondary data-disabled:data-checked:bg-ash data-indeterminate:border-primary data-indeterminate:bg-primary data-invalid:border-destructive aria-invalid:border-destructive motion-reduce:transition-none",
+        "relative inline-flex size-5 shrink-0 items-center justify-center rounded-sm border border-muted-foreground bg-background text-primary-foreground transition-colors outline-none focus-visible:outline-hidden after:absolute after:-inset-2.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:border-ash data-disabled:bg-secondary data-disabled:data-checked:bg-ash data-indeterminate:border-primary data-indeterminate:bg-primary data-invalid:border-destructive aria-invalid:border-destructive forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-invalid:border-3 forced-colors:aria-invalid:border-3 motion-reduce:transition-none",
         className
       )}
       {...props}

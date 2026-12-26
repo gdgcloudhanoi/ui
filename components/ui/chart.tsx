@@ -102,7 +102,7 @@ function ChartContainer({
       <div
         data-slot="chart"
         className={cn(
-          "relative h-64 w-full min-w-0 text-caption [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground! [&_.recharts-cartesian-grid_line]:stroke-border [&_.recharts-layer]:outline-hidden [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent/60 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground [&_.recharts-surface]:outline-hidden [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-ring [&_.recharts-surface:focus-visible]:outline-solid",
+          "relative h-64 w-full min-w-0 text-caption [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground! [&_.recharts-cartesian-grid_line]:stroke-border [&_.recharts-layer]:outline-none [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent/60 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-ring [&_.recharts-surface:focus-visible]:outline-solid",
           className
         )}
         style={{ ...series.variables, ...style }}
@@ -277,14 +277,14 @@ function ChartDataTable({
 
   return (
     <details data-slot="chart-data" className={cn("text-caption", className)} {...props}>
-      <summary className="w-fit cursor-pointer rounded-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <summary className="w-fit cursor-pointer rounded-sm underline underline-offset-4 outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
         {summary}
       </summary>
       <div
         tabIndex={0}
         role="group"
         aria-label={typeof summary === "string" ? summary : undefined}
-        className="mt-2 max-h-64 overflow-auto border outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="mt-2 max-h-64 overflow-auto border outline-none focus-visible:outline-hidden forced-colors:focus-visible:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         <table className="w-full tabular-nums">
           <thead className="sticky top-0 bg-background">

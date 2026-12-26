@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 function Marker({ off, on }: { off: string; on: string }) {
   const className =
-    "shrink-0 font-mono text-code leading-6 whitespace-pre text-foreground peer-disabled:text-ash forced-colors:peer-disabled:text-[GrayText] peer-aria-invalid:text-destructive group-data-invalid/options:text-destructive"
+    "shrink-0 font-mono text-code leading-6 whitespace-pre text-foreground peer-disabled:text-ash forced-colors:peer-disabled:text-[GrayText] peer-aria-invalid:text-destructive group-data-invalid/options:text-destructive forced-colors:peer-aria-invalid:underline forced-colors:group-data-invalid/options:underline"
   return (
     <>
       <span aria-hidden data-slot="option-mark" className={cn(className, "peer-checked:hidden")}>

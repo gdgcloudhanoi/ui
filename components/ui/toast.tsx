@@ -102,7 +102,7 @@ function ToastList({
             toast={item}
             data-slot="toast"
             swipeDirection="right"
-            className="pointer-events-auto rounded-lg bg-popover text-base text-popover-foreground ring-1 ring-border forced-colors:outline-solid forced-colors:outline-1 transition-[opacity,translate,transform] duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring forced-colors:focus-visible:outline-2 data-ending-style:opacity-0 data-ending-style:data-[swipe-direction=right]:translate-x-full data-limited:hidden data-starting-style:translate-y-2 data-starting-style:opacity-0 data-[type=error]:not-focus-visible:ring-destructive motion-reduce:transition-none"
+            className="pointer-events-auto rounded-lg bg-popover text-base text-popover-foreground ring-1 ring-border forced-colors:outline-solid forced-colors:outline-1 transition-[opacity,translate,transform] duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring forced-colors:focus-visible:outline-3 data-ending-style:opacity-0 data-ending-style:data-[swipe-direction=right]:translate-x-full data-limited:hidden data-starting-style:translate-y-2 data-starting-style:opacity-0 data-[type=error]:not-focus-visible:ring-destructive motion-reduce:transition-none"
           >
             <ToastPrimitive.Content className="flex items-start gap-3 p-3">
               {item.type === "success" && (
