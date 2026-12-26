@@ -198,31 +198,66 @@ function isolate(root: HTMLElement) {
   }
 }
 
+const isVisible = (element: Element | null | undefined) =>
+  !!element?.checkVisibility()
+
+/**
+ * Focuses the first visible target, once the viewer has gone. Next.js keeps
+ * the pages left behind in the document, hidden, and with them their tiles and
+ * even the viewer. A page may also take a moment to appear.
+ */
+function returnFocusTo(
+  targets: () => (HTMLElement | null | undefined)[],
+  frames = 30
+) {
+  // After the browser restored the scroll position of the page.
+  requestAnimationFrame(() => {
+    const active = document.activeElement
+    // The user has moved on, or another viewer is open. A focused element that was
+    // hidden stays the active one for a moment.
+    if (active !== document.body && isVisible(active)) return
+    const viewers = document.querySelectorAll("[data-slot=photo-viewer]")
+    if ([...viewers].some(isVisible)) return
+
+    const target = targets().find(isVisible)
+    if (target) {
+      target.scrollIntoView({ block: "nearest", behavior: "instant" })
+      target.focus({ preventScroll: true })
+    } else if (frames > 1) returnFocusTo(targets, frames - 1)
+  })
+}
+
 const noSubscription = () => () => {}
+
+/** True in the HTML from the server and until React has taken it over. */
+const useHydrating = () =>
+  React.useSyncExternalStore(
+    noSubscription,
+    () => false,
+    () => true
+  )
 
 /**
  * In the HTML from the server the viewer is part of the page, so a photo opened
  * by its address shows before any JavaScript runs. Opened later, it goes to the
  * end of the body, where no ancestor can clip or cover it.
  */
-function useInline() {
-  const hydrating = React.useSyncExternalStore(
-    noSubscription,
-    () => false,
-    () => true
-  )
-  return React.useState(hydrating)[0]
+function Layer({ children }: { children: React.ReactNode }) {
+  const [inline] = React.useState(useHydrating())
+  return inline ? children : createPortal(children, document.body)
 }
 
 /** A full-screen photo viewer. The app owns the current photo, and its address if any. */
 function PhotoViewer<Photo extends ViewerPhoto>(
   props: PhotoViewerProps<Photo>
 ) {
-  const inline = useInline()
   const place = placeOf(props.photos, props.photoId)
   if (!place) return null
-  const viewer = <Viewer {...props} place={place} />
-  return inline ? viewer : createPortal(viewer, document.body)
+  return (
+    <Layer>
+      <Viewer {...props} place={place} />
+    </Layer>
+  )
 }
 
 function Viewer<Photo extends ViewerPhoto>({
@@ -246,6 +281,7 @@ function Viewer<Photo extends ViewerPhoto>({
   const key = photoKey(photo)
 
   const root = React.useRef<HTMLDivElement>(null)
+  const scrollLock = React.useRef<HTMLStyleElement>(null)
   const stage = React.useRef<HTMLDivElement>(null)
   const strip = React.useRef<HTMLDivElement>(null)
   const pointers = React.useRef(new Map<number, Point>())
@@ -334,35 +370,28 @@ function Viewer<Photo extends ViewerPhoto>({
   // ---- Focus, background and keyboard ----
 
   const closing = React.useEffectEvent((opener: Element | null) => {
-    const tile = (photo: Photo) =>
-      document.querySelector<HTMLElement>(
+    const tiles = (photo: Photo) =>
+      document.querySelectorAll<HTMLElement>(
         `[data-photo="${CSS.escape(photoKey(photo))}"]`
       )
-    // After the browser restored the scroll position of the page.
-    requestAnimationFrame(() => {
-      const active = document.activeElement
-      if (
-        (active && active !== document.body) ||
-        document.querySelector("[data-slot=photo-viewer]")
-      ) {
-        return
-      }
-      const target =
-        returnFocus?.(photo) ??
-        tile(photo) ??
-        tile(photos[index]) ??
-        (opener instanceof HTMLElement ? opener : null)
-      target?.scrollIntoView({ block: "nearest", behavior: "instant" })
-      target?.focus({ preventScroll: true })
-    })
+    returnFocusTo(() => [
+      returnFocus?.(photo),
+      ...tiles(photo),
+      ...tiles(photos[index]),
+      opener instanceof HTMLElement ? opener : null,
+    ])
   })
   React.useLayoutEffect(() => {
     if (!root.current) return
     const opener = document.activeElement
     const release = isolate(root.current)
+    const lock = scrollLock.current
+    if (lock) lock.media = "all"
     root.current.focus({ preventScroll: true })
     return () => {
       release()
+      // A stylesheet also applies while the page it is in is hidden.
+      if (lock) lock.media = "not all"
       closing(opener === document.body ? null : opener)
     }
   }, [])
@@ -666,7 +695,7 @@ function Viewer<Photo extends ViewerPhoto>({
     >
       {/* Locks the page's scroll before hydration too. The gutter keeps the page from
           shifting, and is black like the viewer beside it. */}
-      <style>
+      <style ref={scrollLock}>
         {
           "html{overflow:hidden;scrollbar-gutter:stable;background:var(--ink-deep)}"
         }
