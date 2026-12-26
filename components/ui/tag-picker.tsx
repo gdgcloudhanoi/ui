@@ -275,7 +275,7 @@ function TagPicker<T extends Tag = Tag>({
             <Combobox.Popup
               data-slot="tag-picker-content"
               aria-label={label}
-              className="flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-1 rounded-lg bg-popover p-1 text-base text-popover-foreground ring-1 ring-border duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none! motion-reduce:transition-none"
+              className="flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-1 rounded-lg bg-popover p-1 text-base text-popover-foreground ring-1 ring-border forced-colors:outline-solid forced-colors:outline-1 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none! motion-reduce:transition-none"
             >
               <Combobox.Input
                 aria-label={searchPlaceholder}
