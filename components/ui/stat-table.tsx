@@ -38,7 +38,7 @@ function StatTable({
     if (cell === null || cell === undefined || typeof cell === "number") {
       return (
         <>
-          <span aria-hidden>—</span>
+          <span aria-hidden>–</span>
           <span className="sr-only">{missingText}</span>
         </>
       )

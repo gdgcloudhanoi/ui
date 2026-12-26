@@ -118,7 +118,7 @@ function MetricChart<Row extends { date: string }>({
               <span className="text-2xl leading-tight font-bold wrap-anywhere tabular-nums">
                 {sum === null ? (
                   <>
-                    <span aria-hidden>—</span>
+                    <span aria-hidden>–</span>
                     <span className="sr-only">{missingText}</span>
                   </>
                 ) : (
