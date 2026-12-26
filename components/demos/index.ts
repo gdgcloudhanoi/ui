@@ -62,6 +62,8 @@ import ToggleDemo from "./toggle-demo"
 import ToggleGroupDemo from "./toggle-group-demo"
 import IconButtonDemo from "./icon-button-demo"
 import DateTimeInputDemo from "./date-time-input-demo"
+import TagPickerDemo from "./tag-picker-demo"
+import TagPickerIcon from "./tag-picker-icon"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -313,5 +315,13 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "date-time-input-demo": {
       component: DateTimeInputDemo,
       path: "components/demos/date-time-input-demo.tsx",
+    },
+    "tag-picker-demo": {
+      component: TagPickerDemo,
+      path: "components/demos/tag-picker-demo.tsx",
+    },
+    "tag-picker-icon": {
+      component: TagPickerIcon,
+      path: "components/demos/tag-picker-icon.tsx",
     },
   }

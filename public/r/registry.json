@@ -1093,6 +1093,31 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tag-picker",
+      "type": "registry:ui",
+      "title": "Tag Picker",
+      "description": "Chooses tags from a searchable list, and creates new ones.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/spinner",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tag-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tag-picker-search.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
