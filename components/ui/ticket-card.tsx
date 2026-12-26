@@ -85,7 +85,7 @@ function TicketCard({
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0 [&>img]:h-5 [&>img]:w-auto">{logo}</div>
-                <span className="rounded-lg bg-surface-dark px-2 text-caption leading-6 text-on-dark forced-colors:outline-1 forced-colors:outline-solid dark:bg-background">
+                <span className="min-w-0 rounded-lg bg-surface-dark px-2 text-caption leading-6 wrap-anywhere text-on-dark forced-colors:outline-1 forced-colors:outline-solid dark:bg-background">
                   {badge}
                 </span>
               </div>
@@ -96,7 +96,7 @@ function TicketCard({
               <dl className="mt-5 grid grid-cols-1 gap-x-4 @xs/ticket:grid-cols-[minmax(0,auto)_minmax(0,1fr)] @xs/ticket:gap-y-1">
                 {details.map(({ label, value, mono }) => (
                   <React.Fragment key={label}>
-                    <dt className="mt-2 text-muted-foreground @xs/ticket:mt-0">{label}</dt>
+                    <dt className="mt-2 wrap-anywhere text-muted-foreground @xs/ticket:mt-0">{label}</dt>
                     <dd
                       className={cn(
                         "min-w-0 wrap-anywhere",
