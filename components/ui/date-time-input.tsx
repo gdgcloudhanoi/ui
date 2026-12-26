@@ -126,8 +126,13 @@ function DateTimeInput({
         required={required}
         aria-invalid={invalid || undefined}
         // Narrower than this and the seconds are cut off: the button wraps.
+        // Narrower still, such as a phone with large text, and the fields of the
+        // value wrap inside the box, which grows.
         // The browser draws the calendar icon, black unless the scheme is dark.
-        className={cn("min-w-0 flex-1 basis-60 dark:scheme-dark", className)}
+        className={cn(
+          "h-auto min-h-10 min-w-0 flex-1 py-1.75 basis-60 dark:scheme-dark [&::-webkit-datetime-edit]:block [&::-webkit-datetime-edit]:min-w-0 [&::-webkit-datetime-edit-fields-wrapper]:flex [&::-webkit-datetime-edit-fields-wrapper]:flex-wrap",
+          className
+        )}
         {...props}
       />
       {clearable && !disabled && !readOnly && !required && value !== null && (
