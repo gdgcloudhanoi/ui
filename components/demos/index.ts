@@ -47,6 +47,7 @@ import AgendaDemo from "./agenda-demo"
 import EventRowDemo from "./event-row-demo"
 import PhotoTileDemo from "./photo-tile-demo"
 import PhotoMosaicDemo from "./photo-mosaic-demo"
+import PopoverDemo from "./popover-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -238,5 +239,9 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "photo-mosaic-demo": {
       component: PhotoMosaicDemo,
       path: "components/demos/photo-mosaic-demo.tsx",
+    },
+    "popover-demo": {
+      component: PopoverDemo,
+      path: "components/demos/popover-demo.tsx",
     },
   }
