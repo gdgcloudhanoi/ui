@@ -6,6 +6,8 @@ import {
   groupOf,
   isDoubleTap,
   MAX_ZOOM,
+  nearEnd,
+  pageLoader,
   placeOf,
   REST,
   swipeDirection,
@@ -124,4 +126,108 @@ test("a group may list its own tile", () => {
   assert.deepEqual(groupOf(photo("a", [photo("a"), photo("b")])).map(({ id }) => id), ["a", "b"])
   assert.equal(groupOf(photo("a", [photo("a")])), null)
   assert.equal(groupOf(photo("a", [])), null)
+})
+
+test("a group lists each photo once", () => {
+  const group = groupOf(photo("a", [photo("b"), photo("a"), photo("b"), photo("c")]))
+  assert.deepEqual(group.map(({ id }) => id), ["a", "b", "c"])
+})
+
+/** Every photo reached by going on from `start`. Gives up on a loop. */
+const walk = (list, start, way) => {
+  const path = [start]
+  for (let place = placeOf(list, start); place?.[way]; place = placeOf(list, place[way].id)) {
+    path.push(place[way].id)
+    assert.ok(path.length < 20, `loops: ${path}`)
+  }
+  return path.join(" ")
+}
+
+test("paging passes a photo that two pages repeat", () => {
+  const list = [photo("a"), photo("b"), photo("b"), photo("a"), photo("c")]
+  assert.equal(walk(list, "a", "next"), "a b c")
+  assert.equal(walk(list, "c", "previous"), "c b a")
+  assert.equal(placeOf(list, "c").index, 4)
+})
+
+test("paging passes a group that is split or repeated at the end of a page", () => {
+  const split = [photo("a", [photo("a2")]), photo("a2", [photo("a"), photo("a3")]), photo("b")]
+  assert.equal(walk(split, "a", "next"), "a a2 a3 b")
+  assert.equal(walk(split, "b", "previous"), "b a3 a2 a")
+  const repeated = [photo("a", [photo("a2")]), photo("a", [photo("a2")]), photo("b")]
+  assert.equal(walk(repeated, "a", "next"), "a a2 b")
+})
+
+test("the last loaded photo has a next one as soon as a page arrives", () => {
+  const list = [photo("a"), photo("b", [photo("b2")])]
+  assert.equal(placeOf(list, "b2").next, null)
+  assert.equal(placeOf([...list, photo("c")], "b2").next.id, "c")
+})
+
+test("photos added before the current one only move it", () => {
+  const place = placeOf([photo("new"), ...photos], "b2")
+  assert.deepEqual([place.index, ...ids(place)], [2, "b", "b2", "b3"])
+})
+
+test("the next page loads near the end, also when the rest are repeats", () => {
+  const list = Array.from({ length: 8 }, (_, i) => photo(`p${i}`))
+  const wants = (photos, key) => nearEnd(placeOf(photos, key), photos.length)
+  assert.equal(wants(list, "p3"), false)
+  assert.equal(wants(list, "p4"), true)
+  // A page that brought nothing new: p7 is the last photo to reach, far from the end.
+  assert.equal(wants([...list, ...list], "p6"), false)
+  assert.equal(wants([...list, ...list], "p7"), true)
+})
+
+/** A loader, with what it reported and a request that settles on command. */
+const setUpLoader = () => {
+  const log = []
+  let settle
+  const load = pageLoader({
+    onLoading: (loading) => log.push(loading ? "start" : "end"),
+    onAgain: () => log.push("again"),
+  })
+  const request = () => {
+    log.push("request")
+    return new Promise((resolve, reject) => (settle = { resolve, reject }))
+  }
+  return { log, load, request, settle: () => settle }
+}
+
+test("pages load one at a time", async () => {
+  const { log, load, request, settle } = setUpLoader()
+  const first = load(request)
+  await load(request)
+  assert.deepEqual(log, ["request", "start"])
+  settle().resolve()
+  await first
+  assert.deepEqual(log, ["request", "start", "end", "again"])
+})
+
+test("a failed load may be tried again, and is when someone asked meanwhile", async () => {
+  const { log, load, request, settle } = setUpLoader()
+  const first = load(request)
+  settle().reject(new Error("offline"))
+  await first
+  assert.deepEqual(log, ["request", "start", "end"])
+
+  log.length = 0
+  const second = load(request)
+  await load(request)
+  settle().reject(new Error("offline"))
+  await second
+  assert.deepEqual(log, ["request", "start", "end", "again"])
+
+  log.length = 0
+  const third = load(request)
+  settle().resolve()
+  await third
+  assert.deepEqual(log, ["request", "start", "end"])
+})
+
+test("without a promise nothing waits", async () => {
+  const { log, load } = setUpLoader()
+  await load(() => {})
+  await load(() => {})
+  assert.deepEqual(log, [])
 })

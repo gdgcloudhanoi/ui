@@ -73,9 +73,9 @@ The app owns the current photo. Render the viewer while a photo is open, and cha
 )}
 ```
 
-Photos of [`PhotoMosaic`](/docs/components/photo-mosaic) fit as they are. After closing, the focus returns to the tile of the last photo, found by the `data-photo` that the mosaic sets.
+Photos of [`PhotoMosaic`](/docs/components/photo-mosaic) fit as they are. After closing, the focus returns to the tile of the last photo, found by the `data-photo` that the mosaic sets. This also works when a navigation takes the viewer away, such as the back button: Next.js can keep the page left behind in the document, so tiles that are not visible are skipped. A focus that the user has moved stays where it is.
 
-Nothing is drawn when `photoId` is not in `photos`. For a photo opened by its address that is not loaded yet, pass a list with only that photo.
+Nothing is drawn when `photoId` is not in `photos`. For a photo opened by its address that is not loaded yet, pass a list with only that photo, and leave out `hasMore` until the album is there.
 
 ## Examples
 
@@ -120,13 +120,29 @@ useEffect(() => {
 
 When the server renders the page with a photo open, the viewer is in the HTML and the photo shows before any JavaScript runs. In that case don't put it inside an element with a `transform` or a `filter`, which would keep it from filling the screen.
 
+Without JavaScript nothing could close the viewer, so it becomes a block at its place in the page, with the photo and the link of `downloadUrl`. The buttons and the strip are hidden, and the rest of the page scrolls as usual. This is done with classes, so a Content-Security-Policy that blocks inline styles does not break it.
+
+### A sharper photo while zoomed
+
+`renderImage` gets `zoomed` as its last argument. With `next/image`, use it to load the file itself:
+
+```tsx
+<PhotoViewer
+  renderImage={({ alt, ...props }, photo, { zoomed }) => (
+    <Image alt={alt} {...props} fill unoptimized={zoomed} />
+  )}
+/>
+```
+
 ### Paged albums
 
-`onLoadMore` runs when four or fewer photos are left. Return a promise: the viewer waits for it before asking again, shows progress on the next button at the end of the list, and tries again after a failure when the user moves on.
+`onLoadMore` runs when four or fewer photos are left. Return a promise: the viewer waits for it before asking again, shows progress on the next button at the end of the list, and tries again after a failure when the user moves on, presses the next button or swipes at the last photo.
 
 ```tsx
 <PhotoViewer photos={photos} total={4671} hasMore={next !== null} onLoadMore={loadMore} />
 ```
+
+Pages of an album that grows can overlap. Paging passes a photo that is already in the list, and asks for another page when only such photos are left, so nothing gets stuck. The position still counts every tile. Photos may be added before the current one or replaced while it is open, as long as its `id` stays in the list.
 
 ### Groups
 
@@ -175,13 +191,13 @@ The page behind is inert and does not scroll. Screen readers hear the name and p
     onClose: { description: "Called to close.", type: "() => void", required: true },
     hasMore: { description: "Whether there are photos after the loaded ones.", type: "boolean", default: "false" },
     onLoadMore: { description: "Loads the next page.", type: "() => void | Promise<unknown>" },
-    total: { description: "Tiles in the whole album, for the position. Needed only with `hasMore`.", type: "number" },
+    total: { description: "Tiles in the whole album, for the position. Needed only with `hasMore`. If more tiles are loaded, their number is shown.", type: "number" },
     onDownload: { description: "Called when the download button is used. The button is busy until a returned promise settles. If it fails, `downloadUrl` is downloaded.", type: "(photo, event) => void | Promise<unknown>" },
     shareUrl: { description: "Address to share. Without it there is no share button.", type: "(photo) => string" },
     onShare: { description: "Called after a share.", type: "(photo, method: ShareMethod) => void" },
     actions: { description: "Extra controls before the close button. They use the dark theme.", type: "(photo) => ReactNode" },
-    renderImage: { description: "Renders the large images and the strip. The default is an `<img>`.", type: "(props: ViewerImageProps, photo) => ReactNode" },
-    returnFocus: { description: "Element to focus after closing. The default is the tile with `data-photo`, or else the element focused before.", type: "(photo) => HTMLElement | null" },
+    renderImage: { description: "Renders the large images and the strip. The default is an `<img>`.", type: "(props: ViewerImageProps, photo, state: { zoomed: boolean }) => ReactNode" },
+    returnFocus: { description: "Element to focus after closing. The default is the tile with `data-photo`, or else the element focused before. An element that is not visible is skipped.", type: "(photo) => HTMLElement | null" },
     labels: { description: "Replaces some of the Vietnamese texts.", type: "Partial<PhotoViewerLabels>" },
   }}
 />
