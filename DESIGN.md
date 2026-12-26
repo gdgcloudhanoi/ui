@@ -377,7 +377,7 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 - Real event photos only (no stock). Always `object-cover` in landscape slots (carousel 2048×1365 ratio) and square/mosaic tiles in the library; 0px radius; no frames, no filters, no captions over the image.
 - **Carousel:** full frame width on a `{colors.surface-dark}` backdrop, outline circular prev/next buttons inset 16px.
 - **Photo library mosaic:** mixed 1×1 and 2×2 tiles, 2–4px gaps, `{colors.surface-card}` placeholder while loading, 90% opacity on hover, inset focus ring.
-- **Viewer:** full-screen `{colors.ink-deep}`, image `object-contain`, thumbnail strip at the bottom, caption in `caption-md` `on-dark-mute`.
+- **Viewer:** full-screen `{colors.ink-deep}`, image `object-contain`, thumbnail strip at the bottom for a group, position and caption in `caption-md` `on-dark-mute`. Its controls use the dark theme on every page.
 
 ### Icons
 - Lucide outline icons at 16–20px in `{colors.ink}` / `{colors.mute}`: check-circle bullets, arrow-right, layers (photo count), scan-face, close.

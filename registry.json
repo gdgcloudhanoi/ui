@@ -900,6 +900,30 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "photo-viewer",
+      "type": "registry:ui",
+      "title": "Photo Viewer",
+      "description": "A full-screen photo viewer with swipe, zoom, groups and paged albums.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/share-button",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/photo-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/photo-viewer-logic.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

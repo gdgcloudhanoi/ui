@@ -50,6 +50,7 @@ import PhotoMosaicDemo from "./photo-mosaic-demo"
 import PopoverDemo from "./popover-demo"
 import ToastDemo from "./toast-demo"
 import ShareButtonDemo from "./share-button-demo"
+import PhotoViewerDemo from "./photo-viewer-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -253,5 +254,9 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "share-button-demo": {
       component: ShareButtonDemo,
       path: "components/demos/share-button-demo.tsx",
+    },
+    "photo-viewer-demo": {
+      component: PhotoViewerDemo,
+      path: "components/demos/photo-viewer-demo.tsx",
     },
   }
