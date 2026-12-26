@@ -15,15 +15,14 @@ import {
 
 // Dates are plain "YYYY-MM-DD" days, so they are read as UTC. The parts are put
 // together here: browsers differ in how they write a short Vietnamese date.
-function formatDay(value: unknown, format: "short" | "month" | "full") {
+function formatDay(value: unknown, format: "short" | "full") {
   const date = new Date(String(value))
   if (Number.isNaN(date.getTime())) return String(value)
   const [year, month, day] = date.toISOString().slice(0, 10).split("-")
-  if (format === "month") return `${month}/${year}`
   return format === "short" ? `${day}/${month}` : `${day}/${month}/${year}`
 }
 
-const compact = new Intl.NumberFormat("vi-VN", { notation: "compact", maximumFractionDigits: 1 })
+const compact = new Intl.NumberFormat("vi-VN", { notation: "compact", maximumSignificantDigits: 3 })
 
 type Metric = {
   /** Key of the values in `data`. Must work in a CSS name. */
@@ -110,7 +109,7 @@ function MetricChart<Row extends { date: string }>({
                 onValueChange?.(metric.key)
               }}
               // The bar under the pressed one does not rest on colour alone.
-              className="flex min-w-0 flex-col gap-1 bg-background px-4 py-3 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:bg-accent aria-pressed:shadow-[inset_0_-3px_0_var(--primary)] forced-colors:aria-pressed:underline sm:px-6"
+              className="relative flex min-w-0 flex-col gap-1 bg-background px-4 py-3 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:bg-accent aria-pressed:after:absolute aria-pressed:after:inset-x-0 aria-pressed:after:bottom-0 aria-pressed:after:h-0.75 aria-pressed:after:bg-primary forced-colors:aria-pressed:underline sm:px-6"
             >
               <span className="text-caption leading-normal text-muted-foreground">
                 {metric.label}
@@ -150,15 +149,19 @@ function MetricChart<Row extends { date: string }>({
                   axisLine={false}
                   tickMargin={8}
                   minTickGap={24}
-                  tickFormatter={(day) => formatDay(day, years ? "month" : "short")}
+                  tickFormatter={(day) => formatDay(day, years ? "full" : "short")}
                 />
                 <YAxis
                   width={56}
                   tickLine={false}
                   axisLine={false}
                   allowDecimals={known.some((n) => !Number.isInteger(n))}
-                  // All zeros still need an axis.
-                  domain={[(min: number) => Math.min(0, min), (max: number) => Math.max(max, 1)]}
+                  // "auto" gives round, even steps. All zeros still need an axis.
+                  domain={
+                    known.every((n) => n === 0)
+                      ? [0, 1]
+                      : [known.some((n) => n < 0) ? "auto" : 0, known.some((n) => n > 0) ? "auto" : 0]
+                  }
                   tickFormatter={(n: number) => compact.format(n)}
                 />
                 <ChartTooltip
@@ -173,14 +176,14 @@ function MetricChart<Row extends { date: string }>({
                 {type === "line" ? (
                   <Line
                     dataKey={active.key}
-                    stroke={`var(--color-${active.key})`}
+                    stroke={`var(--stroke-${active.key})`}
                     strokeWidth={2.5}
                     // A day between two gaps has no line, so it needs a dot.
                     dot={({ cx, cy, index }) =>
                       cx != null && cy != null && values[index] !== null &&
                       (rows.length <= 45 ||
                         (values[index - 1] == null && values[index + 1] == null)) ? (
-                        <circle key={index} cx={cx} cy={cy} r={3} style={{ fill: `var(--color-${active.key})` }} />
+                        <circle key={index} cx={cx} cy={cy} r={3} style={{ fill: `var(--stroke-${active.key})` }} />
                       ) : (
                         <g key={index} />
                       )
