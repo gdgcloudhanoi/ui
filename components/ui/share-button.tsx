@@ -14,7 +14,7 @@ import { FacebookIcon, LinkedInIcon, XIcon } from "@/components/ui/social"
 
 type ShareMethod = "native" | "copy" | "facebook" | "linkedin" | "x"
 
-const item = "w-full justify-start gap-2.5 px-2 font-normal"
+const item = "h-auto min-h-9 w-full justify-start gap-2.5 px-2 text-left font-normal wrap-anywhere whitespace-normal"
 
 const subscribe = (onChange: () => void) => {
   const query = matchMedia("(pointer: coarse)")
