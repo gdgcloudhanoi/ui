@@ -1181,6 +1181,100 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts wrapper with theme colours, patterns that tell series apart, a tooltip, a legend and a table of the values.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-chart",
+      "type": "registry:ui",
+      "title": "Metric Chart",
+      "description": "One daily metric at a time, chosen with buttons that show the totals.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/chart"],
+      "files": [
+        {
+          "path": "components/ui/metric-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-table",
+      "type": "registry:ui",
+      "title": "Stat Table",
+      "description": "A small report table with Vietnamese number formatting.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/table"],
+      "files": [
+        {
+          "path": "components/ui/stat-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "A QR code that is always dark on light, with a quiet zone and an optional logo.",
+      "dependencies": ["qrcode.react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "option-marker",
+      "type": "registry:ui",
+      "title": "Option Marker",
+      "description": "Checkboxes and radios drawn as [ ] [x] and ( ) (*) over native inputs.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/option-marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ticket-card",
+      "type": "registry:ui",
+      "title": "Ticket Card",
+      "description": "The confirmation of a registration: event, attendee, QR code and next steps.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/ticket-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "consent-banner",
+      "type": "registry:ui",
+      "title": "Consent Banner",
+      "description": "A bar at the bottom of the page to accept or decline cookies.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/button"],
+      "files": [
+        {
+          "path": "components/ui/consent-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

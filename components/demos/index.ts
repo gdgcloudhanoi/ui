@@ -67,6 +67,15 @@ import IconButtonDemo from "./icon-button-demo"
 import DateTimeInputDemo from "./date-time-input-demo"
 import TagPickerDemo from "./tag-picker-demo"
 import TagPickerIcon from "./tag-picker-icon"
+import ChartDemo from "./chart-demo"
+import ChartLine from "./chart-line"
+import MetricChartDemo from "./metric-chart-demo"
+import MetricChartEdges from "./metric-chart-edges"
+import StatTableDemo from "./stat-table-demo"
+import QrCodeDemo from "./qr-code-demo"
+import OptionMarkerDemo from "./option-marker-demo"
+import TicketCardDemo from "./ticket-card-demo"
+import ConsentBannerDemo from "./consent-banner-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -338,5 +347,41 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "tag-picker-icon": {
       component: TagPickerIcon,
       path: "components/demos/tag-picker-icon.tsx",
+    },
+    "chart-demo": {
+      component: ChartDemo,
+      path: "components/demos/chart-demo.tsx",
+    },
+    "chart-line": {
+      component: ChartLine,
+      path: "components/demos/chart-line.tsx",
+    },
+    "metric-chart-demo": {
+      component: MetricChartDemo,
+      path: "components/demos/metric-chart-demo.tsx",
+    },
+    "metric-chart-edges": {
+      component: MetricChartEdges,
+      path: "components/demos/metric-chart-edges.tsx",
+    },
+    "stat-table-demo": {
+      component: StatTableDemo,
+      path: "components/demos/stat-table-demo.tsx",
+    },
+    "qr-code-demo": {
+      component: QrCodeDemo,
+      path: "components/demos/qr-code-demo.tsx",
+    },
+    "option-marker-demo": {
+      component: OptionMarkerDemo,
+      path: "components/demos/option-marker-demo.tsx",
+    },
+    "ticket-card-demo": {
+      component: TicketCardDemo,
+      path: "components/demos/ticket-card-demo.tsx",
+    },
+    "consent-banner-demo": {
+      component: ConsentBannerDemo,
+      path: "components/demos/consent-banner-demo.tsx",
     },
   }

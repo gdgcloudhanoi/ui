@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   CircleAlertIcon,
@@ -44,8 +46,8 @@ const statuses = {
 
 /**
  * The outcome of something: a saved form, a scanned ticket, a failed upload.
- * Errors interrupt screen readers (`role="alert"`); the rest wait their turn
- * (`role="status"`).
+ * Errors interrupt screen readers; the rest wait their turn. The element stays
+ * the same when `status` changes, so that the change is announced.
  */
 function StatusAlert({
   status,
@@ -68,14 +70,16 @@ function StatusAlert({
   statusLabel?: string
 }) {
   const { icon: Icon, label, frame, mark } = statuses[status]
-  const role = status === "error" ? "alert" : "status"
+  const live = status === "error" ? "assertive" : "polite"
+  // The role is that of the first status: swapping it would make screen readers
+  // treat the element as a new region. `aria-live` carries the urgency instead.
+  const [role] = React.useState(status === "error" ? "alert" : "status")
 
   return (
     <Alert
-      // A new node for errors: screen readers announce an alert when it appears.
-      // The others share one, so that a status that changes is read.
-      key={role}
       role={announce ? role : undefined}
+      aria-live={announce ? live : undefined}
+      aria-atomic={announce || undefined}
       data-status={status}
       className={cn(frame, className)}
       {...props}

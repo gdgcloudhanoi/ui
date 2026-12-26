@@ -63,6 +63,9 @@ const fieldVariants = cva("group/field flex w-full min-w-0 gap-2", {
   },
 })
 
+// Base UI's error part throws outside a Field.
+const InField = React.createContext(false)
+
 /**
  * One control with its label, description and errors. A Base UI control inside it
  * (Input, Textarea, SelectTrigger, InputOTP) gets `aria-labelledby` and
@@ -75,12 +78,14 @@ function Field({
 }: Omit<FieldPrimitive.Root.Props, "className"> &
   VariantProps<typeof fieldVariants> & { className?: string }) {
   return (
-    <FieldPrimitive.Root
-      data-slot="field"
-      data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
-      {...props}
-    />
+    <InField.Provider value={true}>
+      <FieldPrimitive.Root
+        data-slot="field"
+        data-orientation={orientation}
+        className={cn(fieldVariants({ orientation }), className)}
+        {...props}
+      />
+    </InField.Provider>
   )
 }
 
@@ -132,8 +137,9 @@ function FieldDescription({
 type FieldErrorValue = string | { message?: string } | null | undefined
 
 /**
- * Error messages of the surrounding Field. Renders nothing without any, and a
- * list when there are several different ones.
+ * Error messages of the surrounding Field, or of a form control or group that
+ * is not in one. Renders nothing without any, and a list when there are several
+ * different ones.
  */
 function FieldError({
   className,
@@ -164,24 +170,45 @@ function FieldError({
       messages[0]
     ))
 
+  const inField = React.useContext(InField)
+
   if (!content) return null
+
+  const shared = {
+    role: "alert",
+    className: cn(
+      "flex gap-2 text-caption leading-snug text-destructive",
+      className
+    ),
+    children: (
+      <>
+        <span aria-hidden className="shrink-0 font-mono text-code leading-snug">
+          [!]
+        </span>
+        <div className="min-w-0">{content}</div>
+      </>
+    ),
+  }
+
+  if (!inField) {
+    const { render, style, ...rest } = props
+    return (
+      <div
+        data-slot="field-error"
+        style={typeof style === "function" ? undefined : style}
+        {...shared}
+        {...rest}
+      />
+    )
+  }
 
   return (
     <FieldPrimitive.Error
       match
-      role="alert"
       data-slot="field-error"
-      className={cn(
-        "flex gap-2 text-caption leading-snug text-destructive",
-        className
-      )}
+      {...shared}
       {...props}
-    >
-      <span aria-hidden className="shrink-0 font-mono text-code leading-snug">
-        [!]
-      </span>
-      <div className="min-w-0">{content}</div>
-    </FieldPrimitive.Error>
+    />
   )
 }
 
