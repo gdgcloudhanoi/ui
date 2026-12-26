@@ -111,7 +111,8 @@ function InputOTP({
               "group/input-otp flex max-w-full items-center gap-2 has-disabled:opacity-50",
               containerClassName
             )}
-            className={cn("disabled:cursor-not-allowed", className)}
+            // Its transparent text lies over the slots, and forced colours would show it.
+            className={cn("forced-color-adjust-none disabled:cursor-not-allowed", className)}
           >
             {children ?? (
               <InputOTPGroup>
