@@ -53,6 +53,11 @@ import SliderDemo from "./slider-demo"
 import SliderFieldDemo from "./slider-field-demo"
 import CheckboxRowDemo from "./checkbox-row-demo"
 import CheckboxForm from "./checkbox-form"
+import ProgressDemo from "./progress-demo"
+import EmptyDemo from "./empty-demo"
+import AlertDemo from "./alert-demo"
+import StatusAlertDemo from "./status-alert-demo"
+import StatusAlertLive from "./status-alert-live"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -268,5 +273,25 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "checkbox-form": {
       component: CheckboxForm,
       path: "components/demos/checkbox-form.tsx",
+    },
+    "progress-demo": {
+      component: ProgressDemo,
+      path: "components/demos/progress-demo.tsx",
+    },
+    "empty-demo": {
+      component: EmptyDemo,
+      path: "components/demos/empty-demo.tsx",
+    },
+    "alert-demo": {
+      component: AlertDemo,
+      path: "components/demos/alert-demo.tsx",
+    },
+    "status-alert-demo": {
+      component: StatusAlertDemo,
+      path: "components/demos/status-alert-demo.tsx",
+    },
+    "status-alert-live": {
+      component: StatusAlertLive,
+      path: "components/demos/status-alert-live.tsx",
     },
   }

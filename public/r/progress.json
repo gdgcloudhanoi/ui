@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "A bar for work in progress, of known or unknown length.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/progress.tsx",
+      "content": "\"use client\"\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A bar for work of a known length. `value={null}` shows work of unknown length. */\nfunction Progress({\n  className,\n  children,\n  indeterminateText = \"Đang xử lý\",\n  getAriaValueText,\n  ...props\n}: Omit<ProgressPrimitive.Root.Props, \"className\"> & {\n  className?: string\n  /** Read by screen readers while the value is `null`. */\n  indeterminateText?: string\n}) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      getAriaValueText={\n        getAriaValueText ??\n        ((formatted, value) =>\n          value === null ? indeterminateText : (formatted ?? \"\"))\n      }\n      className={cn(\"flex w-full min-w-0 flex-wrap gap-x-3 gap-y-2\", className)}\n      {...props}\n    >\n      {children}\n      <ProgressPrimitive.Track\n        data-slot=\"progress-track\"\n        className=\"h-1 w-full overflow-hidden rounded-full bg-secondary\"\n      >\n        <ProgressPrimitive.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"h-full bg-primary transition-[width] data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:animate-none! motion-reduce:transition-none\"\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  )\n}\n\nfunction ProgressLabel({\n  className,\n  ...props\n}: Omit<ProgressPrimitive.Label.Props, \"className\"> & { className?: string }) {\n  return (\n    <ProgressPrimitive.Label\n      data-slot=\"progress-label\"\n      className={cn(\"min-w-0 text-base font-medium wrap-break-word\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction ProgressValue({\n  className,\n  ...props\n}: Omit<ProgressPrimitive.Value.Props, \"className\"> & { className?: string }) {\n  return (\n    <ProgressPrimitive.Value\n      data-slot=\"progress-value\"\n      className={cn(\n        \"ml-auto text-caption leading-6 text-muted-foreground tabular-nums\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Progress, ProgressLabel, ProgressValue }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
