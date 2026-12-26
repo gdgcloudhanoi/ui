@@ -282,6 +282,7 @@ function Viewer<Photo extends ViewerPhoto>({
 }: PhotoViewerProps<Photo> & { place: Place<Photo> }) {
   const labels = { ...defaultLabels, ...labelOverrides }
   const key = photoKey(photo)
+  const hydrating = useHydrating()
 
   const root = React.useRef<HTMLDivElement>(null)
   const scrollLock = React.useRef<HTMLStyleElement>(null)
@@ -687,12 +688,16 @@ function Viewer<Photo extends ViewerPhoto>({
       ref={root}
       data-slot="photo-viewer"
       role="dialog"
-      aria-modal="true"
+      // Without JavaScript the page around it stays in use.
+      aria-modal={!hydrating || undefined}
       aria-label={name}
       tabIndex={-1}
       className={cn(
         // The stage is black in both themes, so its controls use the dark one.
         "dark fixed inset-0 z-50 flex animate-in flex-col bg-ink-deep pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-base text-on-dark duration-200 outline-none fade-in motion-reduce:animate-none",
+        // Without JavaScript nothing can close it, so it becomes a part of the page. Classes
+        // and not a <style>, which a Content-Security-Policy may block.
+        "noscript:relative noscript:z-auto noscript:h-[90svh] noscript:[&_button]:hidden! noscript:[html:has(&)]:overflow-auto! noscript:[html:has(&)]:bg-transparent!",
         className
       )}
     >
@@ -775,7 +780,7 @@ function Viewer<Photo extends ViewerPhoto>({
           ref={stage}
           data-slot="photo-viewer-stage"
           className={cn(
-            "relative min-h-0 flex-1 touch-none overflow-hidden select-none",
+            "relative min-h-0 flex-1 touch-none overflow-hidden select-none noscript:touch-auto noscript:cursor-auto",
             zoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
           )}
           onPointerDown={onPointerDown}
@@ -849,7 +854,7 @@ function Viewer<Photo extends ViewerPhoto>({
             data-slot="photo-viewer-strip"
             role="group"
             aria-label={labels.group(group.length)}
-            className="shrink-0 overflow-x-auto overscroll-x-contain pb-[env(safe-area-inset-bottom)] [scrollbar-width:none]"
+            className="shrink-0 overflow-x-auto overscroll-x-contain pb-[env(safe-area-inset-bottom)] [scrollbar-width:none] noscript:hidden"
           >
             {/* w-max + mx-auto: centred while it fits, scrolls once it doesn't. */}
             <div className="mx-auto flex w-max gap-1.5 p-2 sm:gap-2 sm:p-3 [@media(max-height:30rem)]:p-1.5">
@@ -980,7 +985,7 @@ function Slide<Photo extends ViewerPhoto>({
       data-slot="photo-viewer-slide"
       aria-hidden={!current || undefined}
       inert={!current}
-      className="absolute inset-0"
+      className={cn("absolute inset-0", !current && "noscript:hidden")}
       style={
         slot
           ? {
@@ -993,7 +998,7 @@ function Slide<Photo extends ViewerPhoto>({
       {current && status === "loading" && !photo.thumbnail && (
         <Spinner
           aria-label={labels.loading}
-          className="absolute inset-0 m-auto size-6 text-on-dark-mute motion-reduce:animate-none"
+          className="absolute inset-0 m-auto size-6 text-on-dark-mute motion-reduce:animate-none noscript:hidden"
         />
       )}
       <div
@@ -1040,7 +1045,7 @@ function Slide<Photo extends ViewerPhoto>({
                 "absolute inset-0 size-full object-contain transition-opacity duration-300 motion-reduce:transition-none",
                 (status === "failed" ||
                   (status === "loading" && photo.thumbnail)) &&
-                  "opacity-0"
+                  "opacity-0 noscript:opacity-100"
               ),
             },
             photo,
