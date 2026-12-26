@@ -75,13 +75,19 @@ import {
 
 ### Errors
 
-Submit the form to see several errors at once.
+Submit the form to see several errors on one field.
 
 <ComponentPreview name="field-errors" />
 
+### Several fields at once
+
+An error that appears on its own is an alert, so screen readers announce it even when the focus is elsewhere. Of several that appear or change together in one form, only the first is an alert, because each one would interrupt the one before. After a failed submit, move the focus to the first invalid control. Its error is read as its description, and so are the others when the user gets to them.
+
+To keep an error out of this, for example when a summary above the form is announced instead, pass `role={undefined}`.
+
 ### Outside a field
 
-`FieldError` also works on its own, as a plain element with the same look and `role="alert"`, so there is no separate error text component. Give it an `id` and point the control or group to it, as for the groups of [Option Marker](/docs/components/option-marker):
+`FieldError` also works on its own, as a plain element with the same look and announcement, so there is no separate error text component. Give it an `id` and point the control or group to it, as for the groups of [Option Marker](/docs/components/option-marker):
 
 ```tsx
 <fieldset aria-describedby="level-error">
