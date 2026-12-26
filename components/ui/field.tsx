@@ -191,7 +191,9 @@ function FieldError({
   }
 
   if (!inField) {
-    const { render, style, ...rest } = props
+    const { style, ...rest } = props
+    // For Base UI only: a plain element has no `render`.
+    delete rest.render
     return (
       <div
         data-slot="field-error"
