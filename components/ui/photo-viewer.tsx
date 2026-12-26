@@ -202,7 +202,7 @@ function isolate(root: HTMLElement) {
 }
 
 const isVisible = (element: Element | null | undefined) =>
-  !!element?.checkVisibility()
+  !!element?.checkVisibility({ visibilityProperty: true })
 
 /**
  * Focuses the first visible target, once the viewer has gone. Next.js keeps
@@ -285,6 +285,7 @@ function Viewer<Photo extends ViewerPhoto>({
   const hydrating = useHydrating()
 
   const root = React.useRef<HTMLDivElement>(null)
+  const opener = React.useRef<Element>(null)
   const scrollLock = React.useRef<HTMLStyleElement>(null)
   const stage = React.useRef<HTMLDivElement>(null)
   const strip = React.useRef<HTMLDivElement>(null)
@@ -375,7 +376,7 @@ function Viewer<Photo extends ViewerPhoto>({
 
   // ---- Focus, background and keyboard ----
 
-  const closing = React.useEffectEvent((opener: Element | null) => {
+  const closing = React.useEffectEvent(() => {
     const tiles = (photo: Photo) =>
       document.querySelectorAll<HTMLElement>(
         `[data-photo="${CSS.escape(photoKey(photo))}"]`
@@ -384,12 +385,16 @@ function Viewer<Photo extends ViewerPhoto>({
       returnFocus?.(photo),
       ...tiles(photo),
       ...tiles(photos[index]),
-      opener instanceof HTMLElement ? opener : null,
+      opener.current instanceof HTMLElement ? opener.current : null,
     ])
   })
   React.useLayoutEffect(() => {
     if (!root.current) return
-    const opener = document.activeElement
+    const active = document.activeElement
+    // Strict mode runs this twice, and the second time the viewer has the focus.
+    if (active !== root.current) {
+      opener.current = active === document.body ? null : active
+    }
     const release = isolate(root.current)
     const lock = scrollLock.current
     if (lock) lock.media = "all"
@@ -398,7 +403,7 @@ function Viewer<Photo extends ViewerPhoto>({
       release()
       // A stylesheet also applies while the page it is in is hidden.
       if (lock) lock.media = "not all"
-      closing(opener === document.body ? null : opener)
+      closing()
     }
   }, [])
 
