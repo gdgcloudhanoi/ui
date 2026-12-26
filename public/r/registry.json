@@ -880,6 +880,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "share-button",
+      "type": "registry:ui",
+      "title": "Share Button",
+      "description": "Shares a link through the phone's share sheet, or a menu to copy or post it.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/popover",
+        "@gdgcloudhanoi/social"
+      ],
+      "files": [
+        {
+          "path": "components/ui/share-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

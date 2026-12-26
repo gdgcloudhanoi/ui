@@ -1,0 +1,88 @@
+---
+title: Share Button
+description: Shares a link through the phone's share sheet, or a menu to copy or post it.
+---
+
+<ComponentPreview name="share-button-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/share-button
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button), [`popover`](/docs/components/popover), [`social`](/docs/components/social) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/share-button.tsx" title="components/ui/share-button.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ShareButton } from "@/components/ui/share-button"
+```
+
+```tsx
+<ShareButton
+  url={`/photos/${photo.id}`}
+  title="Ảnh sự kiện · GDG Cloud Hanoi"
+  onShare={(method) => track("photo_share", { method })}
+/>
+```
+
+On touch devices with the Web Share API the button opens the system sheet. Elsewhere, or when that fails, it opens a menu to copy the link or to post it to Facebook, LinkedIn or X. If the browser refuses to copy, the menu shows the link in a selected field.
+
+The component sends nothing by itself. A network only learns about the link when the user opens it.
+
+## API Reference
+
+Accepts the props of `Button`, in addition to:
+
+<TypeTable
+  type={{
+    url: { description: "Link to share, absolute or relative to the current page.", type: "string", required: true },
+    title: { description: "Title for the system sheet and the text of a post on X.", type: "string", required: true },
+    onShare: { description: "Called after a share or a copy, or when a network is opened.", type: "(method: \"native\" | \"copy\" | \"facebook\" | \"linkedin\" | \"x\") => void" },
+    onOpenChange: { description: "Called when the menu opens or closes.", type: "(open: boolean) => void" },
+    label: { description: "Accessible name and tooltip.", type: "string", default: "\"Chia sẻ\"" },
+    copyLabel: { description: "Copy entry.", type: "string", default: "\"Sao chép link\"" },
+    copiedLabel: { description: "Shown and announced for 2 seconds after copying.", type: "string", default: "\"Đã sao chép\"" },
+    copyFailedLabel: { description: "Shown above the link when copying is refused.", type: "string", default: "\"Trình duyệt không cho sao chép. Hãy chép link này:\"" },
+    moreLabel: { description: "Opens the system sheet on a computer that has one.", type: "string", default: "\"Khác…\"" },
+  }}
+/>
