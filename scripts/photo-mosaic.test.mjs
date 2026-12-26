@@ -3,7 +3,7 @@ import { test } from "node:test"
 
 import { photoMosaicLayout } from "../components/ui/photo-mosaic-layout.ts"
 
-const counts = Array.from({ length: 200 }, (_, i) => i + 1)
+const counts = Array.from({ length: 199 }, (_, i) => i + 2)
 
 /** Rows of photo numbers. Fails on an overlap or on a tile outside the grid. */
 function draw({ columns, rows, tiles }) {
@@ -20,7 +20,7 @@ function draw({ columns, rows, tiles }) {
 }
 
 for (const density of ["compact", "regular"]) {
-  test(`${density}: 1 to 200 photos fill a rectangle without holes`, () => {
+  test(`${density}: 2 to 200 photos fill a rectangle without holes`, () => {
     for (const count of counts) {
       const grid = photoMosaicLayout(count)[density]
       assert.equal(grid.tiles.length, count)
@@ -32,7 +32,7 @@ for (const density of ["compact", "regular"]) {
     for (const count of counts) {
       const [first, second, ...rest] = photoMosaicLayout(count)[density].tiles
       assert.deepEqual(first, { x: 0, y: 0, w: 3, h: 2 })
-      if (second) assert.deepEqual([second.w, second.h], [2, 2])
+      assert.deepEqual([second.w, second.h], [2, 2])
       for (const { w, h } of rest) assert.ok(w === h && (w === 1 || w === 2))
     }
   })
@@ -57,9 +57,16 @@ test("20 photos mix both sizes on 4 and 8 columns", () => {
 })
 
 test("phones keep 4 columns from 7 photos up", () => {
-  for (const count of counts.slice(6)) {
+  for (const count of counts.slice(5)) {
     assert.equal(photoMosaicLayout(count).compact.columns, 4, `${count} photos`)
   }
+})
+
+test("a single photo fills a phone, and stays as big as among others from tablets up", () => {
+  const { compact, regular } = photoMosaicLayout(1)
+  const tiles = [{ x: 0, y: 0, w: 3, h: 2 }]
+  assert.deepEqual(compact, { columns: 3, rows: 2, tiles })
+  assert.deepEqual(regular, { columns: photoMosaicLayout(20).regular.columns, rows: 2, tiles })
 })
 
 test("no photos give an empty grid", () => {
