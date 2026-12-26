@@ -865,6 +865,11 @@ function ArrowButton({
   )
 }
 
+/** The browser would draw an icon and a frame around the photo. */
+const hideBroken = (image: HTMLImageElement) => {
+  image.style.visibility = "hidden"
+}
+
 /** One photo of the swipe track. Keeps its own loading state. */
 function Slide<Photo extends ViewerPhoto>({
   photo,
@@ -939,9 +944,14 @@ function Slide<Photo extends ViewerPhoto>({
         {photo.thumbnail && (
           // eslint-disable-next-line @next/next/no-img-element -- next/image would use another address
           <img
+            // May have failed before hydration, when onError never fires.
+            ref={(image) => {
+              if (image?.complete && !image.naturalWidth) hideBroken(image)
+            }}
             src={photo.thumbnail}
             alt=""
             draggable={false}
+            onError={(event) => hideBroken(event.currentTarget)}
             className="absolute inset-0 size-full object-contain"
           />
         )}
