@@ -28,7 +28,7 @@ function CheckboxRow({
     <label
       data-slot="checkbox-row"
       className={cn(
-        "flex min-h-10 cursor-pointer items-start gap-3 rounded-md px-1 py-2 text-base hover:bg-muted has-data-disabled:cursor-not-allowed has-data-disabled:text-ash has-data-disabled:hover:bg-transparent",
+        "flex min-h-10 cursor-pointer items-start gap-3 rounded-md px-1 py-2 text-base hover:bg-muted has-data-disabled:cursor-not-allowed has-data-disabled:text-ash forced-colors:has-data-disabled:text-[GrayText] has-data-disabled:hover:bg-transparent",
         className
       )}
     >

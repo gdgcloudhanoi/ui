@@ -284,7 +284,7 @@ function TagPicker<T extends Tag = Tag>({
                 // Enter in it must not submit the form.
                 form={undefined}
                 placeholder={searchPlaceholder}
-                className="h-10 w-full shrink-0 rounded-lg border border-input bg-muted px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background"
+                className="h-10 w-full shrink-0 rounded-lg border border-input bg-muted px-3 text-base outline-none focus-visible:outline-hidden placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background"
               />
               <Combobox.Empty className="px-2 text-muted-foreground not-empty:py-2">
                 {emptyText}

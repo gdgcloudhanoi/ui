@@ -109,7 +109,7 @@ function MetricChart<Row extends { date: string }>({
                 onValueChange?.(metric.key)
               }}
               // The bar under the pressed one does not rest on colour alone.
-              className="relative flex min-w-0 flex-col gap-1 bg-background px-4 py-3 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:bg-accent aria-pressed:after:absolute aria-pressed:after:inset-x-0 aria-pressed:after:bottom-0 aria-pressed:after:h-0.75 aria-pressed:after:bg-primary forced-colors:aria-pressed:underline sm:px-6"
+              className="relative flex min-w-0 flex-col gap-1 bg-background px-4 py-3 text-left outline-none focus-visible:outline-hidden forced-colors:focus-visible:-outline-offset-2 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-pressed:bg-accent aria-pressed:after:absolute aria-pressed:after:inset-x-0 aria-pressed:after:bottom-0 aria-pressed:after:h-0.75 aria-pressed:after:bg-primary forced-colors:aria-pressed:underline sm:px-6"
             >
               <span className="text-caption leading-normal text-muted-foreground">
                 {metric.label}

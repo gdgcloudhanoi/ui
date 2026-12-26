@@ -111,7 +111,8 @@ function InputOTP({
               "group/input-otp flex max-w-full items-center gap-2 has-disabled:opacity-50",
               containerClassName
             )}
-            className={cn("disabled:cursor-not-allowed", className)}
+            // Its transparent text lies over the slots, and forced colours would show it.
+            className={cn("forced-color-adjust-none disabled:cursor-not-allowed", className)}
           >
             {children ?? (
               <InputOTPGroup>
@@ -150,7 +151,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex h-11 w-10 min-w-0 shrink items-center justify-center border-y border-r border-input bg-muted text-base font-medium first:rounded-l-lg first:border-l last:rounded-r-lg data-[active=true]:z-10 data-[active=true]:bg-background data-[active=true]:ring-2 data-[active=true]:ring-ring group-has-aria-invalid/input-otp:border-destructive",
+        "relative flex h-11 w-10 min-w-0 shrink items-center justify-center border-y border-r border-input bg-muted text-base font-medium first:rounded-l-lg first:border-l last:rounded-r-lg data-[active=true]:z-10 data-[active=true]:bg-background data-[active=true]:outline-hidden data-[active=true]:ring-2 data-[active=true]:ring-ring group-has-aria-invalid/input-otp:border-destructive forced-colors:group-has-aria-invalid/input-otp:border-y-3",
         className
       )}
       {...props}

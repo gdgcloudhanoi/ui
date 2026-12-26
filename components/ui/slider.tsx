@@ -73,7 +73,7 @@ function Slider<Value extends SliderValue = number>({
                   : undefined
               }
               // The pseudo element makes the 16px thumb a 40px target.
-              className="size-4 rounded-full border-2 border-primary bg-background select-none after:absolute after:-inset-3 has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background data-invalid:border-destructive"
+              className="size-4 rounded-full border-2 border-primary bg-background select-none after:absolute after:-inset-3 has-focus-visible:outline-hidden has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background data-invalid:border-destructive forced-colors:data-invalid:border-4"
             />
           ))}
         </SliderPrimitive.Track>

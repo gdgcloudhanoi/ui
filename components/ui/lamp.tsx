@@ -335,7 +335,7 @@ export function Lamp({
         }}
       />
       {/* Bulb */}
-      <span className="absolute top-8 left-5 h-[9px] w-4 rounded-b-2xl bg-current/20 transition-[background-color,box-shadow] duration-300 in-[.dark]:bg-[#ffd966] in-[.dark]:shadow-[0_0_6px_2px_rgba(255,236,170,.95),0_0_18px_8px_rgba(255,217,102,.7),0_8px_60px_26px_rgba(255,200,80,.35)]" />
+      <span className="absolute top-8 left-5 h-[9px] w-4 rounded-b-2xl bg-current/20 forced-colors:outline-1 forced-colors:outline-solid forced-colors:in-[.dark]:bg-[Highlight] transition-[background-color,box-shadow] duration-300 in-[.dark]:bg-[#ffd966] in-[.dark]:shadow-[0_0_6px_2px_rgba(255,236,170,.95),0_0_18px_8px_rgba(255,217,102,.7),0_8px_60px_26px_rgba(255,200,80,.35)]" />
       {/* Pull cord */}
       <svg
         className="pointer-events-none absolute top-0 left-0 overflow-visible"
@@ -362,7 +362,7 @@ export function Lamp({
       </svg>
       {/* Bead */}
       <span
-        className="absolute size-3 cursor-grab touch-none rounded-full bg-current outline-none focus-visible:ring-[3px] focus-visible:ring-current/30"
+        className="absolute size-3 cursor-grab touch-none rounded-full bg-current forced-colors:bg-[ButtonText] outline-none focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-current/30"
         style={{
           left: `${(view.x - 6).toFixed(2)}px`,
           top: `${(view.y - 6).toFixed(2)}px`,
