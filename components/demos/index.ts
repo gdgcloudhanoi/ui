@@ -48,6 +48,11 @@ import EventRowDemo from "./event-row-demo"
 import PhotoTileDemo from "./photo-tile-demo"
 import PhotoMosaicDemo from "./photo-mosaic-demo"
 import PopoverDemo from "./popover-demo"
+import CheckboxDemo from "./checkbox-demo"
+import SliderDemo from "./slider-demo"
+import SliderFieldDemo from "./slider-field-demo"
+import CheckboxRowDemo from "./checkbox-row-demo"
+import CheckboxForm from "./checkbox-form"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -243,5 +248,25 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "popover-demo": {
       component: PopoverDemo,
       path: "components/demos/popover-demo.tsx",
+    },
+    "checkbox-demo": {
+      component: CheckboxDemo,
+      path: "components/demos/checkbox-demo.tsx",
+    },
+    "slider-demo": {
+      component: SliderDemo,
+      path: "components/demos/slider-demo.tsx",
+    },
+    "slider-field-demo": {
+      component: SliderFieldDemo,
+      path: "components/demos/slider-field-demo.tsx",
+    },
+    "checkbox-row-demo": {
+      component: CheckboxRowDemo,
+      path: "components/demos/checkbox-row-demo.tsx",
+    },
+    "checkbox-form": {
+      component: CheckboxForm,
+      path: "components/demos/checkbox-form.tsx",
     },
   }
