@@ -385,7 +385,8 @@ function Viewer<Photo extends ViewerPhoto>({
     const dialog = root.current
     // Menus, dialogs and toasts above the viewer handle their own keys.
     if (!dialog || (target !== document.body && !dialog.contains(target))) return
-    if (dialog.querySelector("[data-popup-open]")) return
+    // An open tooltip also marks its button, but takes no keys.
+    if (dialog.querySelector("[data-popup-open][aria-expanded=true]")) return
     if (event.altKey || event.ctrlKey || event.metaKey) return
 
     if (event.key === "Tab") {
