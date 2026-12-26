@@ -72,6 +72,10 @@ import ChartLine from "./chart-line"
 import MetricChartDemo from "./metric-chart-demo"
 import MetricChartEdges from "./metric-chart-edges"
 import StatTableDemo from "./stat-table-demo"
+import QrCodeDemo from "./qr-code-demo"
+import OptionMarkerDemo from "./option-marker-demo"
+import TicketCardDemo from "./ticket-card-demo"
+import ConsentBannerDemo from "./consent-banner-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -363,5 +367,21 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "stat-table-demo": {
       component: StatTableDemo,
       path: "components/demos/stat-table-demo.tsx",
+    },
+    "qr-code-demo": {
+      component: QrCodeDemo,
+      path: "components/demos/qr-code-demo.tsx",
+    },
+    "option-marker-demo": {
+      component: OptionMarkerDemo,
+      path: "components/demos/option-marker-demo.tsx",
+    },
+    "ticket-card-demo": {
+      component: TicketCardDemo,
+      path: "components/demos/ticket-card-demo.tsx",
+    },
+    "consent-banner-demo": {
+      component: ConsentBannerDemo,
+      path: "components/demos/consent-banner-demo.tsx",
     },
   }
