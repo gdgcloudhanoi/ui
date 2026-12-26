@@ -58,6 +58,8 @@ import EmptyDemo from "./empty-demo"
 import AlertDemo from "./alert-demo"
 import StatusAlertDemo from "./status-alert-demo"
 import StatusAlertLive from "./status-alert-live"
+import ToggleDemo from "./toggle-demo"
+import ToggleGroupDemo from "./toggle-group-demo"
 
 /** Demos rendered by `<ComponentPreview name="..." />`, keyed by name. */
 export const demos: Record<string, { component: ComponentType; path: string }> =
@@ -293,5 +295,13 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "status-alert-live": {
       component: StatusAlertLive,
       path: "components/demos/status-alert-live.tsx",
+    },
+    "toggle-demo": {
+      component: ToggleDemo,
+      path: "components/demos/toggle-demo.tsx",
+    },
+    "toggle-group-demo": {
+      component: ToggleGroupDemo,
+      path: "components/demos/toggle-group-demo.tsx",
     },
   }
