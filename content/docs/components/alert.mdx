@@ -1,0 +1,80 @@
+---
+title: Alert
+description: A message set apart from the page, with an optional action.
+---
+
+<ComponentPreview name="alert-demo" />
+
+`Alert` is the layout only. For success, warning, error and information messages use [Status Alert](/docs/components/status-alert).
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/alert
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install class-variance-authority
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/alert.tsx" title="components/ui/alert.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+```
+
+```tsx
+<Alert>
+  <InfoIcon aria-hidden />
+  <AlertTitle>Ảnh đã ẩn không hiện công khai</AlertTitle>
+  <AlertDescription>Bạn vẫn xem được ở trang quản lý.</AlertDescription>
+</Alert>
+```
+
+## API Reference
+
+An icon is optional and goes first. `AlertAction` sits at the end of the row. `Alert` has no ARIA role: add `role="alert"` or `role="status"` when it appears in response to something.
+
+<TypeTable
+  type={{
+    variant: { description: "destructive has a red frame and icon.", type: "\"default\" | \"destructive\"", default: "\"default\"" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

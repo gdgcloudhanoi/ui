@@ -1,0 +1,75 @@
+---
+title: Checkbox Row
+description: A checkbox whose whole row is its label, with an optional count.
+---
+
+<ComponentPreview name="checkbox-row-demo" />
+
+For CMS screens only, like [`Checkbox`](/docs/components/checkbox).
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/checkbox-row
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`checkbox`](/docs/components/checkbox) as well.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/checkbox-row.tsx" title="components/ui/checkbox-row.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CheckboxRow } from "@/components/ui/checkbox-row"
+```
+
+```tsx
+<CheckboxRow name="camera" value="ILCE-7M4" label="Sony ILCE-7M4" count={1240} />
+```
+
+## Examples
+
+### In a form
+
+
+
+<ComponentPreview name="checkbox-form" />
+
+## API Reference
+
+Accepts the props of [`Checkbox`](/docs/components/checkbox). Clicking anywhere on the row toggles it. The label and the count make its accessible name, and the description is read after it.
+
+<TypeTable
+  type={{
+    label: { description: "Text of the row.", type: "ReactNode", required: true },
+    description: { description: "A second line in smaller text.", type: "ReactNode" },
+    count: { description: "Number at the end of the row.", type: "number" },
+  }}
+/>

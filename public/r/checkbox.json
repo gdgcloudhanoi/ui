@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A tick box for CMS forms, with indeterminate, invalid and disabled states.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils",
+    "@gdgcloudhanoi/use-form-reset"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\nimport { CheckIcon, MinusIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { useFormReset } from \"@/hooks/use-form-reset\"\n\n/** For CMS screens only. Public pages mark choices with plain text (DESIGN.md). */\nfunction Checkbox({\n  className,\n  checked: checkedProp,\n  defaultChecked = false,\n  onCheckedChange,\n  inputRef: inputRefProp,\n  ...props\n}: Omit<CheckboxPrimitive.Root.Props, \"className\"> & { className?: string }) {\n  const [state, setState] = React.useState(defaultChecked)\n  const checked = checkedProp ?? state\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  useFormReset(inputRef, () => setState(defaultChecked))\n\n  // A form reset must not move the hidden input away from what is shown.\n  React.useLayoutEffect(() => {\n    if (inputRef.current) inputRef.current.defaultChecked = checked\n  }, [checked])\n\n  const setRefs = React.useCallback(\n    (element: HTMLInputElement | null) => {\n      inputRef.current = element\n      if (typeof inputRefProp === \"function\") return inputRefProp(element)\n      if (inputRefProp) inputRefProp.current = element\n    },\n    [inputRefProp]\n  )\n\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      checked={checked}\n      onCheckedChange={(next, details) => {\n        onCheckedChange?.(next, details)\n        if (!details.isCanceled) setState(next)\n      }}\n      inputRef={setRefs}\n      className={cn(\n        // The pseudo element makes the 20px box a 40px target.\n        \"relative inline-flex size-5 shrink-0 items-center justify-center rounded-sm border border-muted-foreground bg-background text-primary-foreground transition-colors outline-none after:absolute after:-inset-2.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-checked:border-primary data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:border-ash data-disabled:bg-secondary data-disabled:data-checked:bg-ash data-indeterminate:border-primary data-indeterminate:bg-primary data-invalid:border-destructive aria-invalid:border-destructive motion-reduce:transition-none\",\n        className\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"group/indicator flex items-center justify-center [&_svg]:size-4\"\n      >\n        <CheckIcon\n          aria-hidden\n          className=\"group-data-indeterminate/indicator:hidden\"\n        />\n        <MinusIcon\n          aria-hidden\n          className=\"hidden group-data-indeterminate/indicator:block\"\n        />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n\nexport { Checkbox }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,70 @@
+---
+title: Icon Button
+description: An icon-only button with a required name, a tooltip and an optional count.
+---
+
+<ComponentPreview name="icon-button-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/icon-button
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`badge`](/docs/components/badge), [`button`](/docs/components/button), [`popover`](/docs/components/popover), [`tooltip`](/docs/components/tooltip) as well.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/icon-button.tsx" title="components/ui/icon-button.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { IconButton } from "@/components/ui/icon-button"
+```
+
+```tsx
+<IconButton label="Hoàn tác" onClick={undo}>
+  <RotateCcwIcon />
+</IconButton>
+```
+
+## API Reference
+
+Accepts the props of [`Button`](/docs/components/button). `label` is required: it is the accessible name (`aria-label`) and the text of the tooltip, so the name does not depend on the tooltip.
+
+<TypeTable
+  type={{
+    label: { description: "Name and tooltip.", type: "string", required: true },
+    count: { description: "Badge on the corner when above 0, also added to the name.", type: "number" },
+    popoverTrigger: { description: "Opens the surrounding Popover.", type: "boolean" },
+    side: { description: "Side of the tooltip.", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", default: "\"top\"" },
+    size: { description: "24px, 28px, 32px or 36px.", type: "\"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"", default: "\"icon-lg\"" },
+    variant: { description: "Button variant.", type: "string", default: "\"ghost\"" },
+  }}
+/>

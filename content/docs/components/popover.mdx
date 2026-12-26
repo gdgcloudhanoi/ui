@@ -1,0 +1,87 @@
+---
+title: Popover
+description: A small floating panel opened from a button.
+---
+
+<ComponentPreview name="popover-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/popover
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/popover.tsx" title="components/ui/popover.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>Chia sẻ</PopoverTrigger>
+  <PopoverContent align="end">
+    <PopoverTitle>Chia sẻ ảnh</PopoverTitle>
+  </PopoverContent>
+</Popover>
+```
+
+## API Reference
+
+Wraps the [Base UI Popover](https://base-ui.com/react/components/popover) and accepts its props. `Escape` and a click outside close the panel, and the focus returns to the trigger. Give the panel a `PopoverTitle`, or an `aria-label` on `PopoverContent`, so that it has a name.
+
+<TypeTable
+  type={{
+    side: { description: "Side of the trigger, on PopoverContent. It flips when there is no room.", type: '"top" | "bottom" | "left" | "right"', default: '"bottom"' },
+    align: { description: "Alignment with the trigger.", type: '"start" | "center" | "end"', default: '"center"' },
+    sideOffset: { description: "Distance from the trigger.", type: "number", default: "4" },
+    alignOffset: { description: "Shift along the trigger.", type: "number", default: "0" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).
