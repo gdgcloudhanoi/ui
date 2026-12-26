@@ -7,18 +7,22 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 
-/** A submit button that is busy while the surrounding form's action runs. */
+/** A submit button that is busy while the surrounding form's action runs, or while `pending`. */
 function SubmitButton({
   children = "Lưu",
   className,
   disabled,
+  pending: pendingProp = false,
   pendingLabel = "Đang xử lý",
   ...props
 }: React.ComponentProps<typeof Button> & {
-  /** Announced by the spinner while the form is pending. */
+  /** Marks the button busy for work that the form status does not cover. */
+  pending?: boolean
+  /** Announced by the spinner while the button is busy. */
   pendingLabel?: string
 }) {
-  const { pending } = useFormStatus()
+  const formStatus = useFormStatus()
+  const pending = formStatus.pending || pendingProp
 
   return (
     <Button
@@ -29,7 +33,7 @@ function SubmitButton({
       // Keeps the focus on the button while the action runs.
       focusableWhenDisabled={pending}
       className={cn(
-        "data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:text-ash",
+        "data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:text-ash!",
         className
       )}
       {...props}
