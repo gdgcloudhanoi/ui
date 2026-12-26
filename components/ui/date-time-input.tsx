@@ -26,6 +26,8 @@ function DateTimeInput({
   timeZone = DEFAULT_TIME_ZONE,
   clearable = true,
   clearLabel = "Xoá ngày giờ",
+  // The year box takes six digits without it, and swallows the hour typed next.
+  max = "9999-12-31T23:59:59",
   name,
   form,
   className,
@@ -107,6 +109,7 @@ function DateTimeInput({
         type="datetime-local"
         // Without it the browser rejects values with seconds.
         step={1}
+        max={max}
         value={text}
         onChange={(event) => read(event.currentTarget)}
         onBlur={(event) => {
