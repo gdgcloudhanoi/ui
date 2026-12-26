@@ -1049,6 +1049,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "An icon-only button with a required name, a tooltip and an optional count.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/badge",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/popover",
+        "@gdgcloudhanoi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
