@@ -1181,6 +1181,47 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts wrapper with theme colours, patterns that tell series apart, a tooltip, a legend and a table of the values.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-chart",
+      "type": "registry:ui",
+      "title": "Metric Chart",
+      "description": "One daily metric at a time, chosen with buttons that show the totals.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/chart"],
+      "files": [
+        {
+          "path": "components/ui/metric-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-table",
+      "type": "registry:ui",
+      "title": "Stat Table",
+      "description": "A small report table with Vietnamese number formatting.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/table"],
+      "files": [
+        {
+          "path": "components/ui/stat-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

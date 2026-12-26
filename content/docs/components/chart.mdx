@@ -1,0 +1,139 @@
+---
+title: Chart
+description: "Recharts with the theme colours, patterns, a tooltip, a legend and a table of the values."
+---
+
+<ComponentPreview name="chart-demo" />
+
+Series differ by more than colour: each gets a fill pattern and a line dash as well. Every chart needs a `ChartDataTable`, which is how the whole of it can be read without seeing it.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/chart
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install recharts
+```
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/chart.tsx" title="components/ui/chart.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Bar, BarChart, XAxis } from "recharts"
+import { ChartContainer, ChartDataTable, ChartLegend, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+```
+
+```tsx
+const config = { online: { label: "Trực tuyến" }, venue: { label: "Tại chỗ" } }
+
+<ChartLegend config={config} />
+<ChartContainer config={config}>
+  <BarChart accessibilityLayer data={data} title="Lượt đăng ký theo tháng">
+    <XAxis dataKey="month" />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="online" fill="var(--fill-online)" stroke="var(--stroke-online)" />
+    <Bar dataKey="venue" fill="var(--fill-venue)" stroke="var(--stroke-venue)" />
+  </BarChart>
+</ChartContainer>
+<ChartDataTable config={config} data={data} labelKey="month" labelHeader="Tháng" />
+```
+
+## Examples
+
+### Lines
+
+<ComponentPreview name="chart-line" />
+
+### Keyboard
+
+With `accessibilityLayer` (on by default), Tab focuses the chart and the left and right arrow keys move through the values, which the tooltip reads out. Give the chart a `title` so that it has a name.
+
+## API Reference
+
+`ChartContainer` is 256px high and as wide as its box; change the height with a class such as `h-80`. For each key of `config` it sets:
+
+- `--color-<key>`: the series colour, from the `--chart-*` tokens unless `color` is set.
+- `--stroke-<key>`: the same colour mixed with the text colour, an outline with enough contrast for the yellow and grey tokens.
+- `--fill-<key>`: the colour with its pattern. The first series is solid.
+- `--dash-<key>`: the line dash. The first series is solid. Set it with `style={{ strokeDasharray: "var(--dash-views)" }}`, and turn `isAnimationActive` off if the dash does not show while the line draws.
+
+Keys are used in CSS names, so keep them to letters, digits, `-` and `_`.
+
+<TypeTable
+  type={{
+    config: { description: 'One entry per series, keyed by its dataKey.', type: 'Record<string, { label?, color? }>', required: true },
+    initialDimension: { description: 'Size of the server render, before the box is measured.', type: '{ width: number; height: number }', default: "320 x 256" },
+  }}
+/>
+
+### ChartTooltipContent
+
+<TypeTable
+  type={{
+    labelFormatter: { description: 'Writes the heading, such as a date.', type: '(label: unknown) => ReactNode' },
+    valueFormatter: { description: 'Writes a value. The default is Vietnamese number formatting.', type: '(value: number) => string' },
+    emptyText: { description: 'Shown for a missing value. Set filterNull={false} on ChartTooltip to keep such series.', type: 'string', default: '"Không có dữ liệu"' },
+    indicator: { description: 'The mark beside each name.', type: '"fill" | "line"', default: '"fill"' },
+  }}
+/>
+
+### ChartLegend
+
+Takes `config` and `indicator`, and the props of a `<div>`.
+
+### ChartDataTable
+
+<TypeTable
+  type={{
+    config: { description: "The same as the chart's.", type: 'ChartConfig', required: true },
+    data: { description: "The same as the chart's.", type: 'object[]', required: true },
+    labelKey: { description: 'Key of data that names a row.', type: 'string', required: true },
+    labelHeader: { description: 'Heading of that column.', type: 'ReactNode', required: true },
+    labelFormatter: { description: 'Writes the name of a row.', type: '(label: unknown) => ReactNode' },
+    valueFormatter: { description: 'Writes a value.', type: '(value: number) => string' },
+    summary: { description: 'Text that opens the table.', type: 'ReactNode', default: '"Xem dạng bảng"' },
+    emptyText: { description: 'Shown for a missing value.', type: 'string', default: '"Không có dữ liệu"' },
+  }}
+/>
+
+## Credits
+
+The idea of a `config` with CSS variables comes from the [shadcn/ui Chart](https://ui.shadcn.com/docs/components/chart), licensed under the [MIT License](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md). Built on [Recharts](https://recharts.org).
