@@ -20,10 +20,12 @@ import {
   isDoubleTap,
   LOAD_AHEAD,
   middle,
+  pageLoader,
   photoKey,
   placeOf,
   REST,
   STEP_ZOOM,
+  SWIPE,
   swipeDirection,
   swipeOffset,
   toStage,
@@ -251,11 +253,14 @@ function Viewer<Photo extends ViewerPhoto>({
   // A quick flick ends before React has rendered its last move.
   const dragRef = React.useRef<Drag<Photo> | null>(null)
   const [saving, setSaving] = React.useState(false)
-  const loadingMore = React.useRef(false)
-  // Asked for again while a page was loading.
-  const loadAgain = React.useRef(false)
   const [waiting, setWaiting] = React.useState(false)
   const [retries, setRetries] = React.useState(0)
+  const [loadPage] = React.useState(() =>
+    pageLoader({
+      onLoading: setWaiting,
+      onAgain: () => setRetries((count) => count + 1),
+    })
+  )
 
   // Coming back to a photo starts afresh, not with its old zoom or swipe.
   const [shownKey, setShownKey] = React.useState(key)
@@ -300,36 +305,18 @@ function Viewer<Photo extends ViewerPhoto>({
 
   const moreToLoad = hasMore && !!onLoadMore
 
-  const loadMore = React.useEffectEvent(async () => {
-    if (!moreToLoad) return
-    if (loadingMore.current) {
-      loadAgain.current = true
-      return
-    }
-    const result = onLoadMore?.()
-    if (!(result instanceof Promise)) return
-    loadingMore.current = true
-    loadAgain.current = false
-    setWaiting(true)
-    try {
-      await result
-      if (loadAgain.current) setRetries((count) => count + 1)
-    } catch {
-      // The app reports it. Moving on, or the next button, tries again.
-    } finally {
-      loadingMore.current = false
-      setWaiting(false)
-    }
+  const loadMore = React.useEffectEvent(() => {
+    if (moreToLoad) void loadPage(onLoadMore)
   })
   React.useEffect(() => {
     if (index < photos.length - LOAD_AHEAD) return
-    const timer = setTimeout(() => void loadMore())
+    const timer = setTimeout(() => loadMore())
     return () => clearTimeout(timer)
   }, [index, photos.length, hasMore, retries])
 
   function goNext() {
     if (next) onNavigate(next)
-    else if (moreToLoad) setRetries(retries + 1)
+    else if (moreToLoad) setRetries((count) => count + 1)
   }
 
   // ---- Focus, background and keyboard ----
@@ -449,10 +436,13 @@ function Viewer<Photo extends ViewerPhoto>({
 
   // ---- Touch and mouse: a finger swipes, or pans once zoomed; two fingers pinch ----
 
+  /** The photo a swipe was released to, unless it left the list since. */
+  const landing = (to: Photo) => placeOf(photos, photoKey(to))?.photo
   const finishSettle = React.useEffectEvent(() => {
     if (!drag || drag.key !== key || drag.to === undefined) return
     // The offset stays until `photoId` changes, so the old photo never jumps back.
-    if (drag.to) onNavigate(drag.to)
+    const to = drag.to && landing(drag.to)
+    if (to) onNavigate(to)
     else setDrag(null)
   })
   const stopSettle = React.useEffectEvent(() => setDrag(null))
@@ -484,7 +474,8 @@ function Viewer<Photo extends ViewerPhoto>({
     if (event.pointerType === "mouse" && event.button !== 0) return
     // The next swipe may start while the last one still glides.
     if (settling) {
-      if (drag?.to) onNavigate(drag.to)
+      const to = drag?.to && landing(drag.to)
+      if (to) onNavigate(to)
       setDrag(null)
     }
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -566,6 +557,8 @@ function Viewer<Photo extends ViewerPhoto>({
         setDrag({ key, to, offset: -direction * (box().width + GAP) })
       }
       if (to) return
+      // At the last loaded photo the drag resists, to a third of the way.
+      if (released && !next && offset * 3 <= -SWIPE) goNext()
     }
 
     const pressed = press.current
@@ -622,7 +615,11 @@ function Viewer<Photo extends ViewerPhoto>({
   }
 
   const name = photo.alt || labels.photo
-  const count = hasMore ? (total ?? null) : photos.length
+  const count = hasMore
+    ? total === undefined
+      ? null
+      : Math.max(total, photos.length)
+    : photos.length
   const position =
     photos.length > 1 || hasMore ? labels.position(index + 1, count) : null
   const inGroup =
