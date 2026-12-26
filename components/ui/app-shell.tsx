@@ -36,6 +36,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { Spinner } from "@/components/ui/spinner"
 
 type AppShellLink = { title: string; href: string }
 
@@ -83,6 +84,8 @@ type AppShellProps = Omit<
   userActions?: AppShellUserAction[]
   onSignOut: () => void | Promise<void>
   signOutLabel?: string
+  /** Shown in the header until the promise from `onSignOut` settles. */
+  signingOutLabel?: string
   /** Accessible name of the menu. */
   navLabel?: string
   logo?: React.ReactNode
@@ -101,6 +104,7 @@ function AppShell({
   userActions,
   onSignOut,
   signOutLabel = "Đăng xuất",
+  signingOutLabel = "Đang đăng xuất",
   navLabel = "Menu chính",
   logo = "GDG Cloud Hanoi",
   homeHref = "/",
@@ -111,6 +115,7 @@ function AppShell({
 }: AppShellProps) {
   const current = currentLink(menu, pathname)
   const heading = title ?? current?.title
+  const [signingOut, startSignOut] = React.useTransition()
 
   return (
     <SidebarProvider data-slot="app-shell" {...props}>
@@ -122,7 +127,12 @@ function AppShell({
         homeHref={homeHref}
         user={user}
         userActions={userActions}
-        onSignOut={onSignOut}
+        signingOut={signingOut}
+        onSignOut={() =>
+          startSignOut(async () => {
+            await onSignOut()
+          })
+        }
         signOutLabel={signOutLabel}
         navLabel={navLabel}
       />
@@ -133,6 +143,15 @@ function AppShell({
           <div className="min-w-0 flex-1">
             {heading && <h1 className="truncate font-bold">{heading}</h1>}
           </div>
+          {/* Always rendered: a live region has to exist before its text changes. */}
+          <p role="status" className="shrink-0 text-caption text-muted-foreground">
+            {signingOut && (
+              <span className="flex items-center gap-2">
+                <Spinner role="presentation" aria-label={undefined} aria-hidden />
+                {signingOutLabel}
+              </span>
+            )}
+          </p>
           {actions}
         </header>
         <div data-slot="app-shell-content" className="min-w-0 flex-1 p-4 lg:p-6">
@@ -151,6 +170,7 @@ function AppShellSidebar({
   homeHref,
   user,
   userActions = [],
+  signingOut,
   onSignOut,
   signOutLabel,
   navLabel,
@@ -162,12 +182,12 @@ function AppShellSidebar({
   homeHref: string
   user: AppShellUser
   userActions?: AppShellUserAction[]
-  onSignOut: () => void | Promise<void>
+  signingOut: boolean
+  onSignOut: () => void
   signOutLabel: string
   navLabel: string
 }) {
   const { isMobile, setOpenMobile } = useSidebar()
-  const [pending, startTransition] = React.useTransition()
   const close = () => setOpenMobile(false)
 
   const link = (href: string) =>
@@ -268,12 +288,12 @@ function AppShellSidebar({
                 )}
                 <DropdownMenuGroup>
                   <DropdownMenuItem
-                    disabled={pending}
-                    onClick={() =>
-                      startTransition(async () => {
-                        await onSignOut()
-                      })
-                    }
+                    disabled={signingOut}
+                    onClick={() => {
+                      // The progress, and any error of the app, show on the page behind the sheet.
+                      close()
+                      onSignOut()
+                    }}
                   >
                     <LogOutIcon />
                     {signOutLabel}

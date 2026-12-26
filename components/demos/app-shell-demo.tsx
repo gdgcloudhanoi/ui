@@ -42,7 +42,7 @@ export default function AppShellDemo() {
         userActions={[
           { label: "Tài khoản", href: "/settings", icon: <UserCircleIcon /> },
         ]}
-        onSignOut={() => {}}
+        onSignOut={() => new Promise((resolve) => setTimeout(resolve, 2000))}
       >
         <p>Trang đang xem: {pathname}</p>
       </AppShell>
