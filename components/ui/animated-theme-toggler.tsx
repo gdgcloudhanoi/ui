@@ -255,7 +255,8 @@ export const AnimatedThemeToggler = ({
       }
     }
 
-    if (typeof document.startViewTransition !== "function") {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced || typeof document.startViewTransition !== "function") {
       applyTheme()
       return
     }
