@@ -80,4 +80,15 @@ function fromDateTimeInput(
   return matches.length > 0 ? Math.min(...matches) : wall - offsets[0]
 }
 
-export { DEFAULT_TIME_ZONE, fromDateTimeInput, toDateTimeInput }
+/** Browsers drop seconds that are zero: "...T09:30" is "...T09:30:00". */
+function sameDateTimeText(a: string, b: string) {
+  const full = (text: string) => (text.length === 16 ? `${text}:00` : text)
+  return full(a) === full(b)
+}
+
+export {
+  DEFAULT_TIME_ZONE,
+  fromDateTimeInput,
+  sameDateTimeText,
+  toDateTimeInput,
+}

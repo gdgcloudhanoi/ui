@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import {
   DEFAULT_TIME_ZONE,
   fromDateTimeInput,
+  sameDateTimeText,
   toDateTimeInput,
 } from "@/components/ui/date-time-input-value"
 import { IconButton } from "@/components/ui/icon-button"
@@ -85,7 +86,12 @@ function DateTimeInput({
       return
     }
     // A clear after half a date fires no change event, hence blur and keyup.
-    if (input.value === text && (text !== "" || value === null || invalid)) {
+    // Without an edit the value stays exactly as it is: reading the text back
+    // would lose milliseconds and the second of two equal hours.
+    if (
+      sameDateTimeText(input.value, text) &&
+      (text !== "" || value === null || invalid)
+    ) {
       return
     }
     const next = fromDateTimeInput(input.value, timeZone)

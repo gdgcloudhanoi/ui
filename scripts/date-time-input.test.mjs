@@ -3,6 +3,7 @@ import { test } from "node:test"
 
 import {
   fromDateTimeInput,
+  sameDateTimeText,
   toDateTimeInput,
 } from "../components/ui/date-time-input-value.ts"
 
@@ -42,6 +43,17 @@ test("seconds and milliseconds survive a round trip", () => {
 
 test("a text without seconds means second zero", () => {
   assert.equal(fromDateTimeInput("2026-03-05T08:02"), at("2026-03-05T01:02:00Z"))
+})
+
+test("seconds of zero may be missing from the text of the browser", () => {
+  // A blur without an edit compares what was written with what the browser kept.
+  const written = toDateTimeInput(at("2026-12-05T02:30:00.450Z"))
+  assert.equal(written, "2026-12-05T09:30:00")
+  assert.ok(sameDateTimeText("2026-12-05T09:30", written))
+  assert.ok(sameDateTimeText(written, written))
+  assert.ok(!sameDateTimeText("2026-12-05T09:30", "2026-12-05T09:30:15"))
+  assert.ok(!sameDateTimeText("", written))
+  assert.ok(sameDateTimeText("", ""))
 })
 
 test("empty stays empty", () => {
