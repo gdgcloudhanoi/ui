@@ -53,14 +53,17 @@ function ConsentBanner({
     observer.observe(banner)
 
     // Browsers count an element behind a fixed bar as visible, so focusing it
-    // does not scroll: move it out from under the banner.
+    // does not scroll: move it out from under the banner. Not on a click, which
+    // would move the page under the pointer and miss what was clicked.
     function reveal(event: FocusEvent) {
       const target = event.target as Element
-      if (!banner || banner.contains(target)) return
+      if (!banner || banner.contains(target) || !target.matches(":focus-visible")) return
       requestAnimationFrame(() => {
         const box = target.getBoundingClientRect()
-        const hidden = box.bottom - banner.getBoundingClientRect().top
-        if (hidden > 0) window.scrollBy(0, Math.min(hidden + 8, box.top))
+        const room = banner.getBoundingClientRect().top
+        // Something taller than the room, such as <main>, stays if it is in view.
+        if (box.bottom <= room || (box.height > room && box.top < room)) return
+        window.scrollBy(0, Math.min(box.bottom - room + 8, box.top))
       })
     }
     document.addEventListener("focusin", reveal)
