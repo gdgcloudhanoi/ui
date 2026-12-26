@@ -421,6 +421,8 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 
 **Error line** — `caption-md` danger text with a mono marker prefix.
 
+**`toast`** — result of an action far from where the user is looking: popover fill, 1px hairline (danger for an error), 4px radius, no shadow, bottom right from `sm` and full width below. A success or error icon, a `body-strong` line, an optional `caption-md` mute line and a close button. Errors stay until dismissed.
+
 **`ticket-card`** — confirmation after registration: `surface-card` fill, 7.2px radius, attendee details as a definition list (mute terms, `body-strong` values, email in mono), a 2px dashed hairline tear line with circular canvas notches on both ends, numbered steps as `[1]`, `[2]`…
 
 ### Photos
@@ -479,4 +481,4 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 - Hover states are documented only where the site has them (CTA, notice bar, footer cells, action card, photo tiles).
 - The home page, blog and other event pages were not part of this pass.
 - Dark theme is defined in CSS but not documented per component.
-- Form success/error toasts and the camera sheet are only partly covered.
+- The camera sheet is only partly covered.

@@ -1,0 +1,115 @@
+---
+title: Toast
+description: A short notice above the page and its dialogs, for the result of an action.
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/toast
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/toast.tsx" title="components/ui/toast.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+Render `Toaster` once, in the root layout, before the page content:
+
+```tsx
+import { Toaster } from "@/components/ui/toast"
+
+<body>
+  <Toaster />
+  {children}
+</body>
+```
+
+Then call `toast` from any client component:
+
+```tsx
+import { toast } from "@/components/ui/toast"
+
+const result = await deleteUser(id)
+if (result.ok) toast.success(`Đã xoá ${email}.`)
+else toast.error("Không xoá được", { description: result.message })
+```
+
+A toast is for a result that shows far from where the user is looking. Keep the error of a form field next to the field, and don't put the only copy of important information in a toast.
+
+## Behaviour
+
+- Toasts are announced politely and never take the focus. **F6** moves the focus to them and back, **Escape** or the close button dismisses one, and so does a swipe to the right.
+- They close after 5 seconds. The time stops while the pointer or the keyboard focus is on them, and while the window is in the background.
+- Errors stay until they are dismissed.
+- They show above open dialogs, and dismissing one leaves the dialog open.
+- Three are shown at once. An older one comes back when a newer one closes.
+
+## API Reference
+
+### toast
+
+`toast(title, options)`, `toast.success(title, options)` and `toast.error(title, options)` return the id of the toast. `toast.close(id)` closes it, and `toast.close()` closes all of them.
+
+<TypeTable
+  type={{
+    description: { description: "Second line.", type: "ReactNode" },
+    timeout: { description: "Milliseconds until it closes by itself. `0` keeps it open.", type: "number", default: "5000, or 0 for errors" },
+    id: { description: "Reusing the id of an open toast replaces its content.", type: "string" },
+    onClose: { description: "Called when it closes, for any reason.", type: "() => void" },
+  }}
+/>
+
+### Toaster
+
+Accepts the props of the Base UI `Toast.Viewport`, in addition to:
+
+<TypeTable
+  type={{
+    timeout: { description: "Default time for toasts that are not errors.", type: "number", default: "5000" },
+    limit: { description: "Toasts shown at once.", type: "number", default: "3" },
+    label: { description: "Accessible name of the region.", type: "string", default: "\"Thông báo\"" },
+    closeLabel: { description: "Accessible name of the close button.", type: "string", default: "\"Đóng thông báo\"" },
+    successLabel: { description: "Accessible name of the success icon.", type: "string", default: "\"Thành công\"" },
+    errorLabel: { description: "Accessible name of the error icon.", type: "string", default: "\"Lỗi\"" },
+  }}
+/>

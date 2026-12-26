@@ -113,11 +113,11 @@
           "font-sans": "var(--font-sans)",
           "font-heading": "var(--font-sans)",
           "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
-          "text-display": "38px",
+          "text-display": "2.375rem",
           "text-display--line-height": "1.5",
-          "text-caption": "14px",
+          "text-caption": "0.875rem",
           "text-caption--line-height": "2",
-          "text-code": "15px",
+          "text-code": "0.9375rem",
           "text-code--line-height": "1.5",
           "radius-sm": "calc(var(--radius) * 0.6)",
           "radius-md": "var(--radius)",
@@ -836,7 +836,8 @@
         "@gdgcloudhanoi/dropdown-menu",
         "@gdgcloudhanoi/identity",
         "@gdgcloudhanoi/separator",
-        "@gdgcloudhanoi/sidebar"
+        "@gdgcloudhanoi/sidebar",
+        "@gdgcloudhanoi/spinner"
       ],
       "files": [
         {
@@ -858,6 +859,24 @@
       "files": [
         {
           "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short notice above the page and its dialogs, for the result of an action.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]
