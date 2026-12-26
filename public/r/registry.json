@@ -1069,6 +1069,30 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "date-time-input",
+      "type": "registry:ui",
+      "title": "Date Time Input",
+      "description": "A date and time field in a chosen time zone, Vietnam by default.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/input",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-time-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/date-time-input-value.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
