@@ -79,6 +79,17 @@ Submit the form to see several errors at once.
 
 <ComponentPreview name="field-errors" />
 
+### Outside a field
+
+`FieldError` also works on its own, as a plain element with the same look and `role="alert"`, so there is no separate error text component. Give it an `id` and point the control or group to it, as for the groups of [Option Marker](/docs/components/option-marker):
+
+```tsx
+<fieldset aria-describedby="level-error">
+  …
+  <FieldError id="level-error">Chọn một mức độ.</FieldError>
+</fieldset>
+```
+
 ## API Reference
 
 `Field` wraps the [Base UI Field](https://base-ui.com/react/components/field). `Input`, `Textarea`, `SelectTrigger` and `InputOTP` placed inside it get their name, description and errors through `aria-labelledby` and `aria-describedby`. Set `invalid` to put `aria-invalid` on the control.
