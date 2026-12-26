@@ -36,7 +36,7 @@ export default function ChartLine() {
             <Line
               key={key}
               dataKey={key}
-              stroke={`var(--color-${key})`}
+              stroke={`var(--stroke-${key})`}
               strokeWidth={2.5}
               // A style, not a prop: the attribute does not take a CSS variable.
               style={{ strokeDasharray: `var(--dash-${key})` }}

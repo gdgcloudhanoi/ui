@@ -77,7 +77,7 @@ function useSeries(config: ChartConfig) {
 
 /**
  * Sizes a Recharts chart and gives each series of `config` four CSS variables:
- * `--color-<key>`, `--stroke-<key>` (an outline with enough contrast),
+ * `--color-<key>`, `--stroke-<key>` (for lines and outlines, with enough contrast),
  * `--fill-<key>` (colour and pattern) and `--dash-<key>` (line dash).
  */
 function ChartContainer({
@@ -197,7 +197,7 @@ function ChartSwatch({
           y1="50%"
           y2="50%"
           strokeWidth="2.5"
-          style={{ stroke: `var(--color-${name})`, strokeDasharray: `var(--dash-${name})` }}
+          style={{ stroke: `var(--stroke-${name})`, strokeDasharray: `var(--dash-${name})` }}
         />
       ) : (
         <rect

@@ -91,11 +91,11 @@ With `accessibilityLayer` (on by default), Tab focuses the chart and the left an
 `ChartContainer` is 256px high and as wide as its box; change the height with a class such as `h-80`. For each key of `config` it sets:
 
 - `--color-<key>`: the series colour, from the `--chart-*` tokens unless `color` is set.
-- `--stroke-<key>`: the same colour mixed with the text colour, an outline with enough contrast for the yellow and grey tokens.
+- `--stroke-<key>`: the same colour mixed with the text colour, for lines and outlines, because the yellow and grey tokens are too faint on white by themselves.
 - `--fill-<key>`: the colour with its pattern. The first series is solid.
 - `--dash-<key>`: the line dash. The first series is solid. Set it with `style={{ strokeDasharray: "var(--dash-views)" }}`, and turn `isAnimationActive` off if the dash does not show while the line draws.
 
-Keys are used in CSS names, so keep them to letters, digits, `-` and `_`.
+Keys are used in CSS names, so keep them to letters, digits, `-` and `_`. There are five colours and patterns: a sixth series looks like the first.
 
 <TypeTable
   type={{
