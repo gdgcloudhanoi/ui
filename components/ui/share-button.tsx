@@ -74,9 +74,10 @@ function ShareButton({
     try {
       await navigator.share({ title, url: new URL(url, location.href).href })
     } catch (error) {
-      // The user closed the sheet. Anything else, such as an in-app browser that
-      // blocks it, falls back to the menu.
-      if (!(error instanceof Error && error.name === "AbortError")) change(true)
+      // The user closed the sheet, or tapped twice and it is already open. Anything
+      // else, such as an in-app browser that blocks it, falls back to the menu.
+      const name = error instanceof Error ? error.name : ""
+      if (name !== "AbortError" && name !== "InvalidStateError") change(true)
       return
     }
     onShare?.("native")
