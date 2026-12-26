@@ -48,6 +48,9 @@ import EventRowDemo from "./event-row-demo"
 import PhotoTileDemo from "./photo-tile-demo"
 import PhotoMosaicDemo from "./photo-mosaic-demo"
 import PopoverDemo from "./popover-demo"
+import ToastDemo from "./toast-demo"
+import ShareButtonDemo from "./share-button-demo"
+import PhotoViewerDemo from "./photo-viewer-demo"
 import CheckboxDemo from "./checkbox-demo"
 import SliderDemo from "./slider-demo"
 import SliderFieldDemo from "./slider-field-demo"
@@ -259,6 +262,18 @@ export const demos: Record<string, { component: ComponentType; path: string }> =
     "popover-demo": {
       component: PopoverDemo,
       path: "components/demos/popover-demo.tsx",
+    },
+    "toast-demo": {
+      component: ToastDemo,
+      path: "components/demos/toast-demo.tsx",
+    },
+    "share-button-demo": {
+      component: ShareButtonDemo,
+      path: "components/demos/share-button-demo.tsx",
+    },
+    "photo-viewer-demo": {
+      component: PhotoViewerDemo,
+      path: "components/demos/photo-viewer-demo.tsx",
     },
     "checkbox-demo": {
       component: CheckboxDemo,

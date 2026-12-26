@@ -77,12 +77,27 @@ Each action asks for confirmation in a dialog. While `run` is pending the dialog
 
 `run` fails by throwing or by returning `{ error: string }`. Use the latter for server actions: Next.js hides messages thrown on the server, so those show `errorMessage` instead. Without any `actions` the menu button is not rendered.
 
+To open a dialog from outside the menu, such as from another button or after the user signed in again, control it with `openAction` and `onOpenActionChange`. A disabled or unknown action does not open:
+
+```tsx
+const [openAction, setOpenAction] = useState<string | null>(null)
+
+<RowActions
+  actions={[{ id: "delete", label: "Xoá", confirm: "Xoá thẻ này?", run }]}
+  openAction={openAction}
+  onOpenActionChange={setOpenAction}
+/>
+<Button onClick={() => setOpenAction("delete")}>Xoá thẻ</Button>
+```
+
 <TypeTable
   type={{
-    actions: { description: "Menu entries.", type: "{ label; confirm; run; destructive?; disabled? }[]", required: true },
+    actions: { description: "Menu entries.", type: "{ id?; label; confirm; run; destructive?; disabled? }[]", required: true },
     label: { description: "Accessible name of the menu button.", type: "string", default: '"Thao tác"' },
     cancelLabel: { description: "Text of the safe button.", type: "string", default: '"Huỷ"' },
     errorMessage: { description: "Shown when the error has no message or was thrown on the server.", type: "string", default: '"Thao tác thất bại."' },
+    openAction: { description: "The action whose dialog is open, by `id` (or `label`), or `null`. Leave it out to let the component keep this state.", type: "string | null" },
+    onOpenActionChange: { description: "Called when a dialog should open, and with `null` when it should close.", type: "(id: string | null) => void" },
     pendingLabel: { description: "Accessible name of the spinner.", type: "string", default: '"Đang xử lý"' },
   }}
 />

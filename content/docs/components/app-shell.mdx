@@ -22,7 +22,7 @@ npx shadcn@latest add @gdgcloudhanoi/app-shell
 
 Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
 
-Add [`collapsible`](/docs/components/collapsible), [`dropdown-menu`](/docs/components/dropdown-menu), [`identity`](/docs/components/identity), [`separator`](/docs/components/separator), [`sidebar`](/docs/components/sidebar) as well.
+Add [`collapsible`](/docs/components/collapsible), [`dropdown-menu`](/docs/components/dropdown-menu), [`identity`](/docs/components/identity), [`separator`](/docs/components/separator), [`sidebar`](/docs/components/sidebar), [`spinner`](/docs/components/spinner) as well.
 
 </Step>
 <Step>
@@ -80,7 +80,7 @@ export function Shell({ menu, user, children }) {
 
 ## API Reference
 
-The component has no router and no permission logic. Filter `menu` in your app before passing it. The current page is the entry whose `href` equals `pathname`, or else the closest parent of it; it gets `aria-current="page"` and titles the header. On mobile the menu opens in a sheet and closes after a link is chosen.
+The component has no router and no permission logic. Filter `menu` in your app before passing it. The current page is the entry whose `href` equals `pathname`, or else the closest parent of it; it gets `aria-current="page"` and titles the header. On mobile the menu opens in a sheet and closes after a link or sign-out is chosen.
 
 <TypeTable
   type={{
@@ -91,6 +91,7 @@ The component has no router and no permission logic. Filter `menu` in your app b
     userActions: { description: "Entries above sign-out, each with `href` or `onSelect`.", type: "AppShellUserAction[]" },
     onSignOut: { description: "Signs out. Handle failures inside it.", type: "() => void | Promise<void>", required: true },
     signOutLabel: { description: "Text of the sign-out entry.", type: "string", default: '"Đăng xuất"' },
+    signingOutLabel: { description: "Shown and announced in the header until `onSignOut` settles.", type: "string", default: '"Đang đăng xuất"' },
     navLabel: { description: "Accessible name of the menu.", type: "string", default: '"Menu chính"' },
     logo: { description: "Content of the home link at the top.", type: "ReactNode", default: '"GDG Cloud Hanoi"' },
     homeHref: { description: "Target of that link.", type: "string", default: '"/"' },

@@ -290,11 +290,11 @@ The chrome follows Google's product palette: white `{colors.canvas}`, Google Gre
 - **Ink** `#202124` — headings, labels, speaker names, selected options, links.
 - **Body** `#3c4043` — paragraphs, list text, agenda sessions, unselected options.
 - **Mute** `#5f6368` — metadata (session kind, speaker role), counts in brackets (`[4.671]`, `[8K]`), header social icons, legal row, captions.
-- **Ash** `#9aa0a6` — placeholders, disabled text.
+- **Ash** `#9aa0a6` — input placeholders, disabled text. A `select` placeholder uses mute: it is the only text in the control.
 - **On Dark** `#e8eaed` / **On Dark Mute** `#9aa0a6` — text on dark surfaces and photos.
 
 ### Semantic
-- **Danger** `#d93025` — invalid inputs, error messages, invalid `[ ]` markers.
+- **Danger** `#d93025` — invalid inputs, error messages, invalid `[ ]` markers. On a red tint (`destructive` button, badge and menu item) the text is `{colors.danger-hover}`, and `{colors.danger-active}` on the darker hover tint, to keep 4.5:1.
 - **Warning** `#f9ab00`, **Success** `#188038` — status only.
 - Never use status colours or the Google logo colours for CTAs.
 
@@ -316,6 +316,8 @@ The chrome follows Google's product palette: white `{colors.canvas}`, Google Gre
 | `caption-md` | 14 / 400 / 2.0 | Notice bar, session kind, speaker role, helper notes, legal row, badge-new |
 | `overlay-xs` | 12 / 500 (11px on mobile) | Photo count badge only |
 | `code-md` | 15 / 400 / 1.5 mono | Form markers, email on ticket card, code |
+
+Sizes are listed in px and shipped in rem (`38px` is `2.375rem`), so text follows the reader's browser font size.
 
 Hierarchy comes from size and weight on one face. There is no display face, no italic, no letter-spacing. A bracketed count after a heading is set in the same size at weight 400 in `{colors.mute}`: **Ảnh sự kiện** `[4.671]`.
 
@@ -369,12 +371,13 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 ### Pixel-art illustration
 - The hero carries one illustration (`/hero-df26.png`): Hanoi landmarks and event objects drawn as chunky pixel art in the four Google colours on transparent background, 224px wide (288px from `lg`), hidden below `md`.
 - One illustration per page, always in the hero, never behind text.
+- **Exception:** the home page (layout A) deliberately has no pixel art. Its hero is text only, and the photo mosaic right below it carries the colour.
 
 ### Photography
 - Real event photos only (no stock). Always `object-cover` in landscape slots (carousel 2048×1365 ratio) and square/mosaic tiles in the library; 0px radius; no frames, no filters, no captions over the image.
 - **Carousel:** full frame width on a `{colors.surface-dark}` backdrop, outline circular prev/next buttons inset 16px.
 - **Photo library mosaic:** mixed 1×1 and 2×2 tiles, 2–4px gaps, `{colors.surface-card}` placeholder while loading, 90% opacity on hover, inset focus ring.
-- **Viewer:** full-screen `{colors.ink-deep}`, image `object-contain`, thumbnail strip at the bottom, caption in `caption-md` `on-dark-mute`.
+- **Viewer:** full-screen `{colors.ink-deep}`, image `object-contain`, thumbnail strip at the bottom for a group, position and caption in `caption-md` `on-dark-mute`. Its controls use the dark theme on every page.
 
 ### Icons
 - Lucide outline icons at 16–20px in `{colors.ink}` / `{colors.mute}`: check-circle bullets, arrow-right, layers (photo count), scan-face, close.
@@ -417,6 +420,8 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 **Fieldsets** — each group starts with a 1px hairline top rule, 16px padding, bold title. Two-up grid for short fields from `sm`. Optional right-aligned mute hint per option (e.g. "Chưa từng sử dụng").
 
 **Error line** — `caption-md` danger text with a mono marker prefix.
+
+**`toast`** — result of an action far from where the user is looking: popover fill, 1px hairline (danger for an error), 4px radius, no shadow, bottom right from `sm` and full width below. A success or error icon, a `body-strong` line, an optional `caption-md` mute line and a close button. Errors stay until dismissed.
 
 **`ticket-card`** — confirmation after registration: `surface-card` fill, 7.2px radius, attendee details as a definition list (mute terms, `body-strong` values, email in mono), a 2px dashed hairline tear line with circular canvas notches on both ends, numbered steps as `[1]`, `[2]`…
 
@@ -476,4 +481,4 @@ Every radius derives from `--radius: 4px`: `rounded-md` through `rounded-4xl` ar
 - Hover states are documented only where the site has them (CTA, notice bar, footer cells, action card, photo tiles).
 - The home page, blog and other event pages were not part of this pass.
 - Dark theme is defined in CSS but not documented per component.
-- Form success/error toasts and the camera sheet are only partly covered.
+- The camera sheet is only partly covered.

@@ -22,6 +22,8 @@ import {
 import { Spinner } from "@/components/ui/spinner"
 
 type RowAction = {
+  /** Names the action in `openAction`. The default is `label`. */
+  id?: string
   label: string
   /** The question asked before the action runs. */
   confirm: string
@@ -34,12 +36,20 @@ type RowAction = {
   disabled?: boolean
 }
 
+const idOf = ({ id, label }: RowAction) => id ?? label
+
+// Long labels wrap instead of leaving the dialog.
+const dialogButton =
+  "h-auto min-h-9 py-1 max-w-full shrink whitespace-normal wrap-anywhere"
+
 function RowActions({
   label = "Thao tác",
   actions,
   cancelLabel = "Huỷ",
   errorMessage = "Thao tác thất bại.",
   pendingLabel = "Đang xử lý",
+  openAction,
+  onOpenActionChange,
 }: {
   /** Accessible name of the menu button, such as "Thao tác với a@b.com". */
   label?: string
@@ -48,19 +58,39 @@ function RowActions({
   /** Shown when the error has no message or was thrown on the server. */
   errorMessage?: string
   pendingLabel?: string
+  /**
+   * The action whose dialog is open, by `id`, or null for none. Opens a dialog
+   * from outside the menu. Leave it out to let the component keep this state.
+   */
+  openAction?: string | null
+  /** Called when a dialog should open, and with null when it should close. */
+  onOpenActionChange?: (id: string | null) => void
 }) {
+  const [ownId, setOwnId] = React.useState<string | null>(null)
+  const openId = openAction === undefined ? ownId : openAction
+  const [seenId, setSeenId] = React.useState<string | null>(null)
+  // Kept while the dialog closes, and when `actions` changes under an open dialog.
   const [action, setAction] = React.useState<RowAction>()
-  const [open, setOpen] = React.useState(false)
   const [error, setError] = React.useState<string>()
   const [pending, startTransition] = React.useTransition()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const cancelRef = React.useRef<HTMLButtonElement>(null)
   const confirmRef = React.useRef<HTMLButtonElement>(null)
+  const fromMenu = React.useRef(false)
 
-  function ask(next: RowAction) {
-    setAction(next)
-    setError(undefined)
-    setOpen(true)
+  const isShown = openId !== null && !!action && idOf(action) === openId
+  if (openId !== seenId || (openId !== null && !isShown)) {
+    const next = actions.find((item) => idOf(item) === openId && !item.disabled)
+    if (openId !== seenId) setSeenId(openId)
+    if (next) {
+      setAction(next)
+      setError(undefined)
+    } else if (openId !== seenId && openId !== null) setAction(undefined)
+  }
+
+  function change(id: string | null) {
+    setOwnId(id)
+    onOpenActionChange?.(id)
   }
 
   function confirm(current: RowAction) {
@@ -69,7 +99,7 @@ function RowActions({
       try {
         const result = await current.run()
         if (result?.error) setError(result.error)
-        else setOpen(false)
+        else change(null)
       } catch (thrown) {
         // redirect() and notFound() reach the router as thrown errors.
         const digest = (thrown as { digest?: unknown } | null)?.digest
@@ -100,10 +130,13 @@ function RowActions({
             <DropdownMenuGroup>
               {actions.map((item) => (
                 <DropdownMenuItem
-                  key={item.label}
+                  key={idOf(item)}
                   variant={item.destructive ? "destructive" : "default"}
                   disabled={item.disabled}
-                  onClick={() => ask(item)}
+                  onClick={() => {
+                    fromMenu.current = true
+                    change(idOf(item))
+                  }}
                 >
                   {item.label}
                 </DropdownMenuItem>
@@ -113,25 +146,32 @@ function RowActions({
         </DropdownMenu>
       )}
       <Dialog
-        open={open}
+        open={isShown}
         disablePointerDismissal={pending || action?.destructive}
         onOpenChange={(next, details) => {
           if (pending) details.cancel()
-          else setOpen(next)
+          else if (!next) change(null)
         }}
       >
         <DialogContent
           role={action?.destructive ? "alertdialog" : "dialog"}
           showCloseButton={false}
           initialFocus={action?.destructive ? cancelRef : confirmRef}
-          finalFocus={triggerRef}
+          // Opened from outside, focus goes back to where it was, not to this menu.
+          finalFocus={() => {
+            const target = fromMenu.current ? triggerRef.current : null
+            fromMenu.current = false
+            return target ?? true
+          }}
         >
           <DialogHeader>
-            <DialogTitle>{action?.label}</DialogTitle>
-            <DialogDescription>{action?.confirm}</DialogDescription>
+            <DialogTitle className="wrap-anywhere">{action?.label}</DialogTitle>
+            <DialogDescription className="wrap-anywhere">
+              {action?.confirm}
+            </DialogDescription>
           </DialogHeader>
           {error && (
-            <p role="alert" className="text-caption leading-snug text-destructive">
+            <p role="alert" className="text-caption leading-snug wrap-anywhere text-destructive">
               {error}
             </p>
           )}
@@ -140,13 +180,14 @@ function RowActions({
               ref={cancelRef}
               variant="outline"
               disabled={pending}
-              onClick={() => setOpen(false)}
+              onClick={() => change(null)}
             >
               {cancelLabel}
             </Button>
             <Button
               ref={confirmRef}
               variant={action?.destructive ? "destructive" : "default"}
+              className={dialogButton}
               aria-busy={pending || undefined}
               disabled={pending}
               focusableWhenDisabled

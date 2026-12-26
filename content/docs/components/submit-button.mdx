@@ -56,11 +56,12 @@ import { SubmitButton } from "@/components/ui/submit-button"
 
 ## API Reference
 
-Reads `useFormStatus`, so it must be rendered inside the `<form>`. While pending it keeps the focus, ignores clicks and Enter, and shows a spinner. It accepts the props of `Button`.
+Reads `useFormStatus`, so it must be rendered inside the `<form>`. For work the form status does not cover, such as an `onSubmit` handler, set `pending` as well: the button is busy while either is true. While pending it keeps the focus, ignores clicks and Enter, and shows a spinner. It accepts the props of `Button`.
 
 <TypeTable
   type={{
     children: { description: "Button text.", type: "ReactNode", default: '"Lưu"' },
+    pending: { description: "Marks the button busy in addition to the form status.", type: "boolean", default: "false" },
     pendingLabel: { description: "Accessible name of the spinner.", type: "string", default: '"Đang xử lý"' },
   }}
 />
