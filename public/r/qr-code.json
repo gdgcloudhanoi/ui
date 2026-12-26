@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code",
+  "title": "QR Code",
+  "description": "A QR code that is always dark on light, with a quiet zone and an optional logo.",
+  "dependencies": [
+    "qrcode.react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/qr-code.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { QRCodeSVG } from \"qrcode.react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A QR code, always black on white with a quiet zone, in dark mode too, because\n * many scanners cannot read it inverted.\n */\nfunction QrCode({\n  value,\n  size = 256,\n  logo,\n  level = logo ? \"Q\" : \"M\",\n  label = \"Mã QR\",\n  className,\n  style,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  value: string\n  /** Largest width in CSS pixels. The code shrinks with its container. */\n  size?: number\n  /** Image drawn in the middle, over at most 18% of the width. */\n  logo?: string\n  /** Error correction. A logo hides modules, so it needs \"Q\" or \"H\". */\n  level?: \"L\" | \"M\" | \"Q\" | \"H\"\n  /** Accessible name. Say what the code is for. */\n  label?: string\n}) {\n  const logoSize = Math.round(size * 0.18)\n\n  return (\n    <div\n      data-slot=\"qr-code\"\n      role=\"img\"\n      aria-label={label}\n      className={cn(\n        \"aspect-square w-full forced-color-adjust-none [print-color-adjust:exact]\",\n        className\n      )}\n      style={{ maxWidth: size, ...style }}\n      {...props}\n    >\n      <QRCodeSVG\n        aria-hidden\n        value={value}\n        size={size}\n        level={level}\n        // The quiet zone the standard asks for, in modules.\n        marginSize={4}\n        fgColor=\"black\"\n        bgColor=\"white\"\n        imageSettings={\n          logo ? { src: logo, width: logoSize, height: logoSize, excavate: true } : undefined\n        }\n        className=\"block size-full\"\n      />\n    </div>\n  )\n}\n\nexport { QrCode }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
