@@ -151,6 +151,8 @@ type Gesture =
 // Belongs to one photo, so it is ignored as soon as another one is current.
 type Keyed<Value> = Value & { key: string }
 
+type Drag<Photo> = Keyed<{ offset: number; to?: Photo | null }>
+
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -245,15 +247,23 @@ function Viewer<Photo extends ViewerPhoto>({
   >(null)
   // How far the photos follow a finger. `to` is set once it is released: they
   // glide to a neighbour, or back when it is null.
-  const [drag, setDrag] = React.useState<
-    Keyed<{ offset: number; to?: Photo | null }> | null
-  >(null)
+  const [drag, setDragState] = React.useState<Drag<Photo> | null>(null)
+  // A quick flick ends before React has rendered its last move.
+  const dragRef = React.useRef<Drag<Photo> | null>(null)
   const [saving, setSaving] = React.useState(false)
   const loadingMore = React.useRef(false)
   // Asked for again while a page was loading.
   const loadAgain = React.useRef(false)
   const [waiting, setWaiting] = React.useState(false)
   const [retries, setRetries] = React.useState(0)
+
+  // Coming back to a photo starts afresh, not with its old zoom or swipe.
+  const [shownKey, setShownKey] = React.useState(key)
+  if (shownKey !== key) {
+    setShownKey(key)
+    setView(null)
+    setDragState(null)
+  }
 
   const zoom = view?.key === key ? view : { ...REST, key, animate: false }
   const zoomed = zoom.scale > 1
@@ -269,6 +279,10 @@ function Viewer<Photo extends ViewerPhoto>({
       ? { width: photo.width, height: photo.height }
       : (natural[key] ?? box())
 
+  function setDrag(next: Drag<Photo> | null) {
+    dragRef.current = next
+    setDragState(next)
+  }
   function apply(next: View, animate = false) {
     viewRef.current = { ...next, key }
     setView({ ...next, key, animate })
@@ -360,6 +374,8 @@ function Viewer<Photo extends ViewerPhoto>({
     if (!active || active === document.body) {
       root.current?.focus({ preventScroll: true })
     }
+    if (viewRef.current?.key !== key) viewRef.current = null
+    if (dragRef.current?.key !== key) dragRef.current = null
     // A pan or pinch started on the last photo.
     if (gesture.current?.kind !== "swipe") gesture.current = null
   }, [key])
@@ -438,12 +454,13 @@ function Viewer<Photo extends ViewerPhoto>({
     if (drag.to) onNavigate(drag.to)
     else setDrag(null)
   })
+  const stopSettle = React.useEffectEvent(() => setDrag(null))
   React.useEffect(() => {
     if (!settling) return
     // As long as the CSS transition. No transitionend comes when nothing has to move.
     const glide = setTimeout(() => finishSettle(), 300)
     // The app did not change `photoId`.
-    const reset = setTimeout(() => setDrag(null), 1500)
+    const reset = setTimeout(() => stopSettle(), 1500)
     return () => {
       clearTimeout(glide)
       clearTimeout(reset)
@@ -535,6 +552,7 @@ function Viewer<Photo extends ViewerPhoto>({
     gesture.current = null
 
     const released = event.type === "pointerup"
+    const offset = dragRef.current?.key === key ? dragRef.current.offset : 0
     if (ended?.kind === "swipe" && offset) {
       const direction = released
         ? swipeDirection(offset, { previous: !!previous, next: !!next })
