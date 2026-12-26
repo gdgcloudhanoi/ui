@@ -170,6 +170,9 @@ type Drag<Photo> = Keyed<{ offset: number; to?: Photo | null }>
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches
 
+// Large text can't make the buttons of the bar too wide for a small screen.
+const barButton = "w-[min(--spacing(9),13vw)]"
+
 /** Makes everything around the viewer inert, except layers that open above it. */
 function isolate(root: HTMLElement) {
   const changed: HTMLElement[] = []
@@ -704,51 +707,66 @@ function Viewer<Photo extends ViewerPhoto>({
         {labels.announcement(name, position, inGroup)}
       </p>
 
-      <div className="flex h-14 shrink-0 items-center gap-1 px-2 sm:px-4 [@media(max-height:30rem)]:h-11">
-        <p className="line-clamp-2 min-w-0 flex-1 px-2 text-caption leading-snug wrap-break-word text-on-dark-mute">
+      <div className="flex min-h-14 shrink-0 flex-wrap content-center items-center gap-x-1 px-2 py-1 sm:px-4 [@media(max-height:30rem)]:min-h-11">
+        <p className="line-clamp-2 min-w-0 flex-[1_1_6rem] px-2 text-caption leading-snug wrap-break-word text-on-dark-mute empty:hidden">
           {[position, photo.caption].filter(Boolean).join(" · ")}
         </p>
-        <Button
-          variant="ghost"
-          size="icon-lg"
-          aria-label={zoomed ? labels.zoomOut : labels.zoomIn}
-          title={zoomed ? labels.zoomOut : labels.zoomIn}
-          onClick={() => toggleZoom({ x: 0, y: 0 })}
-        >
-          {zoomed ? <ZoomOutIcon /> : <ZoomInIcon />}
-        </Button>
-        {photo.downloadUrl ? (
-          <a
-            href={photo.downloadUrl}
-            download
-            className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
-            {...downloadProps}
-          />
-        ) : (
-          onDownload && (
-            <Button variant="ghost" size="icon-lg" {...downloadProps} />
-          )
-        )}
-        {shareUrl && (
-          <ShareButton
-            // A menu left open would share the previous photo's feedback.
-            key={key}
-            url={shareUrl(photo)}
-            title={name}
-            label={labels.share}
-            onShare={onShare && ((method) => onShare(photo, method))}
-          />
-        )}
-        {actions?.(photo)}
-        <Button
-          variant="ghost"
-          size="icon-lg"
-          aria-label={labels.close}
-          title={labels.close}
-          onClick={onClose}
-        >
-          <XIcon />
-        </Button>
+        {/* With large text on a small screen, the controls take a row of their own. */}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className={barButton}
+            aria-label={zoomed ? labels.zoomOut : labels.zoomIn}
+            title={zoomed ? labels.zoomOut : labels.zoomIn}
+            onClick={() => toggleZoom({ x: 0, y: 0 })}
+          >
+            {zoomed ? <ZoomOutIcon /> : <ZoomInIcon />}
+          </Button>
+          {photo.downloadUrl ? (
+            <a
+              href={photo.downloadUrl}
+              download
+              className={buttonVariants({
+                variant: "ghost",
+                size: "icon-lg",
+                className: barButton,
+              })}
+              {...downloadProps}
+            />
+          ) : (
+            onDownload && (
+              <Button
+                variant="ghost"
+                size="icon-lg"
+                className={barButton}
+                {...downloadProps}
+              />
+            )
+          )}
+          {shareUrl && (
+            <ShareButton
+              // A menu left open would share the previous photo's feedback.
+              key={key}
+              url={shareUrl(photo)}
+              title={name}
+              label={labels.share}
+              className={barButton}
+              onShare={onShare && ((method) => onShare(photo, method))}
+            />
+          )}
+          {actions?.(photo)}
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className={barButton}
+            aria-label={labels.close}
+            title={labels.close}
+            onClick={onClose}
+          >
+            <XIcon />
+          </Button>
+        </div>
       </div>
 
       {/* Stage and strip share a box of fixed height, so the arrows stay put with or without a strip. */}
@@ -844,8 +862,17 @@ function Viewer<Photo extends ViewerPhoto>({
                     aria-current={current}
                     aria-label={labels.groupItem(i + 1, group.length)}
                     onClick={() => onNavigate(item)}
+                    // Tab leaves a thumbnail half outside the strip. A press must not move
+                    // it away from the pointer.
+                    onFocus={({ currentTarget }) => {
+                      if (!currentTarget.matches(":focus-visible")) return
+                      currentTarget.scrollIntoView({
+                        block: "nearest",
+                        inline: "nearest",
+                      })
+                    }}
                     className={cn(
-                      "relative size-12 shrink-0 overflow-hidden bg-surface-dark ring-on-dark transition-opacity outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:size-14 [@media(max-height:30rem)]:size-10",
+                      "relative size-12 shrink-0 overflow-hidden bg-surface-dark ring-on-dark transition-opacity outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:size-14 [@media(max-height:30rem)]:size-[min(2.5rem,15vh)]",
                       current
                         ? "ring-2"
                         : "opacity-50 hover:opacity-100 focus-visible:opacity-100"
