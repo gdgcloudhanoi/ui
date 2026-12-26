@@ -71,13 +71,13 @@ import { StatusAlert } from "@/components/ui/status-alert"
 
 ### A status that changes
 
-
+One element stays on the page and only its text changes, which screen readers read most reliably.
 
 <ComponentPreview name="status-alert-live" />
 
 ## API Reference
 
-An `error` has `role="alert"` and is read at once. The others have `role="status"` and are read when the screen reader is free. A status region is read most reliably when it is already on the page and its text changes, so keep one `StatusAlert` mounted and change its props, as in the example.
+An `error` is read at once (`aria-live="assertive"`), the others when the screen reader is free (`"polite"`). The role is `alert` when the first status is an error and `status` otherwise, and does not change afterwards, so that there is one live region for the life of the component. A status region is read most reliably when it is already on the page and its text changes, so keep one `StatusAlert` mounted and change its props, as in the example. To get a fresh announcement of an identical message, give it a new `key`.
 
 <TypeTable
   type={{
