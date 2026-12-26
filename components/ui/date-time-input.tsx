@@ -123,7 +123,8 @@ function DateTimeInput({
         required={required}
         aria-invalid={invalid || undefined}
         // Narrower than this and the seconds are cut off: the button wraps.
-        className={cn("min-w-0 flex-1 basis-60", className)}
+        // The browser draws the calendar icon, black unless the scheme is dark.
+        className={cn("min-w-0 flex-1 basis-60 dark:scheme-dark", className)}
         {...props}
       />
       {clearable && !disabled && !readOnly && !required && value !== null && (
