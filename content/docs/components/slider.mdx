@@ -1,0 +1,78 @@
+---
+title: Slider
+description: A slider for a number or a range, usable in a form.
+---
+
+<ComponentPreview name="slider-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/slider
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/slider.tsx" title="components/ui/slider.tsx" />
+
+<ComponentSource src="hooks/use-form-reset.ts" title="hooks/use-form-reset.ts" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider name="quality" aria-label="Chất lượng ảnh" defaultValue={80} />
+```
+
+## API Reference
+
+Wraps the [Base UI Slider](https://base-ui.com/react/components/slider) and accepts its props. Arrow keys move by `step`, `Page Up` and `Page Down` by `largeStep`, and `Home` and `End` go to the ends. With `name`, each thumb submits its number. A form reset brings back `defaultValue`. Pass an array for a range. See [Slider Field](/docs/components/slider-field) for one with a label and a unit.
+
+<TypeTable
+  type={{
+    "aria-label": { description: "Accessible name, when no Field labels the slider.", type: "string" },
+    thumbLabels: { description: "Accessible names of the two thumbs of a range.", type: "string[]" },
+    getThumbValueText: { description: "What screen readers say for a value, such as \"50%\".", type: "(value: number, index: number) => string" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

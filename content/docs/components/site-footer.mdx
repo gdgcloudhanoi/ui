@@ -1,0 +1,100 @@
+---
+title: Site Footer
+description: Equal-width footer link cells and the legal row below the page frame.
+---
+
+<ComponentPreview name="site-footer-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/site-footer
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/site-footer.tsx" title="components/ui/site-footer.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { LegalRow, SiteFooter } from "@/components/ui/site-footer"
+```
+
+`SiteFooter` is the last row inside the page frame. `LegalRow` goes below the frame.
+
+```tsx
+<div className="mx-auto w-full max-w-frame border-border lg:border-x lg:border-b">
+  <main>{children}</main>
+  <SiteFooter />
+</div>
+<LegalRow>DevFest Cloud Hanoi 2026</LegalRow>
+```
+
+Links that start with `http` open in a new tab. Other links stay in the same tab.
+
+## Examples
+
+### Legal row
+
+Use `actions` for controls that belong to your app, such as a cookie settings button.
+
+<ComponentPreview name="legal-row-demo" />
+
+## API Reference
+
+### SiteFooter
+
+Renders a `<footer>` and accepts all of its props except `children`, in addition to:
+
+<TypeTable
+  type={{
+    links: {
+      description: "Cells from left to right. `meta` is muted text after the label, hidden on mobile. The default is the community's GitHub, Facebook, LinkedIn and Bevy pages.",
+      type: "{ label: string; href: string; meta?: string }[]",
+    },
+  }}
+/>
+
+### LegalRow
+
+Renders a `<div>` and accepts all of its props, in addition to:
+
+<TypeTable
+  type={{
+    children: {
+      description: "Page or event name.",
+      type: "ReactNode",
+      default: '"GDG Cloud Hanoi"',
+    },
+    actions: {
+      description: "Controls after the text.",
+      type: "ReactNode",
+    },
+  }}
+/>

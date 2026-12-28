@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-tile",
+  "title": "Photo Tile",
+  "description": "A square-cornered photo that is a link or a button, with a count badge for groups.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/photo-tile.tsx",
+      "content": "import { Layers2Icon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** Ready to spread on an `<img>`, or on `next/image` together with `fill`. */\ntype PhotoImageProps = {\n  src: string\n  alt: string\n  sizes?: string\n  loading: \"eager\" | \"lazy\"\n  fetchPriority?: \"high\"\n  className: string\n  style?: React.CSSProperties\n}\n\ntype PhotoTileProps = Omit<\n  React.HTMLAttributes<HTMLElement>,\n  \"children\" | \"onClick\"\n> & {\n  ref?: React.Ref<HTMLElement>\n  src: string\n  /** Also names the link or button, so it can't be empty. */\n  alt: string\n  /** Renders a link. Without it the tile is a button. */\n  href?: string\n  onClick?: (event: React.MouseEvent<HTMLElement>) => void\n  /** The app's link, such as `next/link`. */\n  linkComponent?: React.ElementType\n  /** Photos in the group. The badge shows from 2. */\n  count?: number\n  /** CSS `object-position`: the part of the photo to keep in frame. */\n  position?: string\n  sizes?: string\n  loading?: \"eager\" | \"lazy\"\n  fetchPriority?: \"high\"\n  renderImage?: (props: PhotoImageProps) => React.ReactNode\n}\n\nconst renderImg = ({ alt, ...image }: PhotoImageProps) => (\n  // eslint-disable-next-line @next/next/no-img-element -- apps pass next/image as `renderImage`\n  <img alt={alt} decoding=\"async\" draggable={false} {...image} />\n)\n\nfunction PhotoCountBadge({\n  count,\n  label = \"ảnh trong nhóm\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"children\"> & {\n  count: number\n  /** Read by screen readers after the number. */\n  label?: string\n}) {\n  return (\n    <span\n      data-slot=\"photo-count-badge\"\n      className={cn(\n        \"pointer-events-none absolute top-1 right-1 flex items-center gap-1 rounded-sm bg-ink-deep/60 px-1.5 py-0.5 text-xs font-medium text-on-dark tabular-nums sm:top-1.5 sm:right-1.5\",\n        className\n      )}\n      {...props}\n    >\n      <Layers2Icon aria-hidden className=\"size-3\" />\n      {count}\n      <span className=\"sr-only\"> {label}</span>\n    </span>\n  )\n}\n\nfunction PhotoTile({\n  src,\n  alt,\n  href,\n  linkComponent = \"a\",\n  count = 1,\n  position,\n  sizes,\n  loading = \"lazy\",\n  fetchPriority,\n  renderImage = renderImg,\n  className,\n  ...props\n}: PhotoTileProps) {\n  const isLink = href !== undefined\n  const Element: React.ElementType = isLink ? linkComponent : \"button\"\n\n  return (\n    <Element\n      data-slot=\"photo-tile\"\n      {...(isLink ? { href } : { type: \"button\" })}\n      className={cn(\n        // The focus ring is an overlay: an inset ring on the tile itself would be hidden by the photo.\n        \"relative block min-h-0 min-w-0 scroll-mt-24 overflow-hidden bg-secondary outline-none after:pointer-events-none after:absolute after:inset-0 forced-colors:after:forced-color-adjust-none focus-visible:after:border-2 focus-visible:after:border-ring focus-visible:after:ring-1 focus-visible:after:ring-background focus-visible:after:ring-inset forced-colors:focus-visible:after:border-[CanvasText] forced-colors:focus-visible:after:ring-[Canvas]\",\n        className\n      )}\n      {...props}\n    >\n      {renderImage({\n        src,\n        alt,\n        sizes,\n        loading,\n        fetchPriority,\n        className:\n          \"absolute inset-0 size-full object-cover transition-opacity duration-150 hover:opacity-90 motion-reduce:transition-none\",\n        style: position ? { objectPosition: position } : undefined,\n      })}\n      {count > 1 && <PhotoCountBadge count={count} />}\n    </Element>\n  )\n}\n\nexport {\n  PhotoTile,\n  PhotoCountBadge,\n  type PhotoTileProps,\n  type PhotoImageProps,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

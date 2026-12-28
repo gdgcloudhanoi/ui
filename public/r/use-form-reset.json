@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-form-reset",
+  "title": "useFormReset",
+  "description": "A hook that tells a component when its form resets.",
+  "files": [
+    {
+      "path": "hooks/use-form-reset.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\n/**\n * Calls `onReset` when the form of `ref` resets, which React also does after a\n * successful form action. Native inputs restore themselves; state has to be told.\n *\n * `ref` may point at a form control (its `form` counts, so the `form` attribute\n * works) or at an element around one.\n */\nfunction useFormReset(\n  ref: React.RefObject<HTMLElement | null>,\n  onReset: () => void\n) {\n  const reset = React.useEffectEvent(onReset)\n\n  React.useEffect(() => {\n    function listener(event: Event) {\n      const element = ref.current\n      if (!element) return\n      const control =\n        element instanceof HTMLInputElement\n          ? element\n          : element.querySelector(\"input\")\n      const form = control ? control.form : element.closest(\"form\")\n      if (event.target !== form) return\n      // Later listeners, React's `onReset` among them, may still cancel it.\n      setTimeout(() => {\n        if (!event.defaultPrevented) reset()\n      })\n    }\n    document.addEventListener(\"reset\", listener, true)\n    return () => document.removeEventListener(\"reset\", listener, true)\n  }, [ref])\n}\n\nexport { useFormReset }\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

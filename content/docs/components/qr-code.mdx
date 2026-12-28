@@ -1,0 +1,81 @@
+---
+title: QR Code
+description: "A QR code that is always dark on light, with a quiet zone and an optional logo."
+---
+
+<ComponentPreview name="qr-code-demo" />
+
+It stays black on white in dark mode, forced colours and print, with a margin of four modules, so that scanners can read it. It shrinks with its container and never grows past `size`.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/qr-code
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install qrcode.react
+```
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/qr-code.tsx" title="components/ui/qr-code.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { QrCode } from "@/components/ui/qr-code"
+```
+
+```tsx
+<QrCode value={ticket} label="Mã QR check-in" logo="/gdg.png" />
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    value: { description: 'The text to encode. About 2,900 bytes at most; longer text throws.', type: 'string', required: true },
+    size: { description: 'Largest width in CSS pixels. A ticket needs about 200 or more to scan comfortably.', type: 'number', default: "256" },
+    logo: { description: 'Image in the middle, 18% of the width. Use an image from your own site.', type: 'string' },
+    level: { description: 'Error correction.', type: '"L" | "M" | "Q" | "H"', default: '"M", or "Q" with a logo' },
+    label: { description: 'Accessible name of the image.', type: 'string', default: '"Mã QR"' },
+  }}
+/>
+
+## Credits
+
+Built on [qrcode.react](https://github.com/zpao/qrcode.react) by Paul O’Shannessy, licensed under the ISC License.

@@ -15,7 +15,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { flushSync } from "react-dom"
 
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 export type TransitionVariant =
   | "circle"
@@ -255,7 +255,8 @@ export const AnimatedThemeToggler = ({
       }
     }
 
-    if (typeof document.startViewTransition !== "function") {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced || typeof document.startViewTransition !== "function") {
       applyTheme()
       return
     }

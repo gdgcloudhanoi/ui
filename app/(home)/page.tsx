@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Code2, PackageOpen, Terminal } from 'lucide-react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { ArrowRight, CircleCheckBig } from 'lucide-react';
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { cn } from '@/lib/cn';
+import { cn } from '@/lib/utils';
 import { appName, registryNamespace } from '@/lib/shared';
 import AnimatedThemeTogglerVariants from '@/components/demos/animated-theme-toggler-variants';
 
@@ -17,80 +16,137 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  {
-    icon: Terminal,
-    title: 'Install with the shadcn CLI',
-    description: `Register the ${registryNamespace} namespace once, then add any component by name.`,
-  },
-  {
-    icon: Code2,
-    title: 'Open code',
-    description: 'You get the source file, not a package. Read it, change it, keep it.',
-  },
-  {
-    icon: PackageOpen,
-    title: 'Credited and licensed',
-    description: 'Components adapted from other projects keep their license and link to the original authors.',
-  },
+  [
+    'Install with the shadcn CLI',
+    `Register the ${registryNamespace} namespace once, then add any component by name.`,
+  ],
+  ['Open code', 'You get the source file, not a package. Read it, change it, keep it.'],
+  [
+    'Credited and licensed',
+    'Components adapted from other projects keep their license and link to the original authors.',
+  ],
+] as const;
+
+const footerLinks = [
+  { label: 'GitHub', href: 'https://github.com/gdgcloudhanoi' },
+  { label: 'Facebook', href: 'https://www.facebook.com/GDGCloudHanoi' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/gdgcloudhanoi' },
+  { label: 'Bevy', href: 'https://gdg.community.dev/gdg-cloud-hanoi/', meta: '[8K]' },
 ];
+
+const button =
+  'inline-flex h-9 items-center gap-2 rounded-lg px-5 text-base leading-8 font-medium outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2';
+const primaryButton = cn(button, 'bg-fd-primary text-fd-primary-foreground hover:bg-brand-hover active:bg-brand-active dark:hover:bg-fd-primary/90 dark:active:bg-fd-primary/80');
+const secondaryButton = cn(button, 'border border-hairline-strong text-fd-foreground hover:bg-fd-muted');
+
+const checkMark = <CircleCheckBig className="mt-1 size-4 shrink-0 text-fd-foreground" />;
+
+function Section({ className, ...props }: React.ComponentProps<'section'>) {
+  return (
+    <section
+      className={cn('border-t border-fd-border px-6 py-12 first:border-t-0 lg:px-20 lg:py-16', className)}
+      {...props}
+    />
+  );
+}
+
+function SectionLabel({ className, ...props }: React.ComponentProps<'h2'>) {
+  return <h2 className={cn('mb-4 font-bold text-fd-foreground', className)} {...props} />;
+}
 
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col">
-      <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-6 pt-20 pb-12 text-center md:pt-28">
+    <div className="flex flex-1 flex-col pb-20 text-base">
+      <div className="mx-auto w-full max-w-frame border-fd-border lg:border lg:border-t-0">
         <Link
-          href="/docs/components/animated-theme-toggler"
-          className="inline-flex items-center gap-2 rounded-full border bg-fd-secondary px-3 py-1 text-sm text-fd-secondary-foreground transition-colors hover:bg-fd-accent"
+          href="/docs/components/lamp"
+          className="group flex items-center justify-center gap-2 border-b border-fd-border bg-fd-muted px-6 py-2.5 text-center text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent lg:px-20"
         >
-          <span className="size-2 rounded-full bg-emerald-500" />
-          New: Animated Theme Toggler
-          <ArrowRight className="size-3.5" />
+          New: Lamp, a pull-cord dark mode toggle
+          <ArrowRight className="size-4 shrink-0 text-fd-primary transition-transform group-hover:translate-x-0.5" />
         </Link>
-        <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
-          {title}
-        </h1>
-        <p className="max-w-2xl text-lg text-balance text-fd-muted-foreground">{description}</p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/docs/installation" className={cn(buttonVariants({ variant: 'primary' }), 'px-4')}>
-            Get Started
-          </Link>
-          <Link href="/docs/components" className={cn(buttonVariants({ variant: 'secondary' }), 'px-4')}>
-            View Components
-          </Link>
-        </div>
-      </section>
 
-      <section className="mx-auto grid w-full max-w-5xl gap-4 px-6 pb-12 md:grid-cols-5">
-        <div className="flex flex-col rounded-xl border bg-fd-card md:col-span-3">
-          <div className="border-b px-5 py-3 text-sm font-medium">Try it: toggle the theme</div>
-          <div className="flex flex-1 items-center justify-center p-8">
-            <AnimatedThemeTogglerVariants />
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 rounded-xl border bg-fd-card p-5 md:col-span-2">
-          <div className="text-sm font-medium">Add it to your project</div>
-          <ServerCodeBlock
-            lang="json"
-            code={`// components.json\n{\n  "registries": {\n    "${registryNamespace}": "https://ui.gdgcloudhanoi.dev/r/{name}.json"\n  }\n}`}
-            codeblock={{ className: 'my-0' }}
-          />
-          <ServerCodeBlock
-            lang="bash"
-            code={`npx shadcn@latest add ${registryNamespace}/animated-theme-toggler`}
-            codeblock={{ className: 'my-0' }}
-          />
-        </div>
-      </section>
+        <main>
+          <Section className="py-16 lg:py-24">
+            <p className="flex flex-wrap items-center gap-2 text-caption text-fd-muted-foreground">
+              <span className="rounded-lg bg-surface-dark px-2 leading-6 text-on-dark dark:bg-fd-accent">
+                Registry
+              </span>
+              {registryNamespace}
+            </p>
+            <h1 className="mt-4 max-w-2xl text-[28px] leading-normal font-bold md:text-display">{title}</h1>
+            <p className="mt-2 max-w-xl text-fd-muted-foreground">{description}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/docs/installation" className={primaryButton}>
+                Get started
+              </Link>
+              <Link href="/docs/components" className={secondaryButton}>
+                View components
+              </Link>
+            </div>
+          </Section>
 
-      <section className="mx-auto grid w-full max-w-5xl gap-6 px-6 pb-24 md:grid-cols-3">
-        {features.map(({ icon: Icon, title, description }) => (
-          <div key={title} className="flex flex-col gap-2">
-            <Icon className="size-5 text-fd-muted-foreground" />
-            <h2 className="font-medium">{title}</h2>
-            <p className="text-sm text-fd-muted-foreground">{description}</p>
-          </div>
-        ))}
-      </section>
-    </main>
+          <Section className="grid gap-12 lg:grid-cols-[1fr_400px]">
+            <div className="flex min-w-0 flex-col">
+              <SectionLabel>Try it: toggle the theme</SectionLabel>
+              <div className="flex flex-1 items-center justify-center border border-fd-border p-8">
+                <AnimatedThemeTogglerVariants />
+              </div>
+            </div>
+            <div className="flex min-w-0 flex-col gap-4">
+              <SectionLabel className="mb-0">Add it to your project</SectionLabel>
+              <ServerCodeBlock
+                lang="json"
+                code={`// components.json\n{\n  "registries": {\n    "${registryNamespace}": "https://ui.gdgcloudhanoi.dev/r/{name}.json"\n  }\n}`}
+                codeblock={{ className: 'my-0' }}
+              />
+              <ServerCodeBlock
+                lang="bash"
+                code={`npx shadcn@latest add ${registryNamespace}/animated-theme-toggler`}
+                codeblock={{ className: 'my-0' }}
+              />
+            </div>
+          </Section>
+
+          <Section>
+            <SectionLabel>Why this registry</SectionLabel>
+            <ul>
+              {features.map(([label, text]) => (
+                <li key={label} className="flex gap-2 py-2 text-fd-muted-foreground">
+                  {checkMark}
+                  <div className="flex flex-col md:flex-row md:gap-2">
+                    <span className="font-medium text-fd-foreground md:shrink-0">{label}</span>
+                    <span>{text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </main>
+
+        <footer className="flex flex-wrap border-t border-fd-border max-lg:border-b min-[25rem]:flex-nowrap">
+          {footerLinks.map(({ label, href, meta }) => (
+            <div
+              key={label}
+              className="flex-[1_0_100%] border-fd-border text-center not-first:border-t min-[25rem]:flex-1 min-[25rem]:not-first:border-t-0 sm:not-first:border-l"
+            >
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-8 transition-colors hover:bg-fd-muted"
+              >
+                {label}
+                {meta && <span className="ml-1 text-fd-muted-foreground max-sm:hidden">{meta}</span>}
+              </a>
+            </div>
+          ))}
+        </footer>
+      </div>
+
+      <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-2 px-6 text-caption text-fd-muted-foreground">
+        <span>GDG Cloud Hanoi UI</span>
+      </div>
+    </div>
   );
 }

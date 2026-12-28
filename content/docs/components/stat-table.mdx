@@ -1,0 +1,73 @@
+---
+title: Stat Table
+description: "A small report table: a name in the first column, figures in the others."
+---
+
+<ComponentPreview name="stat-table-demo" />
+
+Numbers are right-aligned and written the Vietnamese way. A long name wraps, and on a narrow screen the table scrolls inside its own box.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/stat-table
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add the [Table](/docs/components/table#installation) component.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/stat-table.tsx" title="components/ui/stat-table.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { StatTable } from "@/components/ui/stat-table"
+```
+
+```tsx
+<StatTable
+  label="Nguồn truy cập"
+  columns={["Nguồn truy cập", "Phiên"]}
+  rows={[{ key: "google", cells: ["google", 1500000] }]}
+/>
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    label: { description: 'Name of the table for screen readers. It is not shown.', type: 'string', required: true },
+    columns: { description: 'Headings. The first names the rows.', type: 'string[]', required: true },
+    rows: { description: 'One cell per column. Numbers are formatted, null is shown as a dash.', type: '{ key: string; cells: ReactNode[] }[]', required: true },
+    emptyText: { description: 'Shown without rows.', type: 'string', default: '"Chưa có dữ liệu."' },
+    missingText: { description: 'Read instead of the dash.', type: 'string', default: '"Không có dữ liệu"' },
+  }}
+/>

@@ -9,7 +9,8 @@
       "title": "Animated Theme Toggler",
       "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star). Adapted from Magic UI (MIT): https://magicui.design/docs/components/animated-theme-toggler",
       "author": "Magic UI (https://magicui.design)",
-      "dependencies": ["lucide-react", "cn"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/utils"],
       "files": [
         {
           "path": "components/ui/animated-theme-toggler.tsx",
@@ -22,6 +23,1258 @@
           "mix-blend-mode": "normal"
         }
       }
+    },
+    {
+      "name": "lamp",
+      "type": "registry:ui",
+      "title": "Lamp",
+      "description": "A pull-cord lamp that toggles dark mode, with spring physics and a circular View Transition reveal from the bulb. Ported from flutterverse: https://github.com/YeLwinOo-Steve/flutterverse",
+      "registryDependencies": ["@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/lamp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        }
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "DESIGN.md tokens for light and dark mode, mapped to Tailwind CSS v4 and the shadcn variables. Expects Google Sans on --font-sans.",
+      "dependencies": ["shadcn", "tw-animate-css"],
+      "cssVars": {
+        "theme": {
+          "color-ink": "var(--ink)",
+          "color-ink-deep": "var(--ink-deep)",
+          "color-charcoal": "var(--charcoal)",
+          "color-body": "var(--body)",
+          "color-mute": "var(--mute)",
+          "color-stone": "var(--stone)",
+          "color-ash": "var(--ash)",
+          "color-canvas": "var(--canvas)",
+          "color-surface-soft": "var(--surface-soft)",
+          "color-surface-card": "var(--surface-card)",
+          "color-surface-dark": "var(--surface-dark)",
+          "color-surface-dark-elevated": "var(--surface-dark-elevated)",
+          "color-hairline": "var(--hairline)",
+          "color-hairline-strong": "var(--hairline-strong)",
+          "color-on-dark": "var(--on-dark)",
+          "color-on-dark-mute": "var(--on-dark-mute)",
+          "color-brand": "var(--brand)",
+          "color-brand-hover": "var(--brand-hover)",
+          "color-brand-active": "var(--brand-active)",
+          "color-danger": "var(--danger)",
+          "color-danger-hover": "var(--danger-hover)",
+          "color-danger-active": "var(--danger-active)",
+          "color-warning": "var(--warning)",
+          "color-warning-hover": "var(--warning-hover)",
+          "color-warning-active": "var(--warning-active)",
+          "color-success": "var(--success)",
+          "color-success-hover": "var(--success-hover)",
+          "color-success-active": "var(--success-active)",
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-border": "var(--border)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "font-sans": "var(--font-sans)",
+          "font-heading": "var(--font-sans)",
+          "font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+          "text-display": "2.375rem",
+          "text-display--line-height": "1.5",
+          "text-caption": "0.875rem",
+          "text-caption--line-height": "2",
+          "text-code": "0.9375rem",
+          "text-code--line-height": "1.5",
+          "radius-sm": "calc(var(--radius) * 0.6)",
+          "radius-md": "var(--radius)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "var(--radius)",
+          "radius-2xl": "calc(var(--radius) * 1.8)",
+          "radius-3xl": "var(--radius)",
+          "radius-4xl": "var(--radius)",
+          "shadow-2xs": "0 0 #0000",
+          "shadow-xs": "0 0 #0000",
+          "shadow-sm": "0 0 #0000",
+          "shadow-md": "0 0 #0000",
+          "shadow-lg": "0 0 #0000",
+          "shadow-xl": "0 0 #0000",
+          "shadow-2xl": "0 0 #0000",
+          "spacing-section": "96px",
+          "container-frame": "1080px"
+        },
+        "light": {
+          "radius": "4px",
+          "ink": "#202124",
+          "ink-deep": "#000000",
+          "charcoal": "#303134",
+          "body": "#3c4043",
+          "mute": "#5f6368",
+          "stone": "#80868b",
+          "ash": "#9aa0a6",
+          "canvas": "#ffffff",
+          "surface-soft": "#f8f9fa",
+          "surface-card": "#f1f3f4",
+          "surface-dark": "#202124",
+          "surface-dark-elevated": "#303134",
+          "hairline": "#dadce0",
+          "hairline-strong": "#5f6368",
+          "on-dark": "#e8eaed",
+          "on-dark-mute": "#9aa0a6",
+          "brand": "#1a73e8",
+          "brand-hover": "#1967d2",
+          "brand-active": "#185abc",
+          "danger": "#d93025",
+          "danger-hover": "#c5221f",
+          "danger-active": "#a50e0e",
+          "warning": "#f9ab00",
+          "warning-hover": "#f29900",
+          "warning-active": "#e37400",
+          "success": "#188038",
+          "success-hover": "#137333",
+          "success-active": "#0d652d",
+          "background": "var(--color-canvas)",
+          "foreground": "var(--color-ink)",
+          "card": "var(--color-canvas)",
+          "card-foreground": "var(--color-ink)",
+          "popover": "var(--color-canvas)",
+          "popover-foreground": "var(--color-ink)",
+          "primary": "var(--color-brand)",
+          "primary-foreground": "var(--color-canvas)",
+          "secondary": "var(--color-surface-card)",
+          "secondary-foreground": "var(--color-ink)",
+          "muted": "var(--color-surface-soft)",
+          "muted-foreground": "var(--color-mute)",
+          "accent": "var(--color-surface-card)",
+          "accent-foreground": "var(--color-ink)",
+          "destructive": "var(--color-danger)",
+          "border": "var(--color-hairline)",
+          "input": "var(--color-hairline)",
+          "ring": "var(--color-brand)",
+          "chart-1": "#4285f4",
+          "chart-2": "#ea4335",
+          "chart-3": "#fbbc04",
+          "chart-4": "#34a853",
+          "chart-5": "#9aa0a6",
+          "sidebar": "var(--color-canvas)",
+          "sidebar-foreground": "var(--color-ink)",
+          "sidebar-primary": "var(--color-brand)",
+          "sidebar-primary-foreground": "var(--color-canvas)",
+          "sidebar-accent": "var(--color-surface-card)",
+          "sidebar-accent-foreground": "var(--color-ink)",
+          "sidebar-border": "var(--color-hairline)",
+          "sidebar-ring": "var(--color-brand)"
+        },
+        "dark": {
+          "background": "#202124",
+          "foreground": "#e8eaed",
+          "card": "#292a2d",
+          "card-foreground": "#e8eaed",
+          "popover": "#292a2d",
+          "popover-foreground": "#e8eaed",
+          "primary": "#8ab4f8",
+          "primary-foreground": "#202124",
+          "secondary": "#303134",
+          "secondary-foreground": "#e8eaed",
+          "muted": "#303134",
+          "muted-foreground": "#9aa0a6",
+          "accent": "#3c4043",
+          "accent-foreground": "#e8eaed",
+          "destructive": "#f28b82",
+          "border": "#3c4043",
+          "input": "#5f6368",
+          "ring": "#8ab4f8",
+          "chart-1": "#8ab4f8",
+          "chart-2": "#f28b82",
+          "chart-3": "#fdd663",
+          "chart-4": "#81c995",
+          "chart-5": "#9aa0a6",
+          "sidebar": "#202124",
+          "sidebar-foreground": "#e8eaed",
+          "sidebar-primary": "#8ab4f8",
+          "sidebar-primary-foreground": "#202124",
+          "sidebar-accent": "#3c4043",
+          "sidebar-accent-foreground": "#e8eaed",
+          "sidebar-border": "#3c4043",
+          "sidebar-ring": "#8ab4f8"
+        }
+      },
+      "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
+        "@layer base": {
+          "*": {
+            "@apply border-border outline-ring/50": {}
+          },
+          "body": {
+            "@apply bg-background text-foreground": {}
+          },
+          "html": {
+            "@apply font-sans": {}
+          },
+          "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
+            "cursor": "pointer"
+          }
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn() helper, configured for the text-display, text-caption and text-code sizes of the theme.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "A hook that tells whether the viewport is narrower than 768px.",
+      "files": [
+        {
+          "path": "hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The primary call to action, with outline, secondary, ghost, destructive and link variants.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator that announces itself to screen readers.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A 1px hairline between content, horizontal or vertical.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A 40px text field with focus, disabled and invalid states.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for a form control.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A square, hairline-bordered container with header, content and footer.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "social",
+      "type": "registry:ui",
+      "title": "Social",
+      "description": "GitHub, Facebook, Instagram, LinkedIn, X and Discord icons drawn in the current colour.",
+      "registryDependencies": ["@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/social.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "type": "registry:ui",
+      "title": "Section",
+      "description": "A hairline-ruled content block of the page frame, with a section label.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/section.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site Footer",
+      "description": "Equal-width footer link cells and the legal row below the page frame.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/site-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions that open and close, marked with a plain-text + or −.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Edge-to-edge slides with previous and next buttons, swipe and arrow keys.",
+      "dependencies": ["embla-carousel-react", "lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/button"],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notice-bar",
+      "type": "registry:ui",
+      "title": "Notice Bar",
+      "description": "A one-line link at the top of the page frame.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/notice-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-tile",
+      "type": "registry:ui",
+      "title": "Stat Tile",
+      "description": "A big number above its label, in a hairline-divided group.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/stat-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "check-row",
+      "type": "registry:ui",
+      "title": "Check Row",
+      "description": "A list row with a check icon, a label and a description.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/check-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agenda",
+      "type": "registry:ui",
+      "title": "Agenda",
+      "description": "An event schedule, as a table on wide screens and stacked rows on phones.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/agenda.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-row",
+      "type": "registry:ui",
+      "title": "Event Row",
+      "description": "A ruled row that links to an event, with its year, name and an arrow.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/event-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-tile",
+      "type": "registry:ui",
+      "title": "Photo Tile",
+      "description": "A square-cornered photo that is a link or a button, with a count badge for groups.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/photo-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-mosaic",
+      "type": "registry:ui",
+      "title": "Photo Mosaic",
+      "description": "A photo grid of mixed tile sizes that has no gaps for any number of photos.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/photo-tile"],
+      "files": [
+        {
+          "path": "components/ui/photo-mosaic.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/photo-mosaic-layout.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that grows with its content.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status label, with the dark badge-new marker.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A pulsing placeholder for content that is loading.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form control with its label, description and errors, connected with ARIA.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/label",
+        "@gdgcloudhanoi/separator"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A list of options opened from a button.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window that traps focus and returns it on close.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of actions opened from a button, with submenus.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint shown on hover and keyboard focus.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table that scrolls sideways inside its own box on narrow screens.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A round image with a text fallback.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A region that a button shows and hides.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A collapsible side column that becomes a sheet on mobile.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/use-mobile",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/input",
+        "@gdgcloudhanoi/separator",
+        "@gdgcloudhanoi/sheet",
+        "@gdgcloudhanoi/skeleton",
+        "@gdgcloudhanoi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Slots for a one-time code, with paste and autofill.",
+      "dependencies": ["@base-ui/react", "input-otp", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "submit-button",
+      "type": "registry:ui",
+      "title": "Submit Button",
+      "description": "A submit button that shows a spinner while its form action runs.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/submit-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "row-actions",
+      "type": "registry:ui",
+      "title": "Row Actions",
+      "description": "The menu of a table row, with a confirmation dialog.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/dialog",
+        "@gdgcloudhanoi/dropdown-menu",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/row-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "type": "registry:ui",
+      "title": "Identity",
+      "description": "A person as an avatar, a name and a secondary line.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/ui/identity.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "The frame of a dashboard: menu, header, current page and user menu.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/collapsible",
+        "@gdgcloudhanoi/dropdown-menu",
+        "@gdgcloudhanoi/identity",
+        "@gdgcloudhanoi/separator",
+        "@gdgcloudhanoi/sidebar",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small floating panel opened from a button.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short notice above the page and its dialogs, for the result of an action.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-button",
+      "type": "registry:ui",
+      "title": "Share Button",
+      "description": "Shares a link through the phone's share sheet, or a menu to copy or post it.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/popover",
+        "@gdgcloudhanoi/social"
+      ],
+      "files": [
+        {
+          "path": "components/ui/share-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-viewer",
+      "type": "registry:ui",
+      "title": "Photo Viewer",
+      "description": "A full-screen photo viewer with swipe, zoom, groups and paged albums.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/share-button",
+        "@gdgcloudhanoi/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/photo-viewer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/photo-viewer-logic.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "A hook that tells a component when its form resets.",
+      "files": [
+        {
+          "path": "hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A tick box for CMS forms, with indeterminate, invalid and disabled states.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider for a number or a range, usable in a form.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider-field",
+      "type": "registry:ui",
+      "title": "Slider Field",
+      "description": "A labelled slider that shows its value and unit.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/field",
+        "@gdgcloudhanoi/slider",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-row",
+      "type": "registry:ui",
+      "title": "Checkbox Row",
+      "description": "A checkbox whose whole row is its label, with an optional count.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar for work in progress, of known or unknown length.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What a list shows when there is nothing in it.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message set apart from the page, with an optional action.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-alert",
+      "type": "registry:ui",
+      "title": "Status Alert",
+      "description": "The outcome of an action: success, warning, error or information.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/alert"
+      ],
+      "files": [
+        {
+          "path": "components/ui/status-alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggles that share one value, for one or several choices.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/toggle"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "An icon-only button with a required name, a tooltip and an optional count.",
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/badge",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/popover",
+        "@gdgcloudhanoi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-time-input",
+      "type": "registry:ui",
+      "title": "Date Time Input",
+      "description": "A date and time field in a chosen time zone, Vietnam by default.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/input",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-time-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/date-time-input-value.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-picker",
+      "type": "registry:ui",
+      "title": "Tag Picker",
+      "description": "Chooses tags from a searchable list, and creates new ones.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@gdgcloudhanoi/theme",
+        "@gdgcloudhanoi/utils",
+        "@gdgcloudhanoi/button",
+        "@gdgcloudhanoi/icon-button",
+        "@gdgcloudhanoi/spinner",
+        "@gdgcloudhanoi/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tag-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tag-picker-search.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts wrapper with theme colours, patterns that tell series apart, a tooltip, a legend and a table of the values.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-chart",
+      "type": "registry:ui",
+      "title": "Metric Chart",
+      "description": "One daily metric at a time, chosen with buttons that show the totals.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/chart"],
+      "files": [
+        {
+          "path": "components/ui/metric-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-table",
+      "type": "registry:ui",
+      "title": "Stat Table",
+      "description": "A small report table with Vietnamese number formatting.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/table"],
+      "files": [
+        {
+          "path": "components/ui/stat-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "A QR code that is always dark on light, with a quiet zone and an optional logo.",
+      "dependencies": ["qrcode.react"],
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "option-marker",
+      "type": "registry:ui",
+      "title": "Option Marker",
+      "description": "Checkboxes and radios drawn as [ ] [x] and ( ) (*) over native inputs.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/option-marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ticket-card",
+      "type": "registry:ui",
+      "title": "Ticket Card",
+      "description": "The confirmation of a registration: event, attendee, QR code and next steps.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils"],
+      "files": [
+        {
+          "path": "components/ui/ticket-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "consent-banner",
+      "type": "registry:ui",
+      "title": "Consent Banner",
+      "description": "A bar at the bottom of the page to accept or decline cookies.",
+      "registryDependencies": ["@gdgcloudhanoi/theme", "@gdgcloudhanoi/utils", "@gdgcloudhanoi/button"],
+      "files": [
+        {
+          "path": "components/ui/consent-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,221 @@
+---
+title: Photo Viewer
+description: A full-screen photo viewer with swipe, zoom, groups and paged albums.
+---
+
+<ComponentPreview name="photo-viewer-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/photo-viewer
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button), [`share-button`](/docs/components/share-button), [`spinner`](/docs/components/spinner) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following files into your project.
+
+<ComponentSource src="components/ui/photo-viewer-logic.ts" title="components/ui/photo-viewer-logic.ts" />
+
+<ComponentSource src="components/ui/photo-viewer.tsx" title="components/ui/photo-viewer.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PhotoViewer } from "@/components/ui/photo-viewer"
+```
+
+The app owns the current photo. Render the viewer while a photo is open, and change `photoId` when it asks to:
+
+```tsx
+{open && (
+  <PhotoViewer
+    photos={photos}
+    photoId={open}
+    onNavigate={(photo) => setOpen(photo.id)}
+    onClose={() => setOpen(null)}
+    renderImage={({ alt, ...props }) => <Image alt={alt} {...props} fill />}
+  />
+)}
+```
+
+Photos of [`PhotoMosaic`](/docs/components/photo-mosaic) fit as they are. After closing, the focus returns to the tile of the last photo, found by the `data-photo` that the mosaic sets. This also works when a navigation takes the viewer away, such as the back button: Next.js can keep the page left behind in the document, so tiles that are not visible are skipped. A focus that the user has moved stays where it is.
+
+Nothing is drawn when `photoId` is not in `photos`. For a photo opened by its address that is not loaded yet, pass a list with only that photo, and leave out `hasMore` until the album is there.
+
+## Examples
+
+### An address for every photo
+
+With `/photos/<id>` in the address bar, a photo can be shared and the back button closes the viewer. Close by going back, so that the browser restores the scroll position first:
+
+```tsx
+const pushed = useRef(false)
+
+useEffect(() => {
+  const onPopState = () => {
+    pushed.current = false
+    setOpen(/^\/photos\/([^/]+)$/.exec(location.pathname)?.[1] ?? null)
+  }
+  window.addEventListener("popstate", onPopState)
+  return () => window.removeEventListener("popstate", onPopState)
+}, [])
+
+<PhotoMosaic
+  photos={photos}
+  onOpen={(photo) => {
+    setOpen(photo.id)
+    history.pushState(null, "", `/photos/${photo.id}`)
+    pushed.current = true
+  }}
+/>
+<PhotoViewer
+  onNavigate={(photo) => {
+    setOpen(photo.id)
+    history.replaceState(null, "", `/photos/${photo.id}`)
+  }}
+  onClose={() => {
+    if (pushed.current) return history.back()
+    // Opened by its address: there is no page of ours to go back to.
+    setOpen(null)
+    history.replaceState(null, "", "/photos")
+  }}
+  shareUrl={(photo) => `/photos/${photo.id}`}
+/>
+```
+
+When the server renders the page with a photo open, the viewer is in the HTML and the photo shows before any JavaScript runs. In that case don't put it inside an element with a `transform` or a `filter`, which would keep it from filling the screen.
+
+Without JavaScript nothing could close the viewer, so it becomes a block at its place in the page, with the photo and the link of `downloadUrl`. The buttons and the strip are hidden, and the rest of the page scrolls as usual. This is done with classes, so a Content-Security-Policy that blocks inline styles does not break it.
+
+### A sharper photo while zoomed
+
+`renderImage` gets `zoomed` as its last argument. With `next/image`, use it to load the file itself:
+
+```tsx
+<PhotoViewer
+  renderImage={({ alt, ...props }, photo, { zoomed }) => (
+    <Image alt={alt} {...props} fill unoptimized={zoomed} />
+  )}
+/>
+```
+
+### Paged albums
+
+`onLoadMore` runs when four or fewer photos are left. Return a promise: the viewer waits for it before asking again, shows progress on the next button at the end of the list, and tries again after a failure when the user moves on, presses the next button or swipes at the last photo.
+
+```tsx
+<PhotoViewer photos={photos} total={4671} hasMore={next !== null} onLoadMore={loadMore} />
+```
+
+Pages of an album that grows can overlap. Paging passes a photo that is already in the list, and asks for another page when only such photos are left, so nothing gets stuck. The position still counts every tile. Photos may be added before the current one or replaced while it is open, as long as its `id` stays in the list.
+
+### Groups
+
+Put the other photos of a tile in `group`. They show in a strip below the photo. Paging goes through the group and then on to the next tile.
+
+### Download and extra actions
+
+`downloadUrl` adds a download button. To convert the file first, handle it in `onDownload`:
+
+```tsx
+<PhotoViewer
+  onDownload={(photo, event) => {
+    event.preventDefault()
+    return saveAsJpeg(photo)
+  }}
+  actions={(photo) => (
+    <Button variant="ghost" size="icon-lg" aria-label="Báo cáo ảnh" onClick={() => report(photo)}>
+      <FlagIcon />
+    </Button>
+  )}
+/>
+```
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Swipe, ← → | Previous or next photo |
+| Pinch, wheel | Zoom to the fingers or the pointer |
+| Double tap, click | Zoom in or back out |
+| Drag while zoomed | Move the photo |
+| + − 0 | Zoom in, out, reset |
+| Escape | Close |
+
+The page behind is inert and does not scroll. Screen readers hear the name and position of the photo when it changes. With reduced motion, photos change without gliding.
+
+## API Reference
+
+### PhotoViewer
+
+<TypeTable
+  type={{
+    photos: { description: "Loaded photos in order, one per tile. See the table below.", type: "ViewerPhoto[]", required: true },
+    photoId: { description: "The photo on screen: the `id`, or else the `src`, of a tile or a group member.", type: "string", required: true },
+    onNavigate: { description: "Called to show another photo.", type: "(photo) => void", required: true },
+    onClose: { description: "Called to close.", type: "() => void", required: true },
+    hasMore: { description: "Whether there are photos after the loaded ones.", type: "boolean", default: "false" },
+    onLoadMore: { description: "Loads the next page.", type: "() => void | Promise<unknown>" },
+    total: { description: "Tiles in the whole album, for the position. Needed only with `hasMore`. If more tiles are loaded, their number is shown.", type: "number" },
+    onDownload: { description: "Called when the download button is used. The button is busy until a returned promise settles. If it fails, `downloadUrl` is downloaded.", type: "(photo, event) => void | Promise<unknown>" },
+    shareUrl: { description: "Address to share. Without it there is no share button.", type: "(photo) => string" },
+    onShare: { description: "Called after a share.", type: "(photo, method: ShareMethod) => void" },
+    actions: { description: "Extra controls before the close button. They use the dark theme.", type: "(photo) => ReactNode" },
+    renderImage: { description: "Renders the large images and the strip. The default is an `<img>`.", type: "(props: ViewerImageProps, photo, state: { zoomed: boolean }) => ReactNode" },
+    returnFocus: { description: "Element to focus after closing. The default is the tile with `data-photo`, or else the element focused before. An element that is not visible is skipped.", type: "(photo) => HTMLElement | null" },
+    labels: { description: "Replaces some of the Vietnamese texts.", type: "Partial<PhotoViewerLabels>" },
+  }}
+/>
+
+### ViewerPhoto
+
+Other fields are allowed, and every callback receives them.
+
+<TypeTable
+  type={{
+    src: { description: "Address of the large image.", type: "string", required: true },
+    alt: { description: "Describes the photo and names the dialog.", type: "string", required: true },
+    id: { description: "Names the photo in `photoId`.", type: "string", default: "src" },
+    width: { description: "Width of the file. Without a size, it is read from the loaded image.", type: "number" },
+    height: { description: "Height of the file.", type: "number" },
+    thumbnail: { description: "A small copy in the same proportions, shown while the large one loads. Use the address the grid has loaded.", type: "string" },
+    caption: { description: "Short text after the position, such as the date.", type: "string" },
+    downloadUrl: { description: "Address of the download button.", type: "string" },
+    group: { description: "The other photos of this tile.", type: "ViewerPhoto[]" },
+  }}
+/>

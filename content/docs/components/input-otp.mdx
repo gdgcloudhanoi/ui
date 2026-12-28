@@ -1,0 +1,79 @@
+---
+title: Input OTP
+description: Slots for a one-time code, with paste and autofill.
+---
+
+<ComponentPreview name="input-otp-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/input-otp
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react input-otp lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/input-otp.tsx" title="components/ui/input-otp.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { InputOTP } from "@/components/ui/input-otp"
+```
+
+```tsx
+<InputOTP name="code" maxLength={6} onComplete={verify} />
+```
+
+## API Reference
+
+Built on [input-otp](https://github.com/guilhermerodz/input-otp). There is one real input, so `autocomplete="one-time-code"` and screen readers work. Spaces and hyphens are removed from pasted and autofilled codes.
+
+<TypeTable
+  type={{
+    maxLength: { description: "Number of characters.", type: "number", required: true },
+    pattern: { description: "Regular expression the value must match.", type: "string", default: "digits only" },
+    pasteTransformer: { description: "Cleans pasted and autofilled text.", type: "(text: string) => string", default: "removes spaces and hyphens" },
+    "value / onChange": { description: "Controlled value.", type: "string / (value: string) => void" },
+    onComplete: { description: "Called when the user fills every slot, also when a new code replaces a full one.", type: "(value: string) => void" },
+    children: { description: "Custom InputOTPGroup, InputOTPSlot and InputOTPSeparator layout.", type: "ReactNode" },
+  }}
+/>
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT). The code entry itself is [input-otp](https://github.com/guilhermerodz/input-otp) by Guilherme Rodz (MIT).

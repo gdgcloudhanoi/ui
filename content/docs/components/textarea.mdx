@@ -1,0 +1,68 @@
+---
+title: Textarea
+description: A multi-line text field that grows with its content.
+---
+
+<ComponentPreview name="textarea-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/textarea
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install @base-ui/react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/textarea.tsx" title="components/ui/textarea.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea"
+```
+
+```tsx
+<Textarea name="description" rows={4} />
+```
+
+## API Reference
+
+Accepts every `<textarea>` attribute. Inside a `Field` it is labelled and described automatically.
+
+## Credits
+
+Adapted from [shadcn/ui](https://ui.shadcn.com) (MIT).

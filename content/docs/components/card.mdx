@@ -1,0 +1,85 @@
+---
+title: Card
+description: A square, hairline-bordered container with header, content and footer.
+---
+
+<ComponentPreview name="card-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/card
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/card.tsx" title="components/ui/card.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Tiêu đề</CardTitle>
+    <CardDescription>Mô tả ngắn</CardDescription>
+  </CardHeader>
+  <CardContent>Nội dung</CardContent>
+</Card>
+```
+
+`CardTitle` is a `<div>`. When the title belongs in the page outline, put a heading inside it.
+
+## API Reference
+
+### Card
+
+Renders a `<div>` and accepts all of its props, in addition to:
+
+<TypeTable
+  type={{
+    size: {
+      description: "Inner spacing: 20px or 12px.",
+      type: '"default" | "sm"',
+      default: '"default"',
+    },
+  }}
+/>
+
+`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent` and `CardFooter` each render a `<div>` and accept all of its props. `CardAction` sits at the top right of the header.

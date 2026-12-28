@@ -1,0 +1,99 @@
+---
+title: Metric Chart
+description: "One daily metric at a time, chosen with buttons that show the totals."
+---
+
+<ComponentPreview name="metric-chart-demo" />
+
+For a dashboard: the buttons show a total per metric and pick the one that is drawn. Dates and numbers are written the Vietnamese way, and a table of the values is always below the chart.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/metric-chart
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add the [Chart](/docs/components/chart#installation) component.
+
+</Step>
+
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install recharts
+```
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/metric-chart.tsx" title="components/ui/metric-chart.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { MetricChart } from "@/components/ui/metric-chart"
+```
+
+```tsx
+<MetricChart
+  data={[{ date: "2026-11-01", users: 180, views: 900 }]}
+  metrics={[
+    { key: "users", label: "Người dùng", total: 5821 },
+    { key: "views", label: "Lượt xem" },
+  ]}
+/>
+```
+
+## Examples
+
+### Edge cases
+
+One day, only zeros, very large and missing values, more than a year, and no data. The box keeps its size in each.
+
+<ComponentPreview name="metric-chart-edges" />
+
+## API Reference
+
+<TypeTable
+  type={{
+    data: { description: 'Oldest first, each with date as "YYYY-MM-DD". A value that is missing or not a number leaves a gap.', type: '{ date: string }[]', required: true },
+    metrics: { description: 'key, label, and optionally total and color. Without total the days are added up, which is wrong for counts of unique people; null shows as unknown.', type: 'Metric[]', required: true },
+    value: { description: 'The shown metric, to control it from outside.', type: 'string' },
+    defaultValue: { description: 'The metric shown first.', type: 'string', default: "the first" },
+    onValueChange: { description: 'Called when a button is pressed.', type: '(key: string) => void' },
+    type: { description: 'Bars or a line.', type: '"bar" | "line"', default: '"bar"' },
+    label: { description: 'Name of the chart for screen readers.', type: 'string', default: '"Biểu đồ theo ngày"' },
+    dateLabel: { description: 'Heading of the date column.', type: 'string', default: '"Ngày"' },
+    tableLabel: { description: 'Text that opens the table.', type: 'string', default: '"Xem dạng bảng"' },
+    emptyText: { description: 'Shown when there is no value at all.', type: 'string', default: '"Chưa có dữ liệu."' },
+    missingText: { description: 'Shown for one missing value.', type: 'string', default: '"Không có dữ liệu"' },
+  }}
+/>

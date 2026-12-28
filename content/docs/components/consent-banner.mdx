@@ -1,0 +1,81 @@
+---
+title: Consent Banner
+description: "A bar at the bottom of the page to accept or decline cookies."
+---
+
+<ComponentPreview name="consent-banner-demo" />
+
+Appearance only: the app decides when to show it and what the answers do. Both answers look and weigh the same. It is not a dialog, so focus is not moved or trapped.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/consent-banner
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add the [Button](/docs/components/button#installation) component.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/consent-banner.tsx" title="components/ui/consent-banner.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ConsentBanner } from "@/components/ui/consent-banner"
+```
+
+```tsx
+{consent === null && (
+  <ConsentBanner onAccept={() => setConsent(true)} onDecline={() => setConsent(false)} />
+)}
+```
+
+## Examples
+
+### Placement
+
+Render it as the last thing in the page. It reserves its own height at the end of the page, sets `scroll-padding-bottom`, and scrolls a focused element out from under itself. Elements fixed to the bottom of the window are not moved.
+
+For the safe area of phones, the viewport needs `viewport-fit=cover` (`export const viewport = { viewportFit: "cover" }` in Next.js).
+
+## API Reference
+
+<TypeTable
+  type={{
+    onAccept: { description: 'Called by the accept button.', type: '() => void', required: true },
+    onDecline: { description: 'Called by the decline button.', type: '() => void', required: true },
+    children: { description: 'The question.', type: 'ReactNode', default: "a sentence about visit statistics" },
+    acceptLabel: { description: 'Accept button.', type: 'string', default: '"Đồng ý"' },
+    declineLabel: { description: 'Decline button.', type: 'string', default: '"Từ chối"' },
+    label: { description: 'Name of the region.', type: 'string', default: '"Cookie"' },
+    announcement: { description: 'Read politely by screen readers when the banner appears.', type: 'string', default: '"Có câu hỏi về cookie ở cuối trang."' },
+  }}
+/>

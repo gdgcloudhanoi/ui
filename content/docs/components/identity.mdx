@@ -1,0 +1,65 @@
+---
+title: Identity
+description: A person as an avatar, a name and a secondary line.
+---
+
+<ComponentPreview name="identity-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/identity
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`avatar`](/docs/components/avatar) as well.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/identity.tsx" title="components/ui/identity.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Identity } from "@/components/ui/identity"
+```
+
+```tsx
+<Identity name={user.email} secondary={user.roleName} self={user.id === me.id} />
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    name: { description: "Display name or email. Its first two characters fill the avatar.", type: "string", required: true },
+    secondary: { description: "Second line.", type: "string" },
+    image: { description: "Avatar image URL.", type: "string" },
+    self: { description: "Marks the signed-in user.", type: "boolean" },
+    selfLabel: { description: "Text of that mark.", type: "string", default: '"(bạn)"' },
+  }}
+/>

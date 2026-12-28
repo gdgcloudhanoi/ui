@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-footer",
+  "title": "Site Footer",
+  "description": "Equal-width footer link cells and the legal row below the page frame.",
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/site-footer.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\ntype FooterLink = {\n  label: string\n  href: string\n  /** Extra text after the label, hidden on mobile. */\n  meta?: string\n}\n\nconst defaultLinks: FooterLink[] = [\n  { label: \"GitHub\", href: \"https://github.com/gdgcloudhanoi\" },\n  { label: \"Facebook\", href: \"https://www.facebook.com/GDGCloudHanoi\" },\n  {\n    label: \"LinkedIn\",\n    href: \"https://www.linkedin.com/company/gdgcloudhanoi\",\n  },\n  {\n    label: \"Bevy\",\n    href: \"https://gdg.community.dev/gdg-cloud-hanoi/\",\n    meta: \"[8K]\",\n  },\n]\n\nfunction SiteFooter({\n  links = defaultLinks,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"footer\">, \"children\"> & {\n  links?: FooterLink[]\n}) {\n  return (\n    <footer\n      data-slot=\"site-footer\"\n      className={cn(\n        \"flex flex-wrap border-t border-border text-foreground max-lg:border-b min-[25rem]:flex-nowrap\",\n        className\n      )}\n      {...props}\n    >\n      {links.map(({ label, href, meta }) => (\n        <div\n          key={href}\n          className=\"flex-[1_0_100%] border-border text-center not-first:border-t min-[25rem]:flex-1 min-[25rem]:not-first:border-t-0 sm:not-first:border-l\"\n        >\n          <a\n            href={href}\n            {...(/^https?:/.test(href) && {\n              target: \"_blank\",\n              rel: \"noopener noreferrer\",\n            })}\n            className=\"block py-8 outline-ring transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2\"\n          >\n            {label}\n            {meta && (\n              <span className=\"ml-1 text-muted-foreground max-sm:hidden\">\n                {meta}\n              </span>\n            )}\n          </a>\n        </div>\n      ))}\n    </footer>\n  )\n}\n\nfunction LegalRow({\n  actions,\n  className,\n  children = \"GDG Cloud Hanoi\",\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  /** Controls after the text, such as a cookie settings button. */\n  actions?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"legal-row\"\n      className={cn(\n        \"mt-16 flex flex-wrap justify-center gap-x-8 gap-y-2 px-6 text-caption text-muted-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <span>{children}</span>\n      {actions}\n    </div>\n  )\n}\n\nexport { SiteFooter, LegalRow, type FooterLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "Toggles that share one value, for one or several choices.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils",
+    "@gdgcloudhanoi/toggle"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\"\nimport type { VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Toggle, toggleVariants } from \"@/components/ui/toggle\"\n\ntype ToggleStyle = VariantProps<typeof toggleVariants>\n\nconst ToggleGroupContext = React.createContext<ToggleStyle>({})\n\nfunction ToggleGroup<Value extends string = string>({\n  className,\n  variant,\n  size,\n  ...props\n}: Omit<ToggleGroupPrimitive.Props<Value>, \"className\"> &\n  ToggleStyle & { className?: string }) {\n  return (\n    <ToggleGroupContext value={{ variant, size }}>\n      <ToggleGroupPrimitive<Value>\n        data-slot=\"toggle-group\"\n        className={cn(\n          \"flex w-fit max-w-full flex-wrap items-center gap-2 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch\",\n          className\n        )}\n        {...props}\n      />\n    </ToggleGroupContext>\n  )\n}\n\nfunction ToggleGroupItem<Value extends string = string>({\n  variant,\n  size,\n  ...props\n}: React.ComponentProps<typeof Toggle<Value>>) {\n  const group = React.useContext(ToggleGroupContext)\n\n  return (\n    <Toggle<Value>\n      data-slot=\"toggle-group-item\"\n      variant={variant ?? group.variant}\n      size={size ?? group.size}\n      {...props}\n    />\n  )\n}\n\nexport { ToggleGroup, ToggleGroupItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

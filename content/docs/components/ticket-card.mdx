@@ -1,0 +1,82 @@
+---
+title: Ticket Card
+description: "The confirmation of a registration: event, attendee, QR code and next steps."
+---
+
+<ComponentPreview name="ticket-card-demo" />
+
+It shows what it is given. Signing and checking tickets stay in the app. The QR code goes beside the details when the card is 672px or wider, and below them otherwise. Below them, the space beside the code shrinks before the code gets narrower than 200px, also with large text.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/ticket-card
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+The demo also uses [QR Code](/docs/components/qr-code#installation).
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/ticket-card.tsx" title="components/ui/ticket-card.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { TicketCard } from "@/components/ui/ticket-card"
+```
+
+```tsx
+<TicketCard
+  eventName="DevFest Cloud Hanoi 2026"
+  tagline="Build, Secure, Scale"
+  picture={<img src="/hero.png" alt="" />}
+  details={[{ label: "Email", value: email, mono: true }]}
+  qr={<QrCode value={ticket} label="Mã QR check-in" />}
+/>
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    eventName: { description: 'Title of the card.', type: 'string', required: true },
+    titleAs: { description: 'Element of the title.', type: '"h1" | "h2" | "h3" | "p"', default: '"h2"' },
+    tagline: { description: 'Line under the title.', type: 'ReactNode' },
+    logo: { description: 'Organiser logo, top left, shown 20px high.', type: 'ReactNode' },
+    picture: { description: 'Event picture, faint in the corner of the details.', type: 'ReactNode' },
+    badge: { description: 'Dark label, top right.', type: 'ReactNode', default: '"Vé tham dự"' },
+    details: { description: 'Rows of label and value; mono for emails and codes.', type: 'TicketDetail[]', required: true },
+    qr: { description: 'Slot for the code.', type: 'ReactNode' },
+    qrCaption: { description: 'Line under the code.', type: 'ReactNode', default: '"Xuất trình mã này khi check-in"' },
+    steps: { description: 'What to do next, numbered [1], [2].', type: 'ReactNode[]' },
+  }}
+/>
+
+The notches take the colour of `bg-background`, so put the card on that surface. In print the card keeps its colours and notches.

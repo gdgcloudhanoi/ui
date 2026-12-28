@@ -1,0 +1,91 @@
+---
+title: Status Alert
+description: "The outcome of an action: success, warning, error or information."
+---
+
+<ComponentPreview name="status-alert-demo" />
+
+Each status has its own icon and name, so it does not rest on colour.
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/status-alert
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`alert`](/docs/components/alert) as well.
+
+</Step>
+<Step>
+
+Install the following dependencies:
+
+```npm
+npm install lucide-react
+```
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/status-alert.tsx" title="components/ui/status-alert.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { StatusAlert } from "@/components/ui/status-alert"
+```
+
+```tsx
+<StatusAlert
+  status="error"
+  title="Không ghi được check-in"
+  action={<Button variant="outline" size="sm" onClick={retry}>Thử lại</Button>}
+/>
+```
+
+## Examples
+
+### A status that changes
+
+One element stays on the page and only its text changes, which screen readers read most reliably.
+
+<ComponentPreview name="status-alert-live" />
+
+## API Reference
+
+An `error` is read at once (`aria-live="assertive"`), the others when the screen reader is free (`"polite"`). The role is `alert` when the first status is an error and `status` otherwise, and does not change afterwards, so that there is one live region for the life of the component. A status region is read most reliably when it is already on the page and its text changes, so keep one `StatusAlert` mounted and change its props, as in the example. To get a fresh announcement of an identical message, give it a new `key`.
+
+<TypeTable
+  type={{
+    status: { description: "Sets the icon, colour and role.", type: "\"success\" | \"warning\" | \"error\" | \"info\"", required: true },
+    title: { description: "Heading. Without it the name of the status is shown.", type: "ReactNode" },
+    children: { description: "Detail below the title.", type: "ReactNode" },
+    action: { description: "A button that follows from the message.", type: "ReactNode" },
+    announce: { description: "false for a message that is part of the page from the start.", type: "boolean", default: "true" },
+    statusLabel: { description: "Name of the status, read before the title.", type: "string", default: "\"Thành công\", \"Cảnh báo\", \"Lỗi\", \"Thông tin\"" },
+  }}
+/>

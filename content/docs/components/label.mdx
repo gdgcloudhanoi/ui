@@ -1,0 +1,60 @@
+---
+title: Label
+description: A label for a form control.
+---
+
+<ComponentPreview name="label-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/label
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/label.tsx" title="components/ui/label.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label htmlFor="name">Họ và tên</Label>
+<Input id="name" />
+```
+
+The label dims when it follows a disabled control that has the `peer` class, or sits in a `group` with `data-disabled="true"`.
+
+## API Reference
+
+### Label
+
+Renders a `<label>` and accepts all of its props.

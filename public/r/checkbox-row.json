@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-row",
+  "title": "Checkbox Row",
+  "description": "A checkbox whose whole row is its label, with an optional count.",
+  "registryDependencies": [
+    "@gdgcloudhanoi/theme",
+    "@gdgcloudhanoi/utils",
+    "@gdgcloudhanoi/checkbox"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox-row.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\n\n/** A checkbox whose whole row is its label, for filter lists and settings. */\nfunction CheckboxRow({\n  label,\n  description,\n  count,\n  className,\n  \"aria-describedby\": describedBy,\n  ...props\n}: Omit<React.ComponentProps<typeof Checkbox>, \"children\"> & {\n  label: React.ReactNode\n  description?: React.ReactNode\n  /** How many items the option matches. */\n  count?: number\n}) {\n  const id = React.useId()\n  const labelId = `${id}-label`\n  const countId = `${id}-count`\n  const descriptionId = `${id}-description`\n\n  return (\n    <label\n      data-slot=\"checkbox-row\"\n      className={cn(\n        \"flex min-h-10 cursor-pointer items-start gap-3 rounded-md px-1 py-2 text-base hover:bg-muted has-data-disabled:cursor-not-allowed has-data-disabled:text-ash forced-colors:has-data-disabled:text-[GrayText] has-data-disabled:hover:bg-transparent\",\n        className\n      )}\n    >\n      {/* mt-0.5 centres the box on the 24px first line. */}\n      <Checkbox\n        className=\"mt-0.5 after:hidden\"\n        aria-labelledby={count === undefined ? labelId : `${labelId} ${countId}`}\n        aria-describedby={\n          cn(description ? descriptionId : undefined, describedBy) || undefined\n        }\n        {...props}\n      />\n      <span className=\"flex min-w-0 flex-1 flex-col wrap-break-word\">\n        <span id={labelId}>{label}</span>\n        {description && (\n          <span\n            id={descriptionId}\n            className=\"text-caption leading-normal text-muted-foreground\"\n          >\n            {description}\n          </span>\n        )}\n      </span>\n      {count !== undefined && (\n        <span\n          id={countId}\n          className=\"shrink-0 text-muted-foreground tabular-nums\"\n        >\n          {count.toLocaleString(\"vi-VN\")}\n        </span>\n      )}\n    </label>\n  )\n}\n\nexport { CheckboxRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

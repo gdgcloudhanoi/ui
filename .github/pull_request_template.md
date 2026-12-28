@@ -16,7 +16,7 @@ Closes #
 ## Checklist
 
 - [ ] `pnpm build` passes (registry + site)
-- [ ] `pnpm types:check` passes
+- [ ] `pnpm types:check`, `pnpm test` and `pnpm registry:check` pass
 - [ ] New/changed components are registered in `registry.json`
 - [ ] Docs in `content/docs` are added or updated
 - [ ] Checked light and dark mode, and keyboard / screen-reader accessibility

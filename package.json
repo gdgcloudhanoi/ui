@@ -5,20 +5,30 @@
   "scripts": {
     "build": "pnpm dlx shadcn@latest build && next build",
     "dev": "next dev",
+    "registry:check": "node scripts/check-registry.mjs",
     "start": "next start",
     "start:static": "npx serve@latest out",
+    "test": "node --test 'scripts/*.test.mjs'",
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
     "fumadocs-core": "16.19.11",
     "fumadocs-mdx": "15.6.6",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.11",
+    "input-otp": "^1.5.0",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "next-themes": "^0.4.6",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

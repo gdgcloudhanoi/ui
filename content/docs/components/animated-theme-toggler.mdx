@@ -11,7 +11,7 @@ description: A theme toggle that reveals the new theme with an animated View Tra
 <Tab>
 
 ```npm
-npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/animated-theme-toggler.json
+npx shadcn@latest add @gdgcloudhanoi/animated-theme-toggler
 ```
 
 </Tab>
@@ -20,10 +20,15 @@ npx shadcn@latest add https://ui.gdgcloudhanoi.dev/r/animated-theme-toggler.json
 <Steps>
 <Step>
 
+Add the [`cn` helper](/docs/theme#manual-setup).
+
+</Step>
+<Step>
+
 Install the following dependencies:
 
 ```npm
-npm install lucide-react cn
+npm install lucide-react
 ```
 
 </Step>
@@ -117,7 +122,7 @@ Use `fromCenter` to expand the transition from the center of the viewport instea
 
 ## Browser Support
 
-The animation uses the [View Transitions API](https://developer.mozilla.org/docs/Web/API/View_Transition_API). In browsers without `document.startViewTransition`, the theme switches instantly without the animation.
+The animation uses the [View Transitions API](https://developer.mozilla.org/docs/Web/API/View_Transition_API). In browsers without `document.startViewTransition`, and when the user has turned on `prefers-reduced-motion`, the theme switches instantly without the animation.
 
 ## API Reference
 

@@ -1,0 +1,105 @@
+---
+title: Option Marker
+description: "Checkboxes and radios drawn as [ ] [x] and ( ) (*) over native inputs."
+---
+
+<ComponentPreview name="option-marker-demo" />
+
+The choice controls of the public pages. The input is a real one, hidden from sight, so the keyboard, form posting, validation and reset work as usual, without JavaScript. CMS screens use [Checkbox](/docs/components/checkbox).
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/option-marker
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/option-marker.tsx" title="components/ui/option-marker.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { OptionGroup, OptionMarker } from "@/components/ui/option-marker"
+```
+
+```tsx
+<OptionGroup legend="Giới tính">
+  <OptionMarker type="radio" name="gender" value="female" required>Nữ</OptionMarker>
+  <OptionMarker type="radio" name="gender" value="male">Nam</OptionMarker>
+</OptionGroup>
+```
+
+## Examples
+
+### With a Server Action
+
+The inputs are uncontrolled, so a Server Component can render the form and read the answers from `FormData`:
+
+```tsx
+export default function Page() {
+  async function register(formData: FormData) {
+    "use server"
+    const topics = formData.getAll("topic")
+    // validate and save
+  }
+
+  return (
+    <form action={register}>
+      <OptionGroup legend="Chủ đề bạn quan tâm">
+        <OptionMarker name="topic" value="ai">AI</OptionMarker>
+      </OptionGroup>
+      <Button type="submit">Đăng ký</Button>
+    </form>
+  )
+}
+```
+
+### Invalid
+
+Set `aria-invalid` on the inputs, or `invalid` on the group, to turn the markers red. Show the message with [`FieldError`](/docs/components/field#outside-a-field) and point to it with `aria-describedby` on the fieldset.
+
+## API Reference
+
+### OptionMarker
+
+Renders a `<label>` around an `<input>`. `className` goes to the label and every other prop to the input.
+
+<TypeTable
+  type={{
+    type: { description: 'Which marker.', type: '"checkbox" | "radio"', default: '"checkbox"' },
+    children: { description: 'The label.', type: 'ReactNode' },
+    hint: { description: 'Muted note on the right, or below a label without room beside it. It is part of the name of the input.', type: 'ReactNode' },
+  }}
+/>
+
+### OptionGroup
+
+Renders a `<fieldset>` with a hairline above it and accepts all of its props, in addition to `legend` (required, the bold title) and `invalid`.

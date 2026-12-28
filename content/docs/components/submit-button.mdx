@@ -1,0 +1,67 @@
+---
+title: Submit Button
+description: A submit button that shows a spinner while its form action runs.
+---
+
+<ComponentPreview name="submit-button-demo" />
+
+## Installation
+
+<Tabs items={["Command", "Manual"]}>
+<Tab>
+
+```npm
+npx shadcn@latest add @gdgcloudhanoi/submit-button
+```
+
+</Tab>
+<Tab>
+
+<Steps>
+<Step>
+
+Set up the [theme and the `cn` helper](/docs/theme#manual-setup).
+
+Add [`button`](/docs/components/button), [`spinner`](/docs/components/spinner) as well.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource src="components/ui/submit-button.tsx" title="components/ui/submit-button.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { SubmitButton } from "@/components/ui/submit-button"
+```
+
+```tsx
+<form action={saveTag}>
+  <SubmitButton>Lưu</SubmitButton>
+</form>
+```
+
+## API Reference
+
+Reads `useFormStatus`, so it must be rendered inside the `<form>`. For work the form status does not cover, such as an `onSubmit` handler, set `pending` as well: the button is busy while either is true. While pending it keeps the focus, ignores clicks and Enter, and shows a spinner. It accepts the props of `Button`.
+
+<TypeTable
+  type={{
+    children: { description: "Button text.", type: "ReactNode", default: '"Lưu"' },
+    pending: { description: "Marks the button busy in addition to the form status.", type: "boolean", default: "false" },
+    pendingLabel: { description: "Accessible name of the spinner.", type: "string", default: '"Đang xử lý"' },
+  }}
+/>
